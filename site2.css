@@ -525,6 +525,9 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 .ft .fw__line { margin-top: 16px; }
 .ft .fw__rel { margin-top: 6px; }
 .ft__pic::before { filter: saturate(.8); }
+.ft__pic--freight { --bg: url("work/flagship/bg-freight.jpg"); }
+.ft__pic--clinic { --bg: url("work/flagship/bg-clinic.jpg"); }
+.ft__pic--vce { --bg: url("work/flagship/bg-vce.jpg"); }
 .foot__l { display: flex; flex-direction: column; gap: 8px; }
 .foot .foot__cr { margin: 0; width: auto; color: var(--ink-2); font: 400 12px/1.5 var(--mono); letter-spacing: .02em; }
 .foot__cr a { color: inherit; text-underline-offset: 2px; }
