@@ -309,75 +309,125 @@
   }).catch(() => {});
 })();
 
-/* flagship carousel on the Work page: one build in the middle and the other two on either side, looping.
-   Rest the cursor on either side and the build there slides to the middle; clicking a side, the arrow keys
-   and swipe also work. Nothing moves on its own. */
+/* flagship carousel on the Work page: a loop the visitor drives, never moving on its own.
+   The cursor on the right side runs it forward and on the left side backward, faster toward the edges;
+   over the middle build it slows and settles. Drag or swipe, horizontal scroll and the arrow keys also move it. */
 (() => {
   const fc = document.querySelector("[data-fc]");
   if (!fc) return;
   const track = fc.querySelector(".fc__track");
-  // a copy of each build sits off screen, so a build coming round the loop slides in from the edge
-  // instead of jumping across the middle
   const real = [...track.children];
+  // copies of the builds keep the loop full in both directions
   real.forEach((s) => { const c = s.cloneNode(true); c.dataset.copy = ""; track.append(c); });
   const slides = [...track.children];
-  const N = slides.length;
+  const M = slides.length;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hover = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  let cur = 0, last = {};
-  // -1 left, 0 middle, 1 right (and further out if there are ever more than three)
-  const off = (i) => { let o = (i - cur + N) % N; if (o > N / 2) o -= N; return o; };
-  const fit = () => { track.style.height = `${Math.max(...slides.map((s) => s.offsetHeight))}px`; };
-  const show = () => {
-    slides.forEach((s, i) => {
-      const o = off(i);
-      // a build that wraps from one end to the other does it off screen, without a transition
-      const wraps = last[i] !== undefined && Math.abs(o - last[i]) > 1;
-      s.classList.toggle("is-wrap", wraps);
-      s.style.setProperty("--o", o);
-      s.classList.toggle("is-on", o === 0);
-      s.setAttribute("aria-hidden", o === 0 ? "false" : "true");
-      s.querySelectorAll("a").forEach((a) => { if (o === 0) a.removeAttribute("tabindex"); else a.tabIndex = -1; });
-      last[i] = o;
-      if (wraps) requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove("is-wrap")));
-    });
-  };
-  const go = (d) => { cur = (cur + d + N) % N; show(); };
-  track.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-  });
-  // a click on a build at the side brings it in instead of leaving the page
-  slides.forEach((s, i) => s.addEventListener("click", (e) => { const o = off(i); if (o !== 0) { e.preventDefault(); go(o); } }));
+  const MAX = 1400; // px per second at the very edge
 
-  if (hover) {
-    // the sides are zones: resting in one moves once; the cursor has to leave that zone before it moves again,
-    // so a build sliding in under a still cursor does not set off the next move
-    let zone = "", fired = "", t = 0;
-    fc.addEventListener("mousemove", (e) => {
-      const mid = slides.find((s) => s.classList.contains("is-on")).getBoundingClientRect();
-      const tr = track.getBoundingClientRect();
-      const z = e.clientY < tr.top || e.clientY > tr.bottom ? "" : e.clientX < mid.left ? "l" : e.clientX > mid.right ? "r" : "";
-      if (z === zone) return;
-      zone = z; clearTimeout(t);
-      fc.classList.toggle("is-l", z === "l"); fc.classList.toggle("is-r", z === "r");
-      if (z !== fired) fired = "";
-      if (z && !fired) t = setTimeout(() => { fired = z; go(z === "r" ? 1 : -1); }, 220);
+  let W = 0, P = 0, x = 0, v = 0, want = 0, goal = null, drag = null, idle = 0, last = performance.now(), on = -1;
+  const measure = () => {
+    W = slides[0].offsetWidth;
+    P = W + Math.max(20, Math.min(48, track.clientWidth * 0.03));
+    track.style.height = `${Math.max(...slides.map((s) => s.offsetHeight))}px`;
+  };
+  const wrap = (p) => { const L = M * P; return ((p % L) + L * 1.5) % L - L / 2; };
+  const paint = () => {
+    let best = 0, bd = Infinity;
+    slides.forEach((s, k) => {
+      const p = wrap(k * P - x), d = Math.abs(p) / P;
+      s.style.transform = `translate3d(${p.toFixed(1)}px,0,0)`;
+      s.style.opacity = (1 - Math.min(1, d) * 0.62).toFixed(3);
+      if (d < bd) { bd = d; best = k; }
     });
-    fc.addEventListener("mouseleave", () => { zone = ""; fired = ""; clearTimeout(t); fc.classList.remove("is-l", "is-r"); });
+    if (best !== on) {
+      on = best;
+      slides.forEach((s, k) => {
+        s.setAttribute("aria-hidden", k === on ? "false" : "true");
+        s.querySelectorAll("a").forEach((a) => { if (k === on) a.removeAttribute("tabindex"); else a.tabIndex = -1; });
+      });
+    }
+  };
+  // settle on the build it was heading toward, unless it had barely left the last one
+  let dir = 0;
+  const nearest = () => Math.round(x / P + dir * 0.3) * P;
+
+  let running = false;
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (drag) { /* the finger or mouse sets x directly */ }
+    else if (goal !== null) {
+      x += (goal - x) * Math.min(1, dt * 6);
+      if (Math.abs(goal - x) < 0.5) { x = goal; goal = null; }
+    } else {
+      v += (want - v) * Math.min(1, dt * (want ? 3 : 4));
+      x += v * dt;
+      if (Math.abs(v) > 60) dir = Math.sign(v);
+      if (!want && Math.abs(v) < 40) { idle += dt; if (idle > 0.15) goal = nearest(); } else idle = 0;
+    }
+    paint();
+    if (drag || goal !== null || want || Math.abs(v) > 0.5) requestAnimationFrame(tick);
+    else running = false;
+  };
+  const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
+  const step = (d) => { dir = 0; goal = nearest() + d * P; v = 0; want = 0; if (reduce) { x = goal; goal = null; paint(); } else wake(); };
+
+  if (hover && !reduce) {
+    fc.addEventListener("mousemove", (e) => {
+      if (drag) return;
+      const tr = track.getBoundingClientRect();
+      const inside = e.clientY >= tr.top && e.clientY <= tr.bottom;
+      const dx = e.clientX - (tr.left + tr.width / 2);
+      const dead = W / 2, span = Math.max(1, innerWidth / 2 - dead);
+      const k = inside ? Math.max(0, Math.min(1, (Math.abs(dx) - dead) / span)) : 0;
+      want = Math.sign(dx) * MAX * (0.22 + 0.78 * k * k) * (k > 0 ? 1 : 0);
+      fc.classList.toggle("is-l", want < 0); fc.classList.toggle("is-r", want > 0);
+      if (want) { goal = null; idle = 0; wake(); } else wake();
+    });
+    fc.addEventListener("mouseleave", () => { want = 0; fc.classList.remove("is-l", "is-r"); wake(); });
   }
 
-  // swipe on touch screens
-  let x0 = null, y0 = 0;
-  track.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  track.addEventListener("touchend", (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
-    x0 = null;
+  // drag with a mouse or a finger; a flick keeps it gliding, then it settles
+  track.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    drag = { x0: e.clientX, y0: e.clientY, sx: x, lx: e.clientX, lt: performance.now(), vx: 0, moved: false, id: e.pointerId };
+    goal = null; want = 0; wake();
   });
+  addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0;
+    if (!drag.moved) {
+      if (Math.abs(e.clientY - drag.y0) > Math.abs(dx) && Math.abs(e.clientY - drag.y0) > 8) { drag = null; return; }
+      if (Math.abs(dx) < 6) return;
+      drag.moved = true; fc.classList.add("is-drag");
+    }
+    const now = performance.now();
+    drag.vx = (e.clientX - drag.lx) / Math.max(1, now - drag.lt) * 1000; drag.lx = e.clientX; drag.lt = now;
+    x = drag.sx - dx;
+  });
+  const end = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) { v = -drag.vx * 0.9; track.addEventListener("click", (c) => { c.preventDefault(); c.stopPropagation(); }, { capture: true, once: true }); }
+    drag = null; fc.classList.remove("is-drag"); wake();
+  };
+  addEventListener("pointerup", end); addEventListener("pointercancel", end);
 
-  show();
-  fit();
-  new ResizeObserver(fit).observe(track);
-  real.forEach((s) => s.querySelector("img")?.addEventListener("load", fit));
+  // sideways trackpad scroll moves it too
+  track.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); goal = null; x += e.deltaX; v = 0; idle = 0; wake();
+  }, { passive: false });
+
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+  // a click on a build off to the side brings it to the middle instead of leaving the page
+  slides.forEach((s, k) => s.addEventListener("click", (e) => {
+    if (k !== on) { e.preventDefault(); goal = x + wrap(k * P - x); v = 0; want = 0; wake(); }
+  }));
+
+  measure(); x = 0; paint();
+  new ResizeObserver(() => { const i = x / (P || 1); measure(); x = i * P; paint(); }).observe(track);
+  real.forEach((s) => s.querySelector("img")?.addEventListener("load", () => { measure(); paint(); }));
 })();
