@@ -1,8 +1,10 @@
 {
  "selected": [
   "freight-appointment-agent",
-  "Visual-Context-Extractor",
   "clinic-voice-agent",
+  "Visual-Context-Extractor",
+  "sensor-fleet-oncall",
+  "tool-recovery-agent",
   "golive-gate",
   "booking-eval-harness",
   "contract-memory-harness"
