@@ -6,7 +6,6 @@
   "sensor-fleet-oncall",
   "tool-recovery-agent",
   "golive-gate",
-  "booking-eval-harness",
   "contract-memory-harness"
  ],
  "results": {
