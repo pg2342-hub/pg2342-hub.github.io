@@ -4,7 +4,7 @@
 /* header: mark, page links, receipts switch, one pill */
 .top .wrap { gap: 24px; }
 .nav { display: flex; gap: 4px; margin-right: auto; margin-left: 40px; }
-.nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 999px; text-decoration: none; color: var(--ink-2); font: 500 16px/1 var(--sans); transition: color .2s, background-color .2s; }
+.nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 999px; text-decoration: none; color: var(--ink-2); font: 300 19px/1 var(--serif); transition: color .2s, background-color .2s; }
 .nav a:hover { color: var(--ink); background: rgb(27 26 23 / .05); }
 .nav a[aria-current="page"] { color: var(--ink); }
 .top__end { display: flex; align-items: center; gap: 16px; }
@@ -241,7 +241,7 @@ html.receipts .idx__names .r { display: inline; }
 
 /* contact: one pill that opens to LinkedIn and the CV */
 .contact { position: relative; }
-.contact__btn { border: 0; cursor: pointer; }
+.contact__btn { border: 0; cursor: pointer; font: 300 19px/1 var(--serif); }
 .contact__btn svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .3s var(--ease); }
 .contact__menu { position: absolute; right: 0; top: 100%; z-index: 20; padding-top: 8px; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .2s, transform .3s var(--ease), visibility 0s .3s; }
 .contact__list { display: grid; min-width: 200px; padding: 6px; border: 1px solid var(--rule); border-radius: 16px; background: #fff; box-shadow: 0 18px 40px -18px rgb(15 17 17 / .35); }
