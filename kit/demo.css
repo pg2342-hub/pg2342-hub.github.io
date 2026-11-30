@@ -9,7 +9,7 @@
   --paper: #f4f2ec; --ink: #1b1a17; --ink-2: #57544c; --rule: rgb(27 26 23 / .14); --rule-soft: rgb(27 26 23 / .07);
   --green: #24513c; --green-deep: #1b3f2e; --green-wash: #dce6dc;
   --tint-1: #dfe7dc; --tint-2: #e8eadc; --tint-3: #d6e1d8;
-  --serif: "Libre Caslon Display", Georgia, serif;
+  --serif: "Newsreader", "Libre Caslon Display", Georgia, serif;
   --sans: "General Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "Red Hat Mono", ui-monospace, Menlo, monospace;
   --wrap: min(1080px, calc(100% - 64px));
@@ -35,7 +35,7 @@ b, strong { font-weight: 500; }
 .demo-wrap, main { width: var(--wrap); margin-inline: auto; }
 main { padding: 0 0 40px; }
 .demo-top { width: var(--wrap); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0; }
-.demo-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font: 400 20px/1 var(--serif); }
+.demo-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font: 300 20px/1 var(--serif); }
 .demo-brand:hover { color: var(--ink); }
 .demo-mark { width: 30px; height: 30px; overflow: visible; }
 .demo-mark circle, .demo-mark path { fill: none; stroke: var(--green); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
@@ -50,10 +50,10 @@ main { padding: 0 0 40px; }
 
 /* type */
 h1, h2, h3, h4 { margin: 0; font-weight: 400; }
-h1 { font: 400 clamp(32px, 3.8vw, 50px)/1.14 var(--serif); letter-spacing: -.01em; max-width: 22em; text-wrap: balance; margin: 56px 0 20px; }
+h1 { font: 300 clamp(32px, 3.8vw, 50px)/1.12 var(--serif); letter-spacing: -.015em; max-width: 22em; text-wrap: balance; margin: 56px 0 20px; }
 h1:first-child { margin-top: 56px; }
 .lead, h1 + p { font-size: 18px; color: var(--ink-2); max-width: 40em; text-wrap: pretty; }
-h2 { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 999px; font: 400 21px/1.1 var(--serif); margin: 64px 0 24px; }
+h2 { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 999px; font: 300 21px/1.1 var(--serif); margin: 64px 0 24px; }
 h2 + p, h2 + .note { color: var(--ink-2); max-width: 44em; }
 h3 { font: 500 18px/1.4 var(--sans); margin: 32px 0 12px; }
 h4 { font: 500 16px/1.4 var(--sans); margin: 20px 0 8px; }

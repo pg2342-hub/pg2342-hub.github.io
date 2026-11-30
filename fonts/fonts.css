@@ -1,4 +1,4 @@
-/* Libre Caslon Display, Red Hat Mono, Newsreader and Archivo: SIL Open Font License, from Google Fonts */
+/* Libre Caslon Display, Red Hat Mono and Newsreader: SIL Open Font License, from Google Fonts */
 @font-face {
   font-family: "Newsreader";
   font-style: normal;
@@ -12,13 +12,6 @@
   font-weight: 200 800;
   font-display: swap;
   src: url("newsreader-italic-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("archivo-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Red Hat Mono";

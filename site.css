@@ -11,7 +11,7 @@
   --tint-2: #d6dcc4;
   --tint-3: #bfd2c3;
   --serif: "Newsreader", "Libre Caslon Display", Georgia, serif;
-  --sans: "Archivo", "General Sans", "Helvetica Neue", Arial, sans-serif;
+  --sans: "General Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "Red Hat Mono", ui-monospace, Menlo, monospace;
   --wrap: min(1248px, calc(100% - 64px));
   --ease: cubic-bezier(.16, 1, .3, 1);
