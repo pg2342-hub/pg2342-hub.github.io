@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work by Pranav Gudise</title>
-<meta name="description" content="Every build by Pranav Gudise, sorted by kind: evals, go-live gates, rollout checks, and agents and tools.">
+<meta name="description" content="Three flagship builds by Pranav Gudise, and the evals, go-live gates, rollout checks and agents behind them.">
 <link rel="canonical" href="https://pranavgudise.dev/builds/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
@@ -35,36 +35,72 @@
   </div>
 </header>
 <main id="main">
-  <section class="tl">
+  <section class="tl tl--work">
     <div class="wrap">
       <h1 class="ab__lead">Work</h1>
-      <p class="tl__intro">A few of the <span data-count="total">39</span> builds from each of four kinds. Point at a name to see its demo and what it measured; each kind's page lists the rest.</p>
+      <p class="tl__intro">Three builds taken all the way to something people can use, and the <span data-count="total">39</span> smaller ones behind them.</p>
     </div>
   </section>
-  <section class="section idx" aria-label="Every build" data-view="agents" data-base="../">
+
+  <section class="fw" aria-labelledby="fw-h">
     <div class="wrap">
-      <div class="idx__top">
-        <div class="seg" role="radiogroup" aria-label="Which kind of build to list">
-          <button type="button" role="radio" aria-checked="true" data-v="agents" data-about="Working agents and tools, shown doing the job: what each handles on its own, and what it hands to a person.">Agents and tools <span data-count="agents">10</span></button>
-          <button type="button" role="radio" aria-checked="false" data-v="evals" data-about="Test cases written from how the customer will really use the agent, graded by plain rules and a judge, and run more than once so a lucky pass does not count.">Evals <span data-count="evals">11</span></button>
-          <button type="button" role="radio" aria-checked="false" data-v="go-live-gates" data-about="A bar for go, partial, or no-go that everyone agrees on before launch, so the rollout call is a quick check.">Go-live gates <span data-count="go-live-gates">4</span></button>
-          <button type="button" role="radio" aria-checked="false" data-v="rollout-readiness" data-about="Before launch, I check the customer’s data and setup unit by unit, then send each fix to the team that owns it.">Rollout checks <span data-count="rollout-readiness">14</span></button>
-        </div>
-      </div>
-      <div class="idx__body">
-        <div>
-          <ul class="idx__names"></ul>
-          <p class="idx__more" aria-live="polite"></p>
-        </div>
-        <a class="card" href="#" aria-hidden="true" tabindex="-1">
-          <span class="card__shot"></span>
-          <span class="card__body" style="display:block">
-            <span class="card__row"><b></b><span class="card__kind mono"></span></span>
-            <span class="card__res"></span>
-            <span class="card__desc" style="display:block"></span>
-          </span>
-        </a>
-      </div>
+      <h2 class="fw__lbl" id="fw-h">Flagships:</h2>
+      <ol class="fw__list">
+        <li class="fw__it">
+          <article>
+            <h3><a href="https://freight-appointment-agent.pg2342.workers.dev/">Freight appointment agent</a></h3>
+            <p class="fw__meta mono">Agent <i>&middot;</i> Live on Cloudflare <i>&middot;</i> 2026</p>
+            <a class="fw__shot" href="https://freight-appointment-agent.pg2342.workers.dev/" tabindex="-1" aria-hidden="true"><img src="../work/index/freight-appointment-agent.jpg" width="800" height="500" alt="" loading="lazy"></a>
+            <p class="fw__res"><b>GO, 25 of 25 threads</b>, then staged to 10%, 50% and all traffic.</p>
+            <div class="fw__txt">
+              <p>A shipper or carrier emails the desk to book or move a dock appointment. The agent finds the load, works out the earliest slot the facility will take across time zones, notice rules and holidays, requests it through that facility's own channel, and writes the reply. Hazmat, address changes, complaints and rate questions go to a person.</p>
+              <p>Every release passes a go-live gate in CI first: 25 email threads, graded on what the agent actually did rather than what it said. A wrong appointment or a missed hand-off is critical.</p>
+            </div>
+            <p class="fw__rel"><span>Gated by</span> <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a><span>Related</span> <a href="https://pg2342-hub.github.io/order-intake-agent/">Order intake agent</a>, <a href="https://pg2342-hub.github.io/carrier-sourcing-scorecard/">Carrier sourcing scorecard</a></p>
+            <p class="fw__go"><a class="pill" href="https://freight-appointment-agent.pg2342.workers.dev/">Open the console</a><a href="https://github.com/pg2342-hub/freight-appointment-agent">Code</a></p>
+          </article>
+        </li>
+        <li class="fw__it">
+          <article>
+            <h3><a href="https://pranavgudise.dev/clinic-voice-agent/">Clinic voice agent</a></h3>
+            <p class="fw__meta mono">Agent <i>&middot;</i> Phone <i>&middot;</i> 2026</p>
+            <a class="fw__shot" href="https://pranavgudise.dev/clinic-voice-agent/" tabindex="-1" aria-hidden="true"><img src="../work/index/clinic-voice-agent.jpg" width="800" height="500" alt="" loading="lazy"></a>
+            <p class="fw__res"><b>10 of 10 test calls did their job</b>, up from 6 of 10 before the fixes.</p>
+            <div class="fw__txt">
+              <p>A phone agent for a two-clinic mental health urgent care practice. It books, moves and cancels visits, sends confirmation texts and hands callers to staff. If a caller mentions thoughts of suicide, it drops the task, gives 988 and transfers to a person.</p>
+              <p>Each test conversation is checked against what changed in the scheduler and against the transcript: a read-back before any change, nothing shared before a date of birth matches, and no dosing advice.</p>
+            </div>
+            <p class="fw__rel"><span>Related</span> <a href="https://pg2342-hub.github.io/frontdesk-call-gate/">Front desk call gate</a>, <a href="https://pg2342-hub.github.io/voice-agent-bakeoff/">Voice agent bake-off</a>, <a href="https://pg2342-hub.github.io/appointment-agent-eval/">Appointment agent eval</a></p>
+            <p class="fw__go"><a class="pill" href="https://pranavgudise.dev/clinic-voice-agent/">Talk to it</a><a href="https://github.com/pg2342-hub/clinic-voice-agent">Code</a></p>
+          </article>
+        </li>
+        <li class="fw__it">
+          <article>
+            <h3><a href="https://context-extractor.replit.app/">Visual Context Extractor</a></h3>
+            <p class="fw__meta mono">Live app <i>&middot;</i> 2025 to now</p>
+            <a class="fw__shot" href="https://context-extractor.replit.app/" tabindex="-1" aria-hidden="true"><img src="../work/index/Visual-Context-Extractor.jpg" width="800" height="552" alt="" loading="lazy"></a>
+            <p class="fw__res"><b>Every finding pinned to its source</b>, for a consultant to confirm or dismiss.</p>
+            <div class="fw__txt">
+              <p>Upload a screenshot, a chart or a system diagram and pick what you need: a summary, the data points, the UI elements, what the code does, or a map of how the systems connect.</p>
+              <p>The system design mode keeps what is visible apart from what is inferred, and says unclear rather than inventing vendors or infrastructure. Findings build up inside a client project, one reviewed image at a time.</p>
+            </div>
+            <p class="fw__rel"><span>Related</span> <a href="https://pg2342-hub.github.io/partner-deliverable-qa/">Partner deliverable QA</a></p>
+            <p class="fw__go"><a class="pill" href="https://context-extractor.replit.app/">Open the app</a><a href="https://github.com/pg2342-hub/Visual-Context-Extractor">Code</a></p>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="kinds" aria-labelledby="kinds-h">
+    <div class="wrap">
+      <h2 class="fw__lbl" id="kinds-h">Everything else:</h2>
+      <ul class="kinds__list">
+        <li><a href="evals/"><b>Evals</b><span class="mono" data-count="evals">10</span><em>Test cases written from how the customer will really use the agent, run more than once so a lucky pass does not count.</em></a></li>
+        <li><a href="go-live-gates/"><b>Go-live gates</b><span class="mono" data-count="go-live-gates">4</span><em>A go, partial or no-go bar everyone agrees on before launch.</em></a></li>
+        <li><a href="rollout-readiness/"><b>Rollout checks</b><span class="mono" data-count="rollout-readiness">15</span><em>The customer's data and setup, checked unit by unit, with each fix sent to the team that owns it.</em></a></li>
+        <li><a href="agents/"><b>Agents and tools</b><span class="mono" data-count="agents">10</span><em>Smaller agents, each showing what it handles alone and what it hands to a person.</em></a></li>
+      </ul>
     </div>
   </section>
   <section class="close" id="contact" aria-label="Contact">
