@@ -501,7 +501,7 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 
 /* Work page: flagships, staggered left and right */
 .tl--work { padding-bottom: 24px; }
-.fw { padding: 24px 0 40px; }
+.fw { padding: 24px 0 72px; }
 .fw__lbl { font: 400 16px/1.4 var(--sans); color: var(--ink-2); margin: 0 0 8px; }
 .fw__list { list-style: none; margin: 0; padding: 0; }
 /* flagship carousel: a loop the visitor drives. The cursor on the right side runs it forward, on the left
