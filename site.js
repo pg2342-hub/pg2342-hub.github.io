@@ -309,56 +309,76 @@
   }).catch(() => {});
 })();
 
-/* flagship carousel on the Work page: rest the cursor on the build peeking in at either side and it slides
-   to the middle; arrows, arrow keys, trackpad and swipe also work. Nothing moves on its own. */
+/* flagship carousel on the Work page: one build in the middle and the other two on either side, looping.
+   Rest the cursor on either side and the build there slides to the middle; arrows, arrow keys and swipe
+   also work. Nothing moves on its own. */
 (() => {
   const fc = document.querySelector("[data-fc]");
   if (!fc) return;
   const track = fc.querySelector(".fc__track");
   const slides = [...track.children];
+  const N = slides.length;
   const n = fc.querySelector(".fc__n");
   const [prev, next] = fc.querySelectorAll(".fc__b");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hover = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  let cur = 0, tgt = null;
-  const go = (i) => {
-    i = Math.max(0, Math.min(slides.length - 1, i));
-    tgt = i;
-    const s = slides[i];
-    track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
-  };
-  const mark = () => {
-    const mid = track.scrollLeft + track.clientWidth / 2;
-    let best = 0, d = Infinity;
-    slides.forEach((s, i) => { const c = s.offsetLeft + s.offsetWidth / 2; if (Math.abs(c - mid) < d) { d = Math.abs(c - mid); best = i; } });
-    cur = best;
+  let cur = 0, last = {};
+  // -1 left, 0 middle, 1 right (and further out if there are ever more than three)
+  const off = (i) => { let o = (i - cur + N) % N; if (o > N / 2) o -= N; return o; };
+  const fit = () => { track.style.height = `${Math.max(...slides.map((s) => s.offsetHeight))}px`; };
+  const show = () => {
     slides.forEach((s, i) => {
-      s.classList.toggle("is-on", i === cur);
-      s.classList.toggle("is-before", i < cur);
-      s.querySelectorAll("a").forEach((a) => { if (i === cur) a.removeAttribute("tabindex"); else a.tabIndex = -1; });
-      s.setAttribute("aria-hidden", i === cur ? "false" : "true");
+      const o = off(i);
+      // a build that wraps from one side to the other jumps there unseen, then fades back in
+      const wraps = last[i] !== undefined && Math.abs(o - last[i]) > 1;
+      s.classList.toggle("is-wrap", wraps);
+      s.style.setProperty("--o", o);
+      s.classList.toggle("is-on", o === 0);
+      s.setAttribute("aria-hidden", o === 0 ? "false" : "true");
+      s.querySelectorAll("a").forEach((a) => { if (o === 0) a.removeAttribute("tabindex"); else a.tabIndex = -1; });
+      last[i] = o;
+      if (wraps) requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove("is-wrap")));
     });
-    n.textContent = `${cur + 1} / ${slides.length}`;
-    prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+    n.textContent = `${cur + 1} / ${N}`;
   };
-  let raf = 0;
-  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
-  track.addEventListener("scrollend", () => { tgt = null; });
-  const step = (d) => go((tgt ?? cur) + d);
-  prev.addEventListener("click", () => step(-1));
-  next.addEventListener("click", () => step(1));
+  const go = (d) => { cur = (cur + d + N) % N; show(); };
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
   track.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
   });
-  slides.forEach((s, i) => {
-    let t = 0;
-    // a click on a build that is still off to the side brings it in instead of leaving the page
-    s.addEventListener("click", (e) => { if (i !== cur) { e.preventDefault(); go(i); } });
-    if (!hover) return;
-    s.addEventListener("mouseenter", () => { if (i !== cur) t = setTimeout(() => go(i), 220); });
-    s.addEventListener("mouseleave", () => clearTimeout(t));
+  // a click on a build at the side brings it in instead of leaving the page
+  slides.forEach((s, i) => s.addEventListener("click", (e) => { const o = off(i); if (o !== 0) { e.preventDefault(); go(o); } }));
+
+  if (hover) {
+    // the sides are zones: resting in one moves once; the cursor has to leave that zone before it moves again,
+    // so a build sliding in under a still cursor does not set off the next move
+    let zone = "", fired = "", t = 0;
+    fc.addEventListener("mousemove", (e) => {
+      const mid = slides.find((s) => s.classList.contains("is-on")).getBoundingClientRect();
+      const tr = track.getBoundingClientRect();
+      const z = e.clientY < tr.top || e.clientY > tr.bottom ? "" : e.clientX < mid.left ? "l" : e.clientX > mid.right ? "r" : "";
+      if (z === zone) return;
+      zone = z; clearTimeout(t);
+      fc.classList.toggle("is-l", z === "l"); fc.classList.toggle("is-r", z === "r");
+      if (z !== fired) fired = "";
+      if (z && !fired) t = setTimeout(() => { fired = z; go(z === "r" ? 1 : -1); }, 220);
+    });
+    fc.addEventListener("mouseleave", () => { zone = ""; fired = ""; clearTimeout(t); fc.classList.remove("is-l", "is-r"); });
+  }
+
+  // swipe on touch screens
+  let x0 = null, y0 = 0;
+  track.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  track.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+    x0 = null;
   });
-  addEventListener("resize", () => go(cur));
-  mark();
+
+  show();
+  fit();
+  new ResizeObserver(fit).observe(track);
+  slides.forEach((s) => s.querySelector("img")?.addEventListener("load", fit));
 })();
