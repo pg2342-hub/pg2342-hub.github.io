@@ -504,8 +504,21 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 .fw { padding: 24px 0 40px; }
 .fw__lbl { font: 400 16px/1.4 var(--sans); color: var(--ink-2); margin: 0 0 8px; }
 .fw__list { list-style: none; margin: 0; padding: 0; }
-.fw__it { width: calc(50% - clamp(12px, 2vw, 32px)); border-top: 1px solid var(--rule); padding-top: 28px; margin-bottom: 72px; }
-.fw__it:nth-child(even) { margin-left: auto; }
+/* flagship carousel: the current build sits in the middle, the next one peeks in on the right */
+.fc { position: relative; }
+.fc__track { display: flex; gap: clamp(20px, 3vw, 48px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 14%; scroll-padding: 0 14%; outline: none; }
+.fc__track::-webkit-scrollbar { display: none; }
+.fc__track:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 12px; }
+.fw__it { flex: 0 0 72%; scroll-snap-align: center; border-top: 1px solid var(--rule); padding-top: 24px; opacity: .38; transition: opacity .45s var(--ease); }
+.fw__it.is-on { opacity: 1; }
+.fw__it:not(.is-on) { cursor: e-resize; }
+.fw__it.is-before:not(.is-on) { cursor: w-resize; }
+.fc__ctl { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 20px 14% 0; }
+.fc__n { margin-right: 8px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.fc__b { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--ink); cursor: pointer; transition: background-color .2s, border-color .2s; }
+.fc__b:hover { background: rgb(27 26 23 / .05); border-color: rgb(27 26 23 / .3); }
+.fc__b:disabled { opacity: .35; cursor: default; background: none; }
+.fc__b svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .fw__it h3 { font: 400 clamp(30px, 3vw, 42px)/1.1 var(--serif); letter-spacing: -.01em; }
 .fw__it h3 a { color: inherit; text-decoration: none; }
 .fw__it h3 a:hover { color: var(--accent); }
@@ -533,8 +546,9 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 .kinds__list em { font-style: normal; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
 
 @media (max-width: 860px) {
-  .fw__list { display: block; }
-  .fw__it { width: auto; margin-bottom: 48px; }
+  .fc__track { padding: 0 6%; scroll-padding: 0 6%; }
+  .fw__it { flex-basis: 88%; }
+  .fc__ctl { margin: 16px 6% 0; }
   .kinds__list a { grid-template-columns: 1fr auto 20px; row-gap: 6px; }
   .kinds__list em { grid-column: 1 / -1; grid-row: 2; }
 }

@@ -45,7 +45,8 @@
   <section class="fw" aria-labelledby="fw-h">
     <div class="wrap">
       <h2 class="fw__lbl" id="fw-h">Flagships:</h2>
-      <ol class="fw__list">
+      <div class="fc" data-fc>
+      <ol class="fw__list fc__track" tabindex="0" aria-label="Flagship builds, use the arrow keys to move">
         <li class="fw__it">
           <article>
             <h3><a href="https://freight-appointment-agent.pg2342.workers.dev/">Freight appointment agent</a></h3>
@@ -74,6 +75,8 @@
           </article>
         </li>
       </ol>
+      <div class="fc__ctl"><span class="fc__n mono" aria-live="polite">1 / 3</span><button type="button" class="fc__b" data-dir="-1" aria-label="Previous flagship"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" class="fc__b" data-dir="1" aria-label="Next flagship"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
+      </div>
     </div>
   </section>
 

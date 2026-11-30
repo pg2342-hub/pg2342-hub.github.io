@@ -308,3 +308,57 @@
     }
   }).catch(() => {});
 })();
+
+/* flagship carousel on the Work page: rest the cursor on the build peeking in at either side and it slides
+   to the middle; arrows, arrow keys, trackpad and swipe also work. Nothing moves on its own. */
+(() => {
+  const fc = document.querySelector("[data-fc]");
+  if (!fc) return;
+  const track = fc.querySelector(".fc__track");
+  const slides = [...track.children];
+  const n = fc.querySelector(".fc__n");
+  const [prev, next] = fc.querySelectorAll(".fc__b");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let cur = 0, tgt = null;
+  const go = (i) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    tgt = i;
+    const s = slides[i];
+    track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+  };
+  const mark = () => {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, d = Infinity;
+    slides.forEach((s, i) => { const c = s.offsetLeft + s.offsetWidth / 2; if (Math.abs(c - mid) < d) { d = Math.abs(c - mid); best = i; } });
+    cur = best;
+    slides.forEach((s, i) => {
+      s.classList.toggle("is-on", i === cur);
+      s.classList.toggle("is-before", i < cur);
+      s.querySelectorAll("a").forEach((a) => { if (i === cur) a.removeAttribute("tabindex"); else a.tabIndex = -1; });
+      s.setAttribute("aria-hidden", i === cur ? "false" : "true");
+    });
+    n.textContent = `${cur + 1} / ${slides.length}`;
+    prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+  };
+  let raf = 0;
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
+  track.addEventListener("scrollend", () => { tgt = null; });
+  const step = (d) => go((tgt ?? cur) + d);
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+  slides.forEach((s, i) => {
+    let t = 0;
+    // a click on a build that is still off to the side brings it in instead of leaving the page
+    s.addEventListener("click", (e) => { if (i !== cur) { e.preventDefault(); go(i); } });
+    if (!hover) return;
+    s.addEventListener("mouseenter", () => { if (i !== cur) t = setTimeout(() => go(i), 220); });
+    s.addEventListener("mouseleave", () => clearTimeout(t));
+  });
+  addEventListener("resize", () => go(cur));
+  mark();
+})();
