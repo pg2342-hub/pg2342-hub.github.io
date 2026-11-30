@@ -53,7 +53,13 @@
   "routing-account-review": "HOLD, 8 of 10 engineers passing, $76.56 saved",
   "restaurant-onboarding-monitor": "NO-GO, 9 of 10 locations at first pull",
   "practice-golive-kit": "NO-GO, 5 of 5 offices, 21 findings",
-  "variance-commentary-gate": "GO, 25 of 25 closes, no critical errors"
+  "variance-commentary-gate": "GO, 25 of 25 closes, no critical errors",
+  "sensor-fleet-oncall": "GO, 40 of 40 events, 0 missed alerts",
+  "hoa-month-end-close": "GO, 24 of 24 months, 0 critical, all 3 runs",
+  "tool-recovery-agent": "Claude: 131 of 164 tools back, 0 wrong charges",
+  "vbc-settlement-check": "GO, 24 of 24 contracts, 0 critical",
+  "coi-desk-agent": "GO, 29 of 30 requests, 0 wrong certificates",
+  "diligence-request-tracker": "BEHIND: 5 blocking problems, 3 to tidy up"
  },
  "manual_previews": [
   "freight-appointment-agent",
