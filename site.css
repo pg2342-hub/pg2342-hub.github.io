@@ -10,8 +10,8 @@
   --tint-1: #c9d8c6;
   --tint-2: #d6dcc4;
   --tint-3: #bfd2c3;
-  --serif: "Libre Caslon Display", Georgia, serif;
-  --sans: "General Sans", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Newsreader", "Libre Caslon Display", Georgia, serif;
+  --sans: "Archivo", "General Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "Red Hat Mono", ui-monospace, Menlo, monospace;
   --wrap: min(1248px, calc(100% - 64px));
   --ease: cubic-bezier(.16, 1, .3, 1);
@@ -24,7 +24,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 img { display: block; max-width: 100%; height: auto; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 300; margin: 0; }
 p { margin: 0; }
 .wrap { width: var(--wrap); margin-inline: auto; }
 .mono { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; }
@@ -35,7 +35,7 @@ p { margin: 0; }
 /* header: a mark and one black pill */
 .top .wrap { display: flex; align-items: center; justify-content: space-between; padding: 32px 0 0; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand__name { font: 400 22px/1 var(--serif); }
+.brand__name { font: 300 22px/1 var(--serif); }
 .mark { width: 40px; height: 40px; overflow: visible; }
 .mark circle, .mark path { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .mark .mark__fill { fill: var(--accent-wash); }
@@ -58,7 +58,7 @@ p { margin: 0; }
 .hero__lead { margin-top: 36px; max-width: 34em; font-size: 18px; line-height: 1.6; color: var(--ink-2); }
 
 /* section label: an outlined serif pill */
-.label { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 999px; font: 400 22px/1 var(--serif); }
+.label { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 999px; font: 300 22px/1 var(--serif); }
 .section { padding: 0 0 160px; }
 .section__top { margin-bottom: 40px; }
 
