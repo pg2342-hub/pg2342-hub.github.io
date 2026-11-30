@@ -567,3 +567,15 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 .tile__shot img, .ft__pic img { transition: opacity .35s ease, transform .6s var(--ease); }
 .tile__shot img.is-loading, .ft__pic img.is-loading { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .tile__shot img, .ft__pic img { transition: none; } }
+
+/* homepage second screen: fit exactly one screen on desktop so the whole-screen scroll lands and stays put.
+   The build names scale with the window height as well as its width, and the panel is capped at one screen. */
+@media (min-width: 1001px) and (min-height: 620px) {
+  .home .panel, .home .panel__in { height: 100svh; min-height: 0; overflow: hidden; }
+  .home .panel__in { padding-top: 96px; }
+  .idx--home .idx__names { font-size: clamp(30px, min(4.6vw, 6.3svh), 70px); }
+  .idx--home .card { margin-top: min(28px, 2.5svh); }
+  .idx--home .card__shot { width: min(400px, 34svh); }
+  .panel__foot { padding-top: min(40px, 3svh); }
+  .panel__foot .foot { margin-top: min(28px, 2.4svh); }
+}
