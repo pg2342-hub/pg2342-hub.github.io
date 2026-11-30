@@ -525,8 +525,10 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 .ft .fw__line { margin-top: 16px; }
 .ft .fw__rel { margin-top: 6px; }
 .ft__pic::before { filter: saturate(.8); }
-.fts__credit { margin: 28px 0 0; color: var(--ink-2); font-size: 12px; }
-.fts__credit a { color: inherit; text-underline-offset: 2px; }
+.foot__l { display: flex; flex-direction: column; gap: 8px; }
+.foot .foot__cr { margin: 0; width: auto; color: var(--ink-2); font: 400 12px/1.5 var(--mono); letter-spacing: .02em; }
+.foot__cr a { color: inherit; text-underline-offset: 2px; }
+.tl--work .tl__intro { max-width: none; }
 .fw__meta { margin: 12px 0 0; color: var(--ink-2); }
 .fw__meta i, .fw__rel i { font-style: normal; padding: 0 4px; color: var(--ink-2); }
 .fw__line { margin: 18px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.55; max-width: 34em; }
