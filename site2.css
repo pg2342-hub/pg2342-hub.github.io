@@ -521,9 +521,12 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 .ft__tags { position: absolute; left: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 4px; padding: 10px; }
 .ft__tags b, .ft__tags span { display: flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 7px; font: 400 14px/20px var(--sans); }
 .ft__tags b { background: #fff; color: var(--ink); }
-.ft__tags span { background: rgb(48 48 48); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.ft__tags span { background: rgb(48 48 48); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .ft .fw__line { margin-top: 16px; }
 .ft .fw__rel { margin-top: 6px; }
+.ft__pic::before { filter: saturate(.8); }
+.fts__credit { margin: 28px 0 0; color: var(--ink-2); font-size: 12px; }
+.fts__credit a { color: inherit; text-underline-offset: 2px; }
 .fw__meta { margin: 12px 0 0; color: var(--ink-2); }
 .fw__meta i, .fw__rel i { font-style: normal; padding: 0 4px; color: var(--ink-2); }
 .fw__line { margin: 18px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.55; max-width: 34em; }
