@@ -309,3 +309,15 @@
   }).catch(() => {});
 })();
 
+
+/* build images ease in once they have loaded instead of popping in half drawn */
+(() => {
+  const imgs = document.querySelectorAll(".tile__shot img, .ft__pic img");
+  imgs.forEach((img) => {
+    if (img.complete && img.naturalWidth) return;
+    img.classList.add("is-loading");
+    const done = () => img.classList.remove("is-loading");
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  });
+})();

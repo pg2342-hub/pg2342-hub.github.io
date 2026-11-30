@@ -19,6 +19,10 @@
 @font-face { font-family: "General Sans"; src: url("../fonts/general-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
+<link rel="preload" href="../work/flagship/bg-freight.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="../work/flagship/bg-clinic.webp" as="image" type="image/webp">
+<link rel="preload" href="../work/flagship/bg-vce.webp" as="image" type="image/webp">
+<link rel="preload" href="../work/flagship/freight.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../site2.css">
 
@@ -48,7 +52,7 @@
       <ol class="fts">
         <li class="ft ft--big">
           <a class="ft__pic ft__pic--freight" href="https://freight-appointment-agent.pg2342.workers.dev/">
-            <img src="../work/flagship/freight.jpg" width="1800" height="1125" alt="" loading="lazy">
+            <img src="../work/flagship/freight.webp" width="1400" height="875" alt="" fetchpriority="high" decoding="async">
             <span class="ft__tags"><b>Freight appointment agent</b><span>Agent</span><span>Live on Cloudflare</span></span>
           </a>
           <p class="fw__line">An email agent that books freight dock appointments. Every release has to pass <b>25 of 25 test threads</b> before it goes out.</p>
@@ -56,7 +60,7 @@
         </li>
         <li class="ft ">
           <a class="ft__pic ft__pic--clinic" href="https://pranavgudise.dev/clinic-voice-agent/">
-            <img src="../work/flagship/clinic.jpg" width="1800" height="1125" alt="" loading="lazy">
+            <img src="../work/flagship/clinic.webp" width="1400" height="875" alt="" decoding="async">
             <span class="ft__tags"><b>Clinic voice agent</b><span>Agent</span><span>Phone</span></span>
           </a>
           <p class="fw__line">A phone agent that books and moves clinic visits, with a crisis path straight to a person. <b>10 of 10 test calls</b> did their job.</p>
@@ -64,7 +68,7 @@
         </li>
         <li class="ft ">
           <a class="ft__pic ft__pic--vce" href="https://context-extractor.replit.app/">
-            <img src="../work/flagship/vce.jpg" width="1440" height="995" alt="" loading="lazy">
+            <img src="../work/flagship/vce.webp" width="1200" height="829" alt="" decoding="async">
             <span class="ft__tags"><b>Visual Context Extractor</b><span>Live app</span></span>
           </a>
           <p class="fw__line">Turns screenshots and system diagrams into findings, <b>each pinned to where it came from</b>, for a consultant to confirm or dismiss.</p>
