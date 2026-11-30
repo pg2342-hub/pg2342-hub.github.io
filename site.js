@@ -220,7 +220,9 @@
   }, 3800);
 })();
 
-// homepage: one scroll gesture moves a whole screen, hero to work and back, and then settles
+// homepage: one scroll gesture moves a whole screen, hero to work and back, and then settles.
+// While a move is under way every wheel event is swallowed until the page has arrived, and for a
+// short moment after, so trackpad momentum can neither stop the glide halfway nor carry it on.
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains("home")) return;
@@ -228,26 +230,39 @@
   if (!hero || !panel) return;
   const on = () => matchMedia("(min-width: 1001px) and (min-height: 620px)").matches;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let lock = 0;
+  let target = null, quietUntil = 0;
   const go = (el) => {
-    lock = Date.now() + (reduce ? 200 : 900);
-    window.scrollTo({ top: el.offsetTop, behavior: reduce ? "auto" : "smooth" });
+    target = el.offsetTop;
+    quietUntil = Date.now() + (reduce ? 150 : 1200);
+    window.scrollTo({ top: target, behavior: reduce ? "auto" : "smooth" });
   };
-  const atHero = () => scrollY < panel.offsetTop - 4;
-  const atPanelTop = () => Math.abs(scrollY - panel.offsetTop) < 4;
+  addEventListener("scroll", () => {
+    if (target !== null && Math.abs(scrollY - target) < 2) { target = null; quietUntil = Math.max(quietUntil - 900, Date.now() + 350); }
+  }, { passive: true });
+  const moving = () => target !== null || Date.now() < quietUntil;
   addEventListener("wheel", (e) => {
-    if (!on() || e.ctrlKey) return;
-    if (Date.now() < lock) { e.preventDefault(); return; }
-    if (e.deltaY > 4 && atHero()) { e.preventDefault(); go(panel); }
-    else if (e.deltaY < -4 && (atPanelTop() || (scrollY < panel.offsetTop + 4 && !atHero()))) { e.preventDefault(); go(hero); }
+    if (!on() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (moving()) { e.preventDefault(); return; }
+    const top = panel.offsetTop;
+    if (e.deltaY > 2 && scrollY < top - 2) { e.preventDefault(); go(panel); }
+    else if (e.deltaY < -2 && scrollY > 2 && scrollY <= top + 2) { e.preventDefault(); go(hero); }
   }, { passive: false });
   addEventListener("keydown", (e) => {
     if (!on() || e.target.closest("input, textarea, select")) return;
     const down = ["PageDown", "ArrowDown", " "].includes(e.key) && !e.shiftKey;
     const up = ["PageUp", "ArrowUp"].includes(e.key) || (e.key === " " && e.shiftKey);
-    if (down && atHero()) { e.preventDefault(); go(panel); }
-    else if (up && atPanelTop()) { e.preventDefault(); go(hero); }
+    if (!down && !up) return;
+    e.preventDefault();
+    if (moving()) return;
+    if (down) go(panel); else go(hero);
   });
+  // if the window is left between the two screens (a resize, a scrollbar drag), settle on the nearer one
+  let t = 0;
+  addEventListener("scroll", () => {
+    if (!on() || target !== null) return;
+    clearTimeout(t);
+    t = setTimeout(() => { const top = panel.offsetTop; if (scrollY > 2 && scrollY < top - 2) go(scrollY < top / 2 ? hero : panel); }, 220);
+  }, { passive: true });
   // links to #work land on the panel the same way
   document.querySelectorAll('a[href="#work"]').forEach((a) => a.addEventListener("click", (e) => { if (on()) { e.preventDefault(); go(panel); } }));
 })();
