@@ -509,18 +509,12 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 .fc { position: relative; }
 .fc__track { position: relative; outline: none; --w: 64%; --gap: clamp(20px, 3vw, 48px); }
 .fc__track:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 12px; }
-.fw__it { position: absolute; top: 0; left: calc((100% - var(--w)) / 2); width: var(--w); border-top: 1px solid var(--rule); padding-top: 24px; opacity: .38; transform: translateX(calc(var(--o, 0) * (100% + var(--gap)))); transition: transform .7s var(--ease), opacity .5s var(--ease); }
+.fw__it { position: absolute; top: 0; left: calc((100% - var(--w)) / 2); width: var(--w); border-top: 1px solid var(--rule); padding-top: 24px; opacity: .38; transform: translateX(calc(var(--o, 0) * (100% + var(--gap)))); transition: transform .9s cubic-bezier(.45, 0, .2, 1), opacity .9s cubic-bezier(.45, 0, .2, 1); }
 .fw__it.is-on { opacity: 1; }
-.fw__it.is-wrap { transition: none; opacity: 0; }
+.fw__it.is-wrap { transition: none; }
 .fc.is-l { cursor: w-resize; }
 .fc.is-r { cursor: e-resize; }
 .fc.is-l .fw__it, .fc.is-r .fw__it { cursor: inherit; }
-.fc__ctl { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 20px calc((100% - 64%) / 2) 0; }
-.fc__n { margin-right: 8px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.fc__b { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--ink); cursor: pointer; transition: background-color .2s, border-color .2s; }
-.fc__b:hover { background: rgb(27 26 23 / .05); border-color: rgb(27 26 23 / .3); }
-.fc__b:disabled { opacity: .35; cursor: default; background: none; }
-.fc__b svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .fw__it h3 { font: 400 clamp(30px, 3vw, 42px)/1.1 var(--serif); letter-spacing: -.01em; }
 .fw__it h3 a { color: inherit; text-decoration: none; }
 .fw__it h3 a:hover { color: var(--accent); }
@@ -549,7 +543,6 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 
 @media (max-width: 860px) {
   .fc__track { --w: 84%; --gap: 14px; touch-action: pan-y; }
-  .fc__ctl { margin: 16px 8% 0; }
-  .kinds__list a { grid-template-columns: 1fr auto 20px; row-gap: 6px; }
+    .kinds__list a { grid-template-columns: 1fr auto 20px; row-gap: 6px; }
   .kinds__list em { grid-column: 1 / -1; grid-row: 2; }
 }

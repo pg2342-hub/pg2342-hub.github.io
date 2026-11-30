@@ -310,16 +310,18 @@
 })();
 
 /* flagship carousel on the Work page: one build in the middle and the other two on either side, looping.
-   Rest the cursor on either side and the build there slides to the middle; arrows, arrow keys and swipe
-   also work. Nothing moves on its own. */
+   Rest the cursor on either side and the build there slides to the middle; clicking a side, the arrow keys
+   and swipe also work. Nothing moves on its own. */
 (() => {
   const fc = document.querySelector("[data-fc]");
   if (!fc) return;
   const track = fc.querySelector(".fc__track");
+  // a copy of each build sits off screen, so a build coming round the loop slides in from the edge
+  // instead of jumping across the middle
+  const real = [...track.children];
+  real.forEach((s) => { const c = s.cloneNode(true); c.dataset.copy = ""; track.append(c); });
   const slides = [...track.children];
   const N = slides.length;
-  const n = fc.querySelector(".fc__n");
-  const [prev, next] = fc.querySelectorAll(".fc__b");
   const hover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   let cur = 0, last = {};
   // -1 left, 0 middle, 1 right (and further out if there are ever more than three)
@@ -328,7 +330,7 @@
   const show = () => {
     slides.forEach((s, i) => {
       const o = off(i);
-      // a build that wraps from one side to the other jumps there unseen, then fades back in
+      // a build that wraps from one end to the other does it off screen, without a transition
       const wraps = last[i] !== undefined && Math.abs(o - last[i]) > 1;
       s.classList.toggle("is-wrap", wraps);
       s.style.setProperty("--o", o);
@@ -338,11 +340,8 @@
       last[i] = o;
       if (wraps) requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove("is-wrap")));
     });
-    n.textContent = `${cur + 1} / ${N}`;
   };
   const go = (d) => { cur = (cur + d + N) % N; show(); };
-  prev.addEventListener("click", () => go(-1));
-  next.addEventListener("click", () => go(1));
   track.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
@@ -380,5 +379,5 @@
   show();
   fit();
   new ResizeObserver(fit).observe(track);
-  slides.forEach((s) => s.querySelector("img")?.addEventListener("load", fit));
+  real.forEach((s) => s.querySelector("img")?.addEventListener("load", fit));
 })();
