@@ -1,4 +1,4 @@
-/* Demo kit: the Field Guide look (see DESIGN.md in the portfolio site) for every build's demo page.
+/* Demo kit: the site look on a white page, light gray cards (see DESIGN.md in the portfolio site) for every build's demo page.
    Link it from a demo with <link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css">. */
 @import url("../fonts/fonts.css");
 @font-face { font-family: "General Sans"; src: url("../fonts/general-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -6,7 +6,7 @@
 @font-face { font-family: "General Sans"; src: url("../fonts/general-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 
 :root {
-  --paper: #f4f2ec; --ink: #1b1a17; --ink-2: #57544c; --rule: rgb(27 26 23 / .14); --rule-soft: rgb(27 26 23 / .07);
+  --paper: #ffffff; --card: #f7f7f5; --ink: #1b1a17; --ink-2: #57544c; --rule: rgb(27 26 23 / .14); --rule-soft: rgb(27 26 23 / .07);
   --green: #24513c; --green-deep: #1b3f2e; --green-wash: #dce6dc;
   --tint-1: #dfe7dc; --tint-2: #e8eadc; --tint-3: #d6e1d8;
   --serif: "Newsreader", "Libre Caslon Display", Georgia, serif;
@@ -81,7 +81,7 @@ caption { text-align: left; font-size: 14px; padding-bottom: 8px; }
 .badge.nogo, .badge.no-go, .decision.no-go, span.verdict.nogo, span.verdict.no-go, .is-nogo { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .badge.partial, .decision.partial, span.verdict.partial, .is-partial { border-style: dashed; }
 
-/* panels: flat paper, hairline outline; only screenshots float */
+/* panels: hairline outline on white; cards that need a fill use var(--card); only screenshots float */
 .panel, .card { border: 1px solid var(--rule); border-radius: 16px; padding: 20px 22px; background: transparent; margin: 0 0 16px; }
 .frame { border-radius: 24px; padding: 28px; background: var(--tint-1); overflow: hidden; }
 .frame > img, .frame > svg, .frame > canvas, .shot { display: block; background: #fff; border-radius: 12px; box-shadow: 0 1px 0 rgb(27 26 23 / .06), 0 30px 60px -30px rgb(27 26 23 / .45); }
