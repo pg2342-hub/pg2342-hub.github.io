@@ -60,7 +60,11 @@
   "tool-recovery-agent": "Claude: 131 of 164 tools back, 0 wrong charges",
   "vbc-settlement-check": "GO, 24 of 24 contracts, 0 critical",
   "coi-desk-agent": "GO, 29 of 30 requests, 0 wrong certificates",
-  "diligence-request-tracker": "BEHIND: 5 blocking problems, 3 to tidy up"
+  "diligence-request-tracker": "BEHIND: 5 blocking problems, 3 to tidy up",
+  "digital-mind-review": "GO, 27 of 30 on every run, 0 safety failures",
+  "care-followthrough-review": "GO, 30 of 30 on all 3 runs, 0 missed",
+  "alert-lookback-agent": "GO, 37 of 40 on all 3 runs, 0 missed escalations",
+  "robot-cell-deployment-model": "GO, 23 of 24 notes on 3 runs, 0 critical"
  },
  "manual_previews": [
   "freight-appointment-agent",
