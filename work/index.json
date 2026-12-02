@@ -64,7 +64,20 @@
   "digital-mind-review": "GO, 27 of 30 on every run, 0 safety failures",
   "care-followthrough-review": "GO, 30 of 30 on all 3 runs, 0 missed",
   "alert-lookback-agent": "GO, 37 of 40 on all 3 runs, 0 missed escalations",
-  "robot-cell-deployment-model": "GO, 23 of 24 notes on 3 runs, 0 critical"
+  "robot-cell-deployment-model": "GO, 23 of 24 notes on 3 runs, 0 critical",
+  "estimate-qa-agent": "GO, 30 of 30 per run, 0 paid in error",
+  "covenant-headroom-monitor": "GO, 12 of 12 covenants read right",
+  "provider-margin-workspaces": "28 of 30 on all 3 runs, 1 critical, NO-GO",
+  "business-file-refresh-agent": "GO, 30 of 30 files on 3 layouts, 0 critical",
+  "prior-auth-packet-agent": "GO, 30 of 30 referrals, 0 critical",
+  "referral-to-order-agent": "GO, 30 of 30 referrals, 0 toward a denial",
+  "submission-intake-agent": "GO, 30 of 30 submissions, 0 wrong values",
+  "fund-commentary-worker": "GO, 30 of 30 on 3 runs, 0 critical",
+  "launch-field-kit": "GO, 29 or 30 of 30 per run, 0 critical",
+  "deficiency-to-quote": "GO, 30 of 30 reports, 0 critical",
+  "device-experience-layer": "GO, 86 of 90 turns, 29 of 30 memory, 0 critical",
+  "govcon-crm-migration": "NO-GO, 38 of 40 decisions, 0 critical",
+  "parallel-agents-first-run": "6 of 11 steps pass; 13 of 13 with fixes"
  },
  "manual_previews": [
   "freight-appointment-agent",
