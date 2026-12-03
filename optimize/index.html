@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>golive optimize by Pranav Gudise</title>
+<meta name="description" content="Cut your AI agent's model bill, with proof nothing broke: replay your real conversations against a cheaper setup and ship only what passes.">
+<link rel="canonical" href="https://pranavgudise.dev/optimize/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- fonts -->
+<link rel="preload" href="../fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* General Sans, ITF Free Font License (fontshare.com): official files, unmodified, self-hosted */
+@font-face { font-family: "General Sans"; src: url("../fonts/general-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../fonts/general-sans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../fonts/general-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+</style>
+<script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site2.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="mark__needle"><path class="mark__fill" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="mark__pin" cx="12" cy="12" r=".7"/></svg><span class="brand__name">Pranav Gudise</span></a>
+    <nav class="nav" aria-label="Pages"><a href="../builds/">Work</a><a href="../about/">About</a><a href="../tools/">Tools</a></nav>
+    <div class="top__end">
+    <div class="contact" id="contact-menu-wrap"><button class="pill contact__btn" type="button" aria-expanded="false" aria-controls="contact-menu">Contact me <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><div class="contact__menu" id="contact-menu"><div class="contact__list"><a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn <span>Message me</span></a><a href="../pranav-gudise-cv.pdf">CV <span>PDF</span></a></div></div></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="op">
+    <div class="wrap">
+      <p class="op__kicker">golive optimize</p>
+      <h1 class="op__h">Cut your AI agent&rsquo;s model bill, with proof nothing broke.</h1>
+      <p class="op__intro">I replay your agent&rsquo;s real conversations against cheaper setups (a smaller model, a shorter prompt) and tell you which one can ship. Every answer comes with the conversations it was tested on, and a gate in your CI so it stays safe after the switch.</p>
+      <div class="op__cta"><a class="op__btn" href="https://www.linkedin.com/in/pranav-gudise/">Message me on LinkedIn</a><a class="op__link" href="../golive-gate/release/">See it on a support agent</a></div>
+
+      <div class="op__proof" aria-label="Results from the support agent demo">
+        <div><b>95%</b><span>lower cost per conversation, moving a support agent from Claude Sonnet 5.5 to Claude Haiku 5.5</span></div>
+        <div><b>100 of 100</b><span>conversations still pass, on all 3 runs, after two prompt fixes</span></div>
+        <div><b>2 of 3</b><span>tries blocked before they shipped, one for refunding $289 orders over the agent&rsquo;s $200 limit</span></div>
+        <p class="op__src">From the <a href="../golive-gate/release/">release gate demo</a>: 100 made-up support conversations, real Claude replies, recorded once and replayed.</p>
+      </div>
+
+      <div class="op__sec">
+        <h2>How it works</h2>
+        <ol class="op__steps">
+          <li><b>Your conversations become test cases.</b> You send a log export. I sample it by type of conversation and scrub emails, phone numbers and card numbers before anything else happens.</li>
+          <li><b>Replay against what really happened.</b> Each conversation runs with the tool results recorded at the time. If a cheaper setup tries something the original never did, like an extra refund, it is caught and nothing real is touched.</li>
+          <li><b>Cheaper setups, side by side.</b> Smaller models and shorter prompts run against your current agent on the same conversations, several times each, so a slip on one run in three still shows.</li>
+          <li><b>Ship, hold or block.</b> You get one decision per setup, the money it saves, and the exact conversations it breaks. The winner comes as a pull request, with the gate in your CI.</li>
+        </ol>
+      </div>
+
+      <div class="op__sec">
+        <h2>Pricing</h2>
+        <div class="op__prices">
+          <div class="op__price op__price--first"><h3>First three teams</h3><b>Free</b><p>In exchange for a case study I can publish, with your company and customers left out.</p></div>
+          <div class="op__price"><h3>After that</h3><b>$3,000 to $5,000</b><p>A flat fee per optimization, depending on the size of the agent. Or 20% of the first year&rsquo;s measured savings, if you prefer to pay only for what ships.</p></div>
+        </div>
+      </div>
+
+      <div class="op__sec op__two">
+        <div>
+          <h2>What I need from you</h2>
+          <ul class="op__list">
+            <li>An export of a few hundred logged conversations, with the tool calls and their results</li>
+            <li>The agent&rsquo;s prompt and tool definitions</li>
+            <li>A way to call the models: your API key in your own CI, or a key with a spending cap</li>
+          </ul>
+        </div>
+        <div>
+          <h2>What you get</h2>
+          <ul class="op__list">
+            <li>A report: every setup tried, its decision, cost and speed, and the conversations it broke</li>
+            <li>The winning setup as a pull request</li>
+            <li>The test cases and the release gate in your CI, built on <a href="../tools/">golive-gate</a>, which is open source</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="op__sec">
+        <h2>Questions</h2>
+        <dl class="op__faq">
+          <dt>What if no cheaper setup passes?</dt><dd>Then the answer is to keep what you have, and you get the report and the gate showing why. On the savings plan you pay nothing.</dd>
+          <dt>Which models and frameworks?</dt><dd>Any agent I can call from code or over HTTP, on any provider. golive-gate does not depend on one.</dd>
+          <dt>Where does our data go?</dt><dd>Conversations are scrubbed before they become test cases, and the work can run entirely in your own environment.</dd>
+          <dt>How long does it take?</dt><dd>About two weeks from the log export to the pull request, most of it waiting on model runs.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="close" id="contact" aria-label="Contact">
+    <div class="wrap">
+      <p class="findme">Find me on <a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn</a>, on GitHub at <a href="https://github.com/pg2342-hub">pg2342-hub</a>, or email <a href="mailto:pranav.gudise@stern.nyu.edu">pranav.gudise@stern.nyu.edu</a>.</p>
+      <div class="foot"><span class="foot__c">&copy; 2026 Pranav Gudise</span><a class="fm" id="fm" href="https://www.last.fm/" hidden><span class="fm__art"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1a17"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="7" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="4.2" fill="#dce6dc"/><circle cx="16" cy="16" r="1" fill="#1b1a17"/></svg></span><span class="fm__txt"><b></b><span></span></span></a></div>
+    </div>
+  </section>
+</main>
+<script>document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (!b) return; navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); }).catch(() => {}); });</script>
+<script src="../site.js" defer></script>
+</body>
+</html>
