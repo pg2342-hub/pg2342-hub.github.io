@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visual Context Extractor case study | Pranav Gudise</title>
+<meta name="description" content="How I built a tool that turns client screenshots and diagrams into source-cited findings a consultant confirms: 50+ users across 10+ engagements, about 60% less manual post-processing.">
+<link rel="canonical" href="https://pranavgudise.dev/work/visual-context-extractor/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- fonts -->
+<link rel="preload" href="../../fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+/* General Sans, ITF Free Font License (fontshare.com): official files, unmodified, self-hosted */
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+</style>
+<script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../site2.css?v=18">
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="mark__needle"><path class="mark__fill" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="mark__pin" cx="12" cy="12" r=".7"/></svg><span class="brand__name">Pranav Gudise</span></a>
+    <nav class="nav" aria-label="Pages"><a href="../../builds/">Work</a><a href="../../about/">About</a><a href="../../tools/">Tools</a></nav>
+    <div class="top__end">
+    <div class="contact" id="contact-menu-wrap"><button class="pill contact__btn" type="button" aria-expanded="false" aria-controls="contact-menu">Contact me <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><div class="contact__menu" id="contact-menu"><div class="contact__list"><a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn <span>Message me</span></a><a href="../../pranav-gudise-cv.pdf">CV <span>PDF</span></a></div></div></div>
+    </div>
+  </div>
+</header>
+<main id="main" class="cs">
+  <div class="cs__cover ft__pic ft__pic--vce flow">
+
+            <div class="mo mo--white" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="3.8">
+                <div class="mo__card mo__board">
+                  <p class="mo__k">IMG-1 &middot; order-flow-whiteboard</p>
+                  <div class="mo__diag"><svg class="mo__wb" viewBox="0 0 460 200" role="img" aria-label="Order flow: storefront to order queue to ERP; the ERP sends a nightly CSV to the 3PL warehouse">
+                    <defs><marker id="wbArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3c5fa8"/></marker></defs>
+                    <g class="mo__wb-ln" marker-end="url(#wbArrow)"><path d="M122 48H166"/><path d="M292 48H336"/><path d="M385 68V126"/><path d="M298 148H194"/></g>
+                    <g class="mo__wb-box"><rect x="12" y="30" width="110" height="36" rx="6"/><text x="67" y="53">Storefront</text></g>
+                    <g class="mo__wb-box"><rect x="168" y="30" width="124" height="36" rx="6"/><text x="230" y="53">Order queue</text></g>
+                    <g class="mo__wb-box"><rect x="338" y="30" width="94" height="36" rx="6"/><text x="385" y="53">ERP</text></g>
+                    <g class="mo__wb-box"><rect x="60" y="130" width="132" height="36" rx="6"/><text x="126" y="153">3PL warehouse</text></g>
+                    <g class="mo__wb-box"><rect x="300" y="130" width="122" height="36" rx="6"/><text x="361" y="153">Nightly CSV</text></g>
+                    <text class="mo__wb-note" x="246" y="140">SFTP</text>
+                    <g class="mo__wb-pin" data-at=".9"><circle cx="292" cy="30" r="11"/><text x="292" y="34.5">1</text></g>
+                    <g class="mo__wb-pin mo__wb-pin--q" data-at="1.7"><rect x="411" y="119" width="22" height="22" rx="5"/><text x="422" y="134.5">3</text></g>
+                  </svg></div>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="3.8" data-to="7.2">
+                <div class="mo__card">
+                  <p class="mo__fk"><em class="mo__pin">1</em>Fact</p>
+                  <p class="mo__p">Orders pass through a queue before reaching the ERP.</p>
+                  <p class="mo__src">IMG-1</p>
+                  <p class="mo__btns"><b class="mo__btn" data-at="5.4"><span>Confirm</span><span>Confirmed</span></b><span class="mo__ghost">Dismiss</span></p>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="7.2" data-to="10.6">
+                <div class="mo__card">
+                  <p class="mo__in mo__fk mo__fk--c" data-at="7.5"><em class="mo__pin mo__pin--c">2</em>Conflict</p>
+                  <p class="mo__in mo__p" data-at="7.7">The ERP settings screen names a different ERP than your project notes.</p>
+                  <p class="mo__in mo__fk mo__fk--q" data-at="8.6"><em class="mo__pin mo__pin--q">3</em>Open question</p>
+                  <p class="mo__in mo__p" data-at="8.8">Who owns the nightly CSV export to the 3PL?</p>
+                </div>
+              </div>
+            </div>
+            </div>
+
+  <article class="cs__col">
+    <p class="cs__k">Case study</p>
+    <h1>Turning a pile of client screenshots into findings you can trust</h1>
+    <div class="cs__cta"><a class="op__btn" href="https://context-extractor.replit.app/">Try it with your own screenshots</a><span>Single analyses work without signing in.</span></div>
+    <dl class="cs__meta">
+      <div><dt>Role</dt><dd>Product, design and engineering, solo</dd></div>
+      <div><dt>Used across</dt><dd>10+ engagements at a consulting firm</dd></div>
+      <div><dt>Built with</dt><dd>React, Node, PostgreSQL, Claude</dd></div>
+      <div><dt>Links</dt><dd><a href="https://context-extractor.replit.app/">Live app</a> &middot; <a href="https://github.com/pg2342-hub/Visual-Context-Extractor">Code</a></dd></div>
+    </dl>
+
+    <section class="cs__sec cs__intro">
+      <p class="cs__k">The problem</p>
+      <p class="cs__lede">At the start of every engagement, consultants spent hours turning a client&rsquo;s architecture diagrams, screens, code and dashboards into usable analysis. Nobody asked me to fix it, so I built a tool that reads them for you, and shows its work.</p>
+    </section>
+
+    <figure class="cs__frame cs__frame--plain cs__wide cs__solo"><video class="cs__vid" muted loop playsinline preload="none" poster="analyze.jpg" data-src="analyze.mp4" aria-label="Choosing the system design lens, adding a whiteboard and an ERP screenshot, and reading the analysis"></video><figcaption>The live rebuild: pick a lens, drop in a whiteboard and an ERP screen, and read what came back. The 30-second wait is cut.</figcaption></figure>
+
+    <section class="cs__sec">
+      <p class="cs__k">Results</p>
+      <h2>Used by consultants across a firm&rsquo;s engagements.</h2>
+      <div class="cs__nums">
+        <div><b>50+</b><span>active users, from idea to rollout as a solo project</span></div>
+        <div><b>10+</b><span>client engagements</span></div>
+        <div><b>~60%</b><span>less manual post-processing</span></div>
+      </div>
+      <p>To get it beyond early users, I added client project workspaces with uploaded reference documents and approved source metadata, turned feedback into requirements, and wrote the playbook for each new rollout.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Five lenses</p>
+      <h2>Different inputs need different readings.</h2>
+      <ul class="cs__lenses"><li><b>Summarize</b><span>Key observations and the wider context</span></li><li><b>Data points</b><span>Chart or table type, each value with its unit, axes, insights</span></li><li><b>UI elements</b><span>Layout, each element&rsquo;s type, purpose and state, accessibility notes</span></li><li><b>Code</b><span>What it does, issues, and a corrected version</span></li><li><b>System design</b><span>Systems, integrations, data flows, risks, open questions</span></li></ul>
+      <p>Every lens also returns a summary, any readable text, and tags. Text inside images and documents is treated as content, never as instructions to the model.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Making it trustworthy</p>
+      <h2>Five problems, and what I changed.</h2>
+      <ol class="cs__pps">
+      <li class="cs__pp">
+        <h3><span>01</span>Visible versus inferred, never blurred.</h3>
+        <p>An AI reading a whiteboard will happily fill gaps with plausible vendors and protocols. The system design lens keeps what is visible apart from what is inferred, and says unclear rather than inventing infrastructure. This is its real reading of the two sample images.</p>
+        <div class="cs__pair cs__pair--stack">
+          <figure class="cs__frame cs__frame--problem"><figcaption>Problem: a summary that guesses</figcaption><div class="cs__mock"><span class="cs__mock-k">A typical AI summary</span><p>The ERP is <mark>most likely SAP S/4HANA</mark>, connected to the warehouse <mark>through MuleSoft</mark>. Returns are <mark>handled automatically</mark>.</p></div></figure>
+          <figure class="cs__frame cs__frame--solution"><figcaption>Fix: say &ldquo;unclear&rdquo; instead</figcaption><img src="inferred.webp" width="1576" height="400" alt="The tool's architecture overview: returns have no confirmed automated path, and ownership of the CSV is an open question." loading="lazy" decoding="async"></figure>
+        </div>
+      </li>
+      <li class="cs__pp">
+        <h3><span>02</span>You can&rsquo;t trust a finding you can&rsquo;t trace.</h3>
+        <p>Each finding names where it came from: an image (IMG-1), a reference document, or the project notes, and the model marks the spot it read it from. A pin must point at an image the finding actually cites; anything malformed is dropped rather than guessed.</p>
+        <div class="cs__pair cs__pair--even">
+          <figure class="cs__frame cs__frame--problem"><figcaption>Problem: a claim with no source</figcaption><div class="cs__mock"><span class="cs__mock-k">A finding</span><p>Orders pass through a queue before reaching the ERP.</p><span class="cs__mock-q">Says who?</span></div></figure>
+          <figure class="cs__frame cs__frame--solution"><figcaption>Fix: every finding cites and pins its source</figcaption><img src="pins.webp" width="672" height="376" alt="Two client images with numbered pins marking where each finding came from." loading="lazy" decoding="async"></figure>
+        </div>
+      </li>
+      <li class="cs__pp">
+        <h3><span>03</span>Findings are proposals, not answers.</h3>
+        <p>Each analysis proposes up to eight findings: a fact, a conflict between sources, or an open question. Nothing becomes project memory until a person confirms or dismisses it. Confirmed facts feed later analyses, so when a new image disagrees, the tool reports a conflict instead of picking a side.</p>
+        <div class="cs__pair cs__pair--even">
+          <figure class="cs__frame cs__frame--problem"><figcaption>Problem: AI output lands straight in the notes</figcaption><div class="cs__mock"><span class="cs__mock-k">Client notes</span><p>&#10003; ERP polls the queue every 5 minutes<br>&#10003; Nightly CSV goes to the 3PL<br>&#10003; <mark>The returns sync is live</mark></p><span class="cs__mock-q">Nobody checked these</span></div></figure>
+          <figure class="cs__frame cs__frame--solution"><figcaption>Fix: proposals a person confirms</figcaption><img src="cards.webp" width="458" height="499" alt="Proposed findings, a fact and a conflict, each with Confirm, Mark as conflict and Dismiss." loading="lazy" decoding="async"></figure>
+        </div>
+      </li>
+      <li class="cs__pp">
+        <h3><span>04</span>Approving a question isn&rsquo;t answering it.</h3>
+        <p>Found in testing: confirming an open question quietly promoted it into an established fact, so later analyses treated it as answered.</p>
+        <figure class="cs__panel cs__ba">
+          <div><span class="cs__tag">Before</span><span class="cs__btnmock">Confirm</span><small>An open question became a &ldquo;fact&rdquo;</small></div>
+          <div class="cs__arrow" aria-hidden="true">&rarr;</div>
+          <div><span class="cs__tag">After</span><span class="cs__btnmock">Keep as open question</span><small>Carried forward under &ldquo;Open questions: unresolved&rdquo;</small></div>
+        </figure>
+      </li>
+      <li class="cs__pp">
+        <h3><span>05</span>One prompt can&rsquo;t read everything well.</h3>
+        <p>In the original, early outputs still needed a lot of cleanup. I ran SQL on post-launch usage to find where it failed, then added a classification step up front that routes inputs of very different quality to different templates, instead of one prompt trying to handle everything.</p>
+        <figure class="cs__panel">
+          <div class="cs__route">
+            <div class="cs__route-in"><span>Architecture diagram</span><span>UI screen</span><span>Code</span><span>Chart or table</span></div>
+            <div class="cs__route-mid"><b>Classify first</b><small>what kind of input is this, and how clean?</small></div>
+            <div class="cs__route-out"><span>System design</span><span>UI elements</span><span>Describe code</span><span>Data points</span></div>
+          </div>
+        </figure>
+      </li>
+      </ol>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">The review loop</p>
+      <h2>A reviewed picture of the client, one image at a time.</h2>
+      <figure class="cs__frame cs__frame--plain cs__wide cs__loop">
+        <ol class="cs__flow cs__flow--5">
+          <li><b>Images</b><span>Pasted, dropped or browsed, several at once</span></li>
+          <li><b>A lens</b><span>Plus the client project&rsquo;s notes and documents</span></li>
+          <li><b>Proposed findings</b><span>Facts, conflicts and open questions, each cited</span></li>
+          <li><b>A person reviews</b><span>Confirm, mark as conflict, or dismiss</span></li>
+          <li><b>Project memory</b><span>Read by the next analysis</span></li>
+        </ol>
+        <img src="findings.webp" width="1200" height="829" alt="A client project's analysis: two images with numbered pins beside proposed findings to confirm or dismiss." loading="lazy" decoding="async">
+        <figcaption>Inside a client project: the images with their pins, and the findings waiting for review. Every run is saved with the memory it used, so past results can be reviewed.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Rebuilt from scratch</p>
+      <h2>When I lost access to the original, I built it again.</h2>
+      <p>The version you can try is that rebuild: the same five lenses, client projects, reviewed findings and pins, on React, Express and PostgreSQL with Claude, with sign-in for client projects.</p>
+      <ol class="cs__learn">
+        <li><b>The person decides.</b><span>Review is the core act, not an afterthought. The tool proposes; a consultant confirms.</span></li>
+        <li><b>Show the source for every claim.</b><span>A finding nobody can trace is a finding nobody uses.</span></li>
+        <li><b>Quality is found in the usage data.</b><span>The first version worked in demos. Reading where it failed in real use is what got it adopted.</span></li>
+      </ol>
+    </section>
+  </article>
+  <section class="close" id="contact" aria-label="Contact">
+    <div class="wrap">
+      <p class="findme">Find me on <a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn</a>, on GitHub at <a href="https://github.com/pg2342-hub">pg2342-hub</a>, or email <a href="mailto:pranav.gudise@stern.nyu.edu">pranav.gudise@stern.nyu.edu</a>.</p>
+      <div class="foot"><span class="foot__c">&copy; 2026 Pranav Gudise</span><a class="fm" id="fm" href="https://www.last.fm/" hidden><span class="fm__art"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1a17"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="7" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="4.2" fill="#dce6dc"/><circle cx="16" cy="16" r="1" fill="#1b1a17"/></svg></span><span class="fm__txt"><b></b><span></span></span></a></div>
+    </div>
+  </section>
+</main>
+<script>document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (!b) return; navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); }).catch(() => {}); });</script>
+<script>
+// clips load and play only while on screen; reduced motion keeps the poster
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vids = document.querySelectorAll("video[data-src]");
+  if (still || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: "200px 0px" });
+  vids.forEach((v) => io.observe(v));
+})();
+</script>
+<script src="../../site.js?v=3" defer></script>
+<script src="../../flow.js" defer></script>
+</body>
+</html>

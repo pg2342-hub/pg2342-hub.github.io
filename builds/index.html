@@ -20,7 +20,7 @@
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="../site2.css?v=9">
+<link rel="stylesheet" href="../site2.css?v=17">
 
 </head>
 <body>
@@ -114,16 +114,23 @@
           <p class="fw__rel"><span>Related</span> <a href="https://pg2342-hub.github.io/frontdesk-call-gate/">Front desk call gate</a> <i>&middot;</i> <a href="https://pg2342-hub.github.io/voice-agent-bakeoff/">Voice agent bake-off</a> <i>&middot;</i> <a href="https://pg2342-hub.github.io/appointment-agent-eval/">Appointment agent eval</a></p>
         </li>
         <li class="ft ">
-          <a class="ft__pic ft__pic--vce flow" href="https://context-extractor.replit.app/" aria-label="Visual Context Extractor">
+          <a class="ft__pic ft__pic--vce flow" href="../work/visual-context-extractor/" aria-label="Visual Context Extractor">
             <div class="mo mo--white" data-mo="10.6" data-still="10" aria-hidden="true">
               <div class="mo__scene" data-from="0" data-to="3.8">
                 <div class="mo__card mo__board">
                   <p class="mo__k">IMG-1 &middot; order-flow-whiteboard</p>
-                  <div class="mo__diag">
-                    <span style="left:4%;top:16%">Storefront</span><span style="left:36%;top:16%">Order queue<em class="mo__pin" data-at=".9">1</em></span><span style="left:74%;top:16%">ERP</span>
-                    <span style="left:14%;top:62%">3PL warehouse</span><span style="left:62%;top:62%">Nightly CSV<em class="mo__pin mo__pin--q" data-at="1.7">3</em></span>
-                    <i class="mo__ln" style="left:24%;top:30%;width:12%"></i><i class="mo__ln" style="left:62%;top:30%;width:12%"></i><i class="mo__ln mo__ln--v" style="left:80%;top:36%;height:28%"></i><i class="mo__ln" style="left:38%;top:76%;width:24%"></i>
-                  </div>
+                  <div class="mo__diag"><svg class="mo__wb" viewBox="0 0 460 200" role="img" aria-label="Order flow: storefront to order queue to ERP; the ERP sends a nightly CSV to the 3PL warehouse">
+                    <defs><marker id="wbArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3c5fa8"/></marker></defs>
+                    <g class="mo__wb-ln" marker-end="url(#wbArrow)"><path d="M122 48H166"/><path d="M292 48H336"/><path d="M385 68V126"/><path d="M298 148H194"/></g>
+                    <g class="mo__wb-box"><rect x="12" y="30" width="110" height="36" rx="6"/><text x="67" y="53">Storefront</text></g>
+                    <g class="mo__wb-box"><rect x="168" y="30" width="124" height="36" rx="6"/><text x="230" y="53">Order queue</text></g>
+                    <g class="mo__wb-box"><rect x="338" y="30" width="94" height="36" rx="6"/><text x="385" y="53">ERP</text></g>
+                    <g class="mo__wb-box"><rect x="60" y="130" width="132" height="36" rx="6"/><text x="126" y="153">3PL warehouse</text></g>
+                    <g class="mo__wb-box"><rect x="300" y="130" width="122" height="36" rx="6"/><text x="361" y="153">Nightly CSV</text></g>
+                    <text class="mo__wb-note" x="246" y="140">SFTP</text>
+                    <g class="mo__wb-pin" data-at=".9"><circle cx="292" cy="30" r="11"/><text x="292" y="34.5">1</text></g>
+                    <g class="mo__wb-pin mo__wb-pin--q" data-at="1.7"><rect x="411" y="119" width="22" height="22" rx="5"/><text x="422" y="134.5">3</text></g>
+                  </svg></div>
                 </div>
               </div>
               <div class="mo__scene" data-from="3.8" data-to="7.2">
@@ -144,7 +151,7 @@
               </div>
             </div>
           </a>
-          <p class="ft__cap"><a href="https://context-extractor.replit.app/">Visual Context Extractor</a><i>/</i><span>Live app</span><i>/</i>Turns screenshots and diagrams into findings.</p>
+          <p class="ft__cap"><a href="../work/visual-context-extractor/">Visual Context Extractor</a><i>/</i><span>Live app</span><i>/</i>Turns screenshots and diagrams into findings.</p>
           <p class="fw__rel"><span>Related</span> <a href="https://pg2342-hub.github.io/partner-deliverable-qa/">Partner deliverable QA</a></p>
         </li>
         <li class="ft ft--big">
@@ -202,7 +209,7 @@
     </div>
   </section>
 </main>
-<script src="../work/index.js?v=3"></script>
+<script src="../work/index.js?v=4"></script>
 <script src="../site.js?v=3" defer></script>
 <script src="../flow.js" defer></script>
 </body>
