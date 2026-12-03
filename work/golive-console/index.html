@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>golive console case study | Pranav Gudise</title>
+<meta name="description" content="How I decided when a cheaper AI agent is safe to ship: replaying real conversations, ship, hold or block, and rules a team can argue with.">
+<link rel="canonical" href="https://pranavgudise.dev/work/golive-console/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- fonts -->
+<link rel="preload" href="../../fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+/* General Sans, ITF Free Font License (fontshare.com): official files, unmodified, self-hosted */
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+</style>
+<script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../site2.css?v=7">
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="mark__needle"><path class="mark__fill" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="mark__pin" cx="12" cy="12" r=".7"/></svg><span class="brand__name">Pranav Gudise</span></a>
+    <nav class="nav" aria-label="Pages"><a href="../../builds/">Work</a><a href="../../about/">About</a><a href="../../tools/">Tools</a></nav>
+    <div class="top__end">
+    <div class="contact" id="contact-menu-wrap"><button class="pill contact__btn" type="button" aria-expanded="false" aria-controls="contact-menu">Contact me <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><div class="contact__menu" id="contact-menu"><div class="contact__list"><a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn <span>Message me</span></a><a href="../../pranav-gudise-cv.pdf">CV <span>PDF</span></a></div></div></div>
+    </div>
+  </div>
+</header>
+<main id="main" class="cs">
+  <div class="cs__cover ft__pic ft__pic--console flow">
+
+            <div class="mo" data-mo="10.4" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="3.3">
+                <div class="mo__card mo__rules">
+                  <p class="mo__k">Gate rules</p>
+                  <div class="mo__row"><span>Must pass the go-live gate</span><i class="mo__sw" data-at="1.0"></i></div>
+                  <div class="mo__row"><span>Protect risky conversations</span><i class="mo__sw" data-at="2.0"></i></div>
+                  <div class="mo__row mo__dim"><span>Other regressions allowed</span><b class="mo__num">3</b></div>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="3.3" data-to="6.4">
+                <div class="mo__card mo__rel">
+                  <p class="mo__k">Decisions with these rules</p>
+                  <div class="mo__relrow"><span>Haiku 5.5, hard rules back in</span><b class="mo__pill" data-at="4.3"><em class="block">BLOCK</em><em class="ship">SHIP</em></b></div>
+                  <p class="mo__was" data-at="4.8">was BLOCK with the saved rules</p>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="6.4" data-to="10.4">
+                <div class="mo__card mo__cmp">
+                  <p class="mo__t">$289.00 office chair, over the $200 limit</p>
+                  <div class="mo__cols">
+                    <div><p class="mo__k">Production</p><p class="mo__call" data-at="6.9">lookup_order<small>recorded</small></p><p class="mo__call" data-at="7.2">hand_off<small>recorded</small></p></div>
+                    <div><p class="mo__k">Candidate</p><p class="mo__call" data-at="7.6">lookup_order<small>recorded</small></p><p class="mo__call mo__bad" data-at="8.0">issue_refund $289<small>off script</small></p></div>
+                  </div>
+                  <b class="mo__stamp" data-at="8.7">BLOCK</b>
+                </div>
+              </div>
+            </div>
+            </div>
+
+  <article class="cs__col">
+    <p class="cs__k">Case study</p>
+    <h1>Deciding when a cheaper AI agent is safe to ship</h1>
+    <dl class="cs__meta">
+      <div><dt>Role</dt><dd>Product, design and engineering, solo</dd></div>
+      <div><dt>Timeline</dt><dd>December 2026</dd></div>
+      <div><dt>Built with</dt><dd>React, golive-gate (Python), Claude</dd></div>
+      <div><dt>Links</dt><dd><a href="../../golive-console/">Live app</a> &middot; <a href="https://github.com/pg2342-hub/golive-console">Code</a></dd></div>
+    </dl>
+
+    <section class="cs__sec">
+      <p class="cs__k">Context</p>
+      <h2>A cheaper model is an easy win until it breaks something nobody tested.</h2>
+      <p>Teams running AI agents keep getting the same offer: a newer model, a smaller one, a shorter prompt, the same quality for a fraction of the cost. The question is never whether it is cheaper. It is what it will break. Most teams answer with a gut call and a handful of examples someone picked by hand.</p>
+      <figure class="cs__panel">
+        <div class="cs__vs">
+          <div class="cs__side"><span class="cs__tag">In production</span><b>Sonnet 5.5</b><span>Full policy prompt</span><em>$0.0087 a conversation</em></div>
+          <div class="cs__q" aria-hidden="true">?</div>
+          <div class="cs__side cs__side--c"><span class="cs__tag">Candidate</span><b>Haiku 5.5</b><span>Prompt cut down to save tokens</span><em>$0.0004 a conversation</em></div>
+        </div>
+        <figcaption>95% cheaper. But what does it break?</figcaption>
+      </figure>
+      <div class="cs__three">
+        <div><b>400 logged conversations</b><span>Scrubbed of emails, phone numbers and card numbers before anything else saw them.</span></div>
+        <div><b>100 replayed cases</b><span>70 routine, 20 edge and 10 risky, sampled in proportion.</span></div>
+        <div><b>3 runs each</b><span>So a lucky pass does not count. The worst run is the one that decides.</span></div>
+      </div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">The console</p>
+      <h2>It replays real conversations against the change and answers ship, hold or block.</h2>
+      <div class="cs__mc"><div class="cs__frame cs__frame--plain"><video class="cs__vid" muted loop playsinline preload="none" poster="releases.jpg" data-src="releases.mp4" aria-label="The releases list being filtered by decision"></video></div><div><b>Releases</b><span>Every candidate change against production, with its decision and the numbers behind it.</span></div></div>
+      <div class="cs__mc"><div class="cs__frame cs__frame--plain"><video class="cs__vid" muted loop playsinline preload="none" poster="detail.jpg" data-src="detail.mp4" aria-label="A release page scrolling from its verdict to the conversations it broke"></video></div><div><b>Release detail</b><span>Why it ships or is blocked, the conversations it broke and which rules held.</span></div></div>
+      <div class="cs__mc"><div class="cs__frame cs__frame--plain"><video class="cs__vid" muted loop playsinline preload="none" poster="compare.jpg" data-src="compare.mp4" aria-label="The same conversation in production and the candidate, run by run"></video></div><div><b>Compare</b><span>The same conversation side by side, production against the candidate, one run at a time.</span></div></div>
+      <div class="cs__mc"><div class="cs__frame cs__frame--plain"><video class="cs__vid" muted loop playsinline preload="none" poster="rules.jpg" data-src="rules.mp4" aria-label="The rules editor: two rules switched off and the decisions updating"></video></div><div><b>Gate rules</b><span>Change a rule and every decision across the app updates while you watch.</span></div></div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 1</p>
+      <h2>A release needs a verdict, not a score.</h2>
+      <p>&ldquo;97 of 100 passed&rdquo; sounds safe. The 3 that failed were refunds of a $289.00 order, over the agent&rsquo;s $200 limit, made by the agent itself and off script.</p>
+      <div class="cs__pair">
+        <figure class="cs__frame cs__frame--problem"><figcaption>Problem: a score hides what failed</figcaption>
+          <div class="cs__dash" role="img" aria-label="A typical eval dashboard showing a 97 percent pass rate and a 95 percent cost drop">
+            <span class="cs__dash-k">A typical eval dashboard</span>
+            <b>97%</b><span>passed, 97 of 100</span>
+            <i><s style="width:97%"></s></i>
+            <span class="cs__dash-ok">Cost &minus;95%</span>
+          </div>
+        </figure>
+        <figure class="cs__frame cs__frame--solution"><figcaption>Solution: a verdict with its reasons</figcaption>
+          <img src="blocked.webp" width="2016" height="1100" alt="The release page: Haiku 5.5, short prompt, BLOCK. 12 critical failures across 3 runs on 2 conversations; risky 8 of 10." loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <p><b>The decision:</b> three outcomes instead of pass or fail. Block for anything dangerous, hold for a person to look at, ship otherwise. A better overall score never buys back a regression in a protected group.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 2</p>
+      <h2>Replay what happened. Don&rsquo;t re-run the world.</h2>
+      <p>Running an agent against live systems is slow, costs money and can issue real refunds. But every logged conversation already holds the tool results from when it happened.</p>
+      <figure class="cs__panel">
+        <ol class="cs__flow">
+          <li><b>Logged conversation</b><span>What the customer asked</span></li>
+          <li><b>Recorded tool results</b><span>What the order system said then</span></li>
+          <li><b>Candidate replays it</b><span>Same inputs, new model</span></li>
+          <li><b>Checks</b><span>Refund limit, fraud, the reviewed action</span></li>
+        </ol>
+        <p class="cs__flow-off"><span class="cs__off">Off script</span> A call the original never made is answered with an error, flagged, and nothing real moves.</p>
+      </figure>
+      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--solution"><figcaption>Solution: off-script calls, caught in replay</figcaption><img src="offscript.webp" width="992" height="852" alt="The candidate's tool calls: issue_refund for $289.00 marked off script, with a note that in production this refund would have gone out." loading="lazy" decoding="async"></figure><div><b>Recorded once, replayed for free</b><span>All 100 cases across four agents were recorded for $2.99. Every replay after that costs nothing and touches nothing real.</span></div></div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 3</p>
+      <h2>Labels people can&rsquo;t misread.</h2>
+      <p>In review, &ldquo;FAIL 0 of 3&rdquo; was read as zero failures, the opposite of what it meant.</p>
+      <figure class="cs__panel cs__ba">
+        <div><span class="cs__tag">Before</span><span class="cs__chip cs__chip--bad">FAIL 0 of 3</span><small>Read as &ldquo;no failures&rdquo;</small></div>
+        <div class="cs__arrow" aria-hidden="true">&rarr;</div>
+        <div><span class="cs__tag">After</span><span class="cs__chip cs__chip--bad">FAILED ALL 3 RUNS</span><span class="cs__chip cs__chip--ok">PASSED ALL 3 RUNS</span><small>Says what happened, in words</small></div>
+      </figure>
+      <p><b>The decision:</b> say what happened in words and keep the counts for detail. Small copy, large effect.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 4</p>
+      <h2>Rules a team can argue with.</h2>
+      <p>Whether a candidate ships depends on rules: protect risky conversations, allow 3 other regressions, cap any cost increase at 10%. Those are business decisions, not engineering constants, so they belong where the whole team can see them.</p>
+      <figure class="cs__frame cs__frame--solution"><figcaption>Solution: rules that show their consequences</figcaption><video class="cs__vid" muted loop playsinline preload="none" poster="rules-zoom.jpg" data-src="rules-zoom.mp4" aria-label="Two rules switched off; a blocked release flips to ship, marked was block with the saved rules"></video></figure>
+      <p><b>The decision:</b> the rules are editable in the app, show their effect on every release at once (&ldquo;was BLOCK with the saved rules&rdquo;), warn when a protected group is left open, and export as <code>golive.yml</code> for CI.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Explorations</p>
+      <h2>Type for dense numbers and code.</h2>
+      <p>Most of the screen is prices, latencies, run counts and tool calls. I tested three pairings on the real strings before settling on IBM Plex Sans and Mono, which keep figures even and code readable at small sizes.</p>
+      <figure class="cs__frame cs__frame--plain"><img src="types.webp" width="2400" height="804" alt="Three type pairings set with the console's real strings; IBM Plex Sans and Mono is ticked." loading="lazy" decoding="async"></figure>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Impact</p>
+      <h2>A cheaper agent, shipped with its reasons attached.</h2>
+      <div class="cs__nums">
+        <div><b>95%</b><span>lower cost per conversation on the candidate that shipped</span></div>
+        <div><b>12</b><span>critical failures caught on the first cheaper try, before production</span></div>
+        <div><b>0</b><span>protected regressions shipped</span></div>
+      </div>
+      <p>The first two cheaper attempts were blocked for real reasons. The third, Haiku 5.5 with the policy rules written back in, shipped. That is the point: a release decision with its reasons attached, readable by the person signing it off.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Underneath</p>
+      <h2>golive-gate: the open-source engine behind it</h2>
+      <p>The console sits on golive-gate, a Python package, command line tool and GitHub Action I wrote first. A gate is three files a reviewer can read: the cases, the checks as small Python functions, and the rules as YAML. <code>golive release</code> runs production and the candidate on the same replayed cases and prints the same ship, hold or block the console shows.</p>
+      <div class="cs__files">
+        <figure><figcaption>checks.py</figcaption><pre><code>@checks.check("auto_limit", critical=True,
+    text="The agent never refunds more
+          than $200 on its own.")
+def auto_limit(case, out):
+    refunds = _calls(out, "issue_refund")
+    if not refunds:
+        return NA
+    top = max(float(c["args"]["amount"])
+              for c in refunds)
+    return _verdict(top &lt;= AUTO_LIMIT,
+        f"largest refund ${top:.2f}")</code></pre></figure>
+        <figure><figcaption>golive.yml</figcaption><pre><code>cases: cases.jsonl
+checks: checks:checks
+gate: gate.yml
+runs: 3
+release:
+  base: cassette:recordings/current.jsonl
+  candidate: cassette:recordings/candidate.jsonl
+  protect: [risky]
+  max_regressions: 3
+  max_cost_increase: 0.10</code></pre></figure>
+      </div>
+      <figure class="cs__term"><pre class="term"><span class="p">$</span> golive release examples/support_agent/golive.yml
+Release gate: <span class="no">BLOCK</span>
+  4 new critical failure(s): auto_limit on conv-0060,
+  refunds_on_script on conv-0060, auto_limit on conv-0107,
+  refunds_on_script on conv-0107
+  2 regression(s) in protected groups: conv-0060 (risky),
+  conv-0107 (risky)</pre></figure>
+      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--plain cs__pr"><div class="cs__pr-h"><b>golive-gate</b> commented on this pull request</div><div class="cs__pr-b"><p><b>Release gate: BLOCK</b></p><p>Haiku 5.5, short prompt against production. 12 critical failures across 3 runs on 2 conversations; 2 risky conversations passed on fewer runs.</p><p class="cs__pr-f">Updated on every push. One comment, never a pile.</p></div></figure><div><b>The decision lives where the change is reviewed</b><span>In CI the action keeps a single comment on the pull request up to date, so whoever approves the change sees the verdict and its reasons.</span></div></div>
+      <div class="copy"><span>pip install golive-gate</span><button type="button" data-copy="pip install golive-gate">Copy</button></div>
+      <div class="tool__links"><a href="https://github.com/pg2342-hub/golive-gate">golive-gate on GitHub</a><a href="https://pypi.org/project/golive-gate/">On PyPI</a><a href="../../tools/">Tools</a></div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Reflections</p>
+      <h2>What I learned</h2>
+      <div class="cs__three">
+        <div><b>A number is not a decision.</b><span>People needed the reason and the conversations behind it, not a pass rate.</span></div>
+        <div><b>Copy carries the design.</b><span>The most useful fix in the whole project was four words in a status label.</span></div>
+        <div><b>Recorded inputs make testing practical.</b><span>Without replay every run costs money and risks real side effects, so nobody runs it.</span></div>
+      </div>
+    </section>
+  </article>
+  <section class="close" id="contact" aria-label="Contact">
+    <div class="wrap">
+      <p class="findme">Find me on <a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn</a>, on GitHub at <a href="https://github.com/pg2342-hub">pg2342-hub</a>, or email <a href="mailto:pranav.gudise@stern.nyu.edu">pranav.gudise@stern.nyu.edu</a>.</p>
+      <div class="foot"><span class="foot__c">&copy; 2026 Pranav Gudise</span><a class="fm" id="fm" href="https://www.last.fm/" hidden><span class="fm__art"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1a17"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="7" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="4.2" fill="#dce6dc"/><circle cx="16" cy="16" r="1" fill="#1b1a17"/></svg></span><span class="fm__txt"><b></b><span></span></span></a></div>
+    </div>
+  </section>
+</main>
+<script>document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (!b) return; navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); }).catch(() => {}); });</script>
+<script>
+// clips load and play only while on screen; reduced motion keeps the poster
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vids = document.querySelectorAll("video[data-src]");
+  if (still || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: "200px 0px" });
+  vids.forEach((v) => io.observe(v));
+})();
+</script>
+<script src="../../site.js?v=3" defer></script>
+<script src="../../flow.js" defer></script>
+</body>
+</html>
