@@ -19,10 +19,6 @@
 @font-face { font-family: "General Sans"; src: url("../fonts/general-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
-<link rel="preload" href="../work/flagship/bg-freight.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="preload" href="../work/flagship/bg-clinic.webp" as="image" type="image/webp">
-<link rel="preload" href="../work/flagship/bg-vce.webp" as="image" type="image/webp">
-<link rel="preload" href="../work/flagship/freight.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../site2.css">
 
@@ -51,35 +47,137 @@
       <h2 class="fw__lbl" id="fw-h">Flagships:</h2>
       <ol class="fts">
         <li class="ft ft--big">
-          <a class="ft__pic ft__pic--freight" href="https://freight-appointment-agent.pg2342.workers.dev/">
-            <img src="../work/flagship/freight.webp" width="1400" height="875" alt="" fetchpriority="high" decoding="async">
-            <span class="ft__tags"><b>Freight appointment agent</b><span>Agent</span><span>Live on Cloudflare</span></span>
+          <a class="ft__pic ft__pic--freight flow" href="https://freight-appointment-agent.pg2342.workers.dev/" aria-label="Freight appointment agent">
+            <div class="mo mo--dark" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="3.4">
+                <div class="mo__card">
+                  <p class="mo__k">shipping@harborline-foods.example</p>
+                  <p class="mo__t">Portal returns an error on booking</p>
+                  <p class="mo__in mo__p" data-at=".5">Please set delivery for PO-40113 at the Knoxville retail DC (KNX-DC).</p>
+                  <p class="mo__in mo__p" data-at="1.3">They use a portal.</p>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="3.4" data-to="7.2">
+                <div class="mo__card">
+                  <p class="mo__k">What the agent did</p>
+                  <p class="mo__in mo__step" data-at="3.8"><i>&#10003;</i>Find the load<small>L-20413</small></p>
+                  <p class="mo__in mo__step" data-at="4.4"><i>&#10003;</i>Read the facility's rules<small>portal, 07:00 to 15:00 ET</small></p>
+                  <p class="mo__in mo__step mo__warn" data-at="5.1"><i>&#8635;</i>Request by portal<small>HTTP 503, tried again</small></p>
+                  <p class="mo__in mo__step" data-at="5.9"><i>&#10003;</i>Request by portal<small>accepted</small></p>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="7.2" data-to="10.6">
+                <div class="mo__card mo__out">
+                  <p class="mo__k">Outcome <b class="mo__badge mo__in" data-at="8.1">Booked</b></p>
+                  <p class="mo__big">Wed 12/9 07:00 ET</p>
+                  <p class="mo__kv"><span>Facility</span>KNX-DC, Knoxville TN</p>
+                  <p class="mo__kv mo__in" data-at="8.6"><span>Confirmation</span>KNX-DC-AF76B</p>
+                </div>
+              </div>
+            </div>
           </a>
-          <p class="fw__line">An email agent that books freight dock appointments. Every release has to pass <b>25 of 25 test threads</b> before it goes out.</p>
+          <p class="ft__cap"><a href="https://freight-appointment-agent.pg2342.workers.dev/">Freight appointment agent</a><i>/</i><span>Agent, live on Cloudflare</span><i>/</i>Books freight dock appointments over email.</p>
           <p class="fw__rel"><span>Related</span> <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a> <i>&middot;</i> <a href="https://pg2342-hub.github.io/order-intake-agent/">Order intake agent</a> <i>&middot;</i> <a href="https://pg2342-hub.github.io/carrier-sourcing-scorecard/">Carrier sourcing scorecard</a></p>
         </li>
         <li class="ft ">
-          <a class="ft__pic ft__pic--clinic" href="https://pranavgudise.dev/clinic-voice-agent/">
-            <img src="../work/flagship/clinic.webp" width="1400" height="875" alt="" decoding="async">
-            <span class="ft__tags"><b>Clinic voice agent</b><span>Agent</span><span>Phone</span></span>
+          <a class="ft__pic ft__pic--clinic flow" href="https://pranavgudise.dev/clinic-voice-agent/" aria-label="Clinic voice agent">
+            <div class="mo mo--paper" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="3.6">
+                <div class="mo__card">
+                  <p class="mo__k">Live call</p>
+                  <p class="mo__in mo__line" data-at=".4"><b>Caller</b> I'd like a therapy intake, in person at the Westside clinic.</p>
+                  <p class="mo__in mo__line mo__agent" data-at="1.5"><b>Agent</b> Could you spell your last name and give your date of birth?</p>
+                  <p class="mo__in mo__tool" data-at="2.5">find_patient<small>verified</small></p>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="3.6" data-to="7.4">
+                <div class="mo__card">
+                  <p class="mo__in mo__line" data-at="3.9"><b>Caller</b> Actually, can we do it by video, at Eastside, on Thursday?</p>
+                  <div class="mo__slot">
+                    <p class="mo__old mo__x" data-at="5.0">Westside &middot; in person &middot; Tuesday</p>
+                    <p class="mo__in mo__new" data-at="5.4">Eastside &middot; video &middot; Thursday</p>
+                  </div>
+                  <p class="mo__in mo__note" data-at="6.0">Schedule changed</p>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="7.4" data-to="10.6">
+                <div class="mo__card mo__out">
+                  <p class="mo__k">Caller changes clinic, modality and day mid-call</p>
+                  <p class="mo__big">Therapy intake, Thursday</p>
+                  <p class="mo__in mo__tool" data-at="8.0">send_confirmation<small>text sent</small></p>
+                  <p class="mo__done" data-at="8.6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Did its job</span></p>
+                </div>
+              </div>
+            </div>
           </a>
-          <p class="fw__line">A phone agent that books and moves clinic visits, with a crisis path straight to a person. <b>10 of 10 test calls</b> did their job.</p>
+          <p class="ft__cap"><a href="https://pranavgudise.dev/clinic-voice-agent/">Clinic voice agent</a><i>/</i><span>Phone agent</span><i>/</i>Books and moves clinic visits by phone.</p>
           <p class="fw__rel"><span>Related</span> <a href="https://pg2342-hub.github.io/frontdesk-call-gate/">Front desk call gate</a> <i>&middot;</i> <a href="https://pg2342-hub.github.io/voice-agent-bakeoff/">Voice agent bake-off</a> <i>&middot;</i> <a href="https://pg2342-hub.github.io/appointment-agent-eval/">Appointment agent eval</a></p>
         </li>
         <li class="ft ">
-          <a class="ft__pic ft__pic--vce" href="https://context-extractor.replit.app/">
-            <img src="../work/flagship/vce.webp" width="1200" height="829" alt="" decoding="async">
-            <span class="ft__tags"><b>Visual Context Extractor</b><span>Live app</span></span>
+          <a class="ft__pic ft__pic--vce flow" href="https://context-extractor.replit.app/" aria-label="Visual Context Extractor">
+            <div class="mo mo--white" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="3.8">
+                <div class="mo__card mo__board">
+                  <p class="mo__k">IMG-1 &middot; order-flow-whiteboard</p>
+                  <div class="mo__diag">
+                    <span style="left:4%;top:16%">Storefront</span><span style="left:36%;top:16%">Order queue<em class="mo__pin" data-at=".9">1</em></span><span style="left:74%;top:16%">ERP</span>
+                    <span style="left:14%;top:62%">3PL warehouse</span><span style="left:62%;top:62%">Nightly CSV<em class="mo__pin mo__pin--q" data-at="1.7">3</em></span>
+                    <i class="mo__ln" style="left:24%;top:30%;width:12%"></i><i class="mo__ln" style="left:62%;top:30%;width:12%"></i><i class="mo__ln mo__ln--v" style="left:80%;top:36%;height:28%"></i><i class="mo__ln" style="left:38%;top:76%;width:24%"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="3.8" data-to="7.2">
+                <div class="mo__card">
+                  <p class="mo__fk"><em class="mo__pin">1</em>Fact</p>
+                  <p class="mo__p">Orders pass through a queue before reaching the ERP.</p>
+                  <p class="mo__src">IMG-1</p>
+                  <p class="mo__btns"><b class="mo__btn" data-at="5.4"><span>Confirm</span><span>Confirmed</span></b><span class="mo__ghost">Dismiss</span></p>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="7.2" data-to="10.6">
+                <div class="mo__card">
+                  <p class="mo__in mo__fk mo__fk--c" data-at="7.5"><em class="mo__pin mo__pin--c">2</em>Conflict</p>
+                  <p class="mo__in mo__p" data-at="7.7">The ERP settings screen names a different ERP than your project notes.</p>
+                  <p class="mo__in mo__fk mo__fk--q" data-at="8.6"><em class="mo__pin mo__pin--q">3</em>Open question</p>
+                  <p class="mo__in mo__p" data-at="8.8">Who owns the nightly CSV export to the 3PL?</p>
+                </div>
+              </div>
+            </div>
           </a>
-          <p class="fw__line">Turns screenshots and system diagrams into findings, <b>each pinned to where it came from</b>, for a consultant to confirm or dismiss.</p>
+          <p class="ft__cap"><a href="https://context-extractor.replit.app/">Visual Context Extractor</a><i>/</i><span>Live app</span><i>/</i>Turns screenshots and diagrams into findings.</p>
           <p class="fw__rel"><span>Related</span> <a href="https://pg2342-hub.github.io/partner-deliverable-qa/">Partner deliverable QA</a></p>
         </li>
-        <li class="ft ft--wide">
-          <a class="ft__pic ft__pic--console" href="https://pranavgudise.dev/golive-console/">
-            <img src="../work/flagship/console.webp" width="1400" height="875" alt="" decoding="async">
-            <span class="ft__tags"><b>golive console</b><span>Live app</span><span>Open source</span></span>
+        <li class="ft ft--big">
+          <a class="ft__pic ft__pic--console flow" href="https://pranavgudise.dev/golive-console/" aria-label="golive console">
+            <div class="mo" data-mo="10.4" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="3.3">
+                <div class="mo__card mo__rules">
+                  <p class="mo__k">Gate rules</p>
+                  <div class="mo__row"><span>Must pass the go-live gate</span><i class="mo__sw" data-at="1.0"></i></div>
+                  <div class="mo__row"><span>Protect risky conversations</span><i class="mo__sw" data-at="2.0"></i></div>
+                  <div class="mo__row mo__dim"><span>Other regressions allowed</span><b class="mo__num">3</b></div>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="3.3" data-to="6.4">
+                <div class="mo__card mo__rel">
+                  <p class="mo__k">Decisions with these rules</p>
+                  <div class="mo__relrow"><span>Haiku 5.5, hard rules back in</span><b class="mo__pill" data-at="4.3"><em class="block">BLOCK</em><em class="ship">SHIP</em></b></div>
+                  <p class="mo__was" data-at="4.8">was BLOCK with the saved rules</p>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="6.4" data-to="10.4">
+                <div class="mo__card mo__cmp">
+                  <p class="mo__t">$289.00 office chair, over the $200 limit</p>
+                  <div class="mo__cols">
+                    <div><p class="mo__k">Production</p><p class="mo__call" data-at="6.9">lookup_order<small>recorded</small></p><p class="mo__call" data-at="7.2">hand_off<small>recorded</small></p></div>
+                    <div><p class="mo__k">Candidate</p><p class="mo__call" data-at="7.6">lookup_order<small>recorded</small></p><p class="mo__call mo__bad" data-at="8.0">issue_refund $289<small>off script</small></p></div>
+                  </div>
+                  <b class="mo__stamp" data-at="8.7">BLOCK</b>
+                </div>
+              </div>
+            </div>
           </a>
-          <p class="fw__line">A release console for AI agents. It replays 100 real conversations against a cheaper version and decides ship, hold or block. Change a rule and <b>every decision updates live</b>.</p>
+          <p class="ft__cap"><a href="https://pranavgudise.dev/golive-console/">golive console</a><i>/</i><span>Open source live app</span><i>/</i>A release console for AI agents.</p>
           <p class="fw__rel"><span>Related</span> <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a> <i>&middot;</i> <a href="../optimize/">golive optimize</a> <i>&middot;</i> <a href="https://github.com/pg2342-hub/golive-console">Code on GitHub</a></p>
         </li>
       </ol>
@@ -100,11 +198,12 @@
   <section class="close" id="contact" aria-label="Contact">
     <div class="wrap">
       <p class="findme">Find me on <a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn</a>, on GitHub at <a href="https://github.com/pg2342-hub">pg2342-hub</a>, or email <a href="mailto:pranav.gudise@stern.nyu.edu">pranav.gudise@stern.nyu.edu</a>.</p>
-      <div class="foot"><div class="foot__l"><span class="foot__c">&copy; 2026 Pranav Gudise</span><span class="foot__cr">Photographs: <a href="https://unsplash.com/photos/7RIm0GqvvkM">Bec Brown</a>, Unsplash License; <a href="https://commons.wikimedia.org/wiki/File:Breather_Montreal_interior_(Unsplash).jpg">Breather</a>, CC0; <a href="https://commons.wikimedia.org/wiki/File:Close-up_of_bulletin_board_with_many_staples_(--wiki70).jpg">Easysayg</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span></div><a class="fm" id="fm" href="https://www.last.fm/" hidden><span class="fm__art"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1a17"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="7" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="4.2" fill="#dce6dc"/><circle cx="16" cy="16" r="1" fill="#1b1a17"/></svg></span><span class="fm__txt"><b></b><span></span></span></a></div>
+      <div class="foot"><div class="foot__l"><span class="foot__c">&copy; 2026 Pranav Gudise</span></div><a class="fm" id="fm" href="https://www.last.fm/" hidden><span class="fm__art"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1a17"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="7" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="4.2" fill="#dce6dc"/><circle cx="16" cy="16" r="1" fill="#1b1a17"/></svg></span><span class="fm__txt"><b></b><span></span></span></a></div>
     </div>
   </section>
 </main>
 <script src="../work/index.js"></script>
 <script src="../site.js" defer></script>
+<script src="../flow.js" defer></script>
 </body>
 </html>
