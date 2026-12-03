@@ -974,3 +974,37 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 
 .cs__loop .cs__flow { margin-bottom: 14px; }
 .cs__flow li:not(:last-child)::after, .cs__stages li:not(:last-child)::after { font: 400 16px/1 system-ui, sans-serif; }
+/* clinic voice agent case study */
+.cs__call { position: relative; margin-top: 28px; height: 560px; border-radius: 12px; background: #f6f1ea; overflow: hidden; }
+.cs__callmo { place-items: stretch; }
+.cs__callmo .mo__scene { transform: none; }
+.cs__lines { list-style: none; margin: 0; padding: 26px 28px; display: grid; gap: 14px; align-content: start; }
+.cs__ln { display: grid; grid-template-columns: 3rem 5.5rem minmax(0, 1fr); gap: 4px 12px; align-items: baseline; font-size: 15px; line-height: 1.5; }
+.cs__ln time { font: 400 12px/1.5 var(--mono); color: #6f6b63; }
+.cs__ln b { font-weight: 500; }
+.cs__ln--a b { color: var(--accent); }
+.cs__ln--c b { color: #7e4d64; }
+.cs__ln--t { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+.cs__ln--t b { color: #b3412c; font-weight: 500; }
+.cs__ln--t span { padding: 6px 10px; border-radius: 6px; background: #fff; }
+.cs__notes { margin-top: 24px; }
+.cs__calls { list-style: none; margin: 0; padding: 0; counter-reset: cl; display: grid; gap: 2px; align-self: start; }
+.cs__calls li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.35; }
+.cs__calls em { font: 400 12px/1.35 var(--mono); font-style: normal; color: #6f6b63; }
+.cs__say p { font-size: 15px; }
+.cs__changes { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cs__changes li { display: grid; gap: 8px; align-content: start; padding: 16px; border-radius: 10px; background: #f5f4f0; }
+.cs__changes b { font-weight: 500; font-size: 15px; line-height: 1.35; }
+.cs__changes span { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.cs__heard::before { content: "Heard: "; font-weight: 500; color: #8a5a12; }
+.cs__changed::before { content: "Changed: "; font-weight: 500; color: var(--accent); }
+@media (max-width: 760px) {
+  .cs__call { height: 640px; }
+  .cs__lines { padding: 18px; gap: 10px; }
+  .cs__ln { grid-template-columns: 2.6rem minmax(0, 1fr); font-size: 14px; }
+  .cs__ln span { grid-column: 1 / -1; }
+  .cs__changes { grid-template-columns: minmax(0, 1fr); }
+}
+.cs__calls li { align-items: baseline; }
+.cs__mc--calls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tool > .term { align-self: start; }
