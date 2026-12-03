@@ -78,7 +78,22 @@
   "device-experience-layer": "GO, 86 of 90 turns, 29 of 30 memory, 0 critical",
   "govcon-crm-migration": "NO-GO, 38 of 40 decisions, 0 critical",
   "parallel-agents-first-run": "6 of 11 steps pass; 13 of 13 with fixes",
-  "golive-console": "Block, block, ship on 100 replayed conversations"
+  "golive-console": "Block, block, ship on 100 replayed conversations",
+  "call-to-next-step": "29 of 30 right on every run, 0 critical",
+  "invention-disclosure-triage": "4 of 18 cases pass, 29 of 101 references found",
+  "specialty-expansion-scorer": "Top pick: oncology and hematology",
+  "tokenized-fund-reconciliation": "208 of 276 days tie to the dollar",
+  "benefits-plan-onboarding": "30 of 30 questions right on all 3 runs",
+  "exam-paperwork-sprint": "GO: 30 of 30 with rules in code, 0 critical",
+  "wc-first-report-intake": "30 of 30 packets on all 3 runs, 0 critical",
+  "transition-proposal-agent": "30 of 30 households on every layout, 0 critical",
+  "weekly-cash-run": "30 of 30 brand-weeks on 3 runs, 0 critical",
+  "cited-trial-summary": "29 of 30 right on every run, 0 critical",
+  "discovery-to-roadmap": "20 of 20 interviews on all 3 runs, 0 critical",
+  "sold-job-permit-agent": "30 of 30 jobs on 3 runs, 0 critical",
+  "rfq-to-quote-agent": "30 of 30 RFQs on 3 runs, 0 critical",
+  "capture-onboarding-kit": "30 of 30 contracts on the worst run, 0 critical",
+  "launch-portfolio-tracker": "30 of 30 agencies on 3 runs, 0 critical misses"
  },
  "manual_previews": [
   "freight-appointment-agent",
