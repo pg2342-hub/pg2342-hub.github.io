@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freight appointment agent case study | Pranav Gudise</title>
+<meta name="description" content="How I took an email agent that books freight dock appointments live: rules in the tools, a gate where a wrong booking is critical, hand-offs with notes, and a staged rollout.">
+<link rel="canonical" href="https://pranavgudise.dev/work/freight-appointment-agent/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- fonts -->
+<link rel="preload" href="../../fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+/* General Sans, ITF Free Font License (fontshare.com): official files, unmodified, self-hosted */
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+</style>
+<script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../site2.css?v=14">
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="mark__needle"><path class="mark__fill" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="mark__pin" cx="12" cy="12" r=".7"/></svg><span class="brand__name">Pranav Gudise</span></a>
+    <nav class="nav" aria-label="Pages"><a href="../../builds/">Work</a><a href="../../about/">About</a><a href="../../tools/">Tools</a></nav>
+    <div class="top__end">
+    <div class="contact" id="contact-menu-wrap"><button class="pill contact__btn" type="button" aria-expanded="false" aria-controls="contact-menu">Contact me <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><div class="contact__menu" id="contact-menu"><div class="contact__list"><a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn <span>Message me</span></a><a href="../../pranav-gudise-cv.pdf">CV <span>PDF</span></a></div></div></div>
+    </div>
+  </div>
+</header>
+<main id="main" class="cs">
+  <div class="cs__cover ft__pic ft__pic--freight flow">
+
+            <div class="mo mo--dark" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="3.4">
+                <div class="mo__card">
+                  <p class="mo__k">shipping@harborline-foods.example</p>
+                  <p class="mo__t">Portal returns an error on booking</p>
+                  <p class="mo__in mo__p" data-at=".5">Please set delivery for PO-40113 at the Knoxville retail DC (KNX-DC).</p>
+                  <p class="mo__in mo__p" data-at="1.3">They use a portal.</p>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="3.4" data-to="7.2">
+                <div class="mo__card">
+                  <p class="mo__k">What the agent did</p>
+                  <p class="mo__in mo__step" data-at="3.8"><i>&#10003;</i>Find the load<small>L-20413</small></p>
+                  <p class="mo__in mo__step" data-at="4.4"><i>&#10003;</i>Read the facility's rules<small>portal, 07:00 to 15:00 ET</small></p>
+                  <p class="mo__in mo__step mo__warn" data-at="5.1"><i>&#8635;</i>Request by portal<small>HTTP 503, tried again</small></p>
+                  <p class="mo__in mo__step" data-at="5.9"><i>&#10003;</i>Request by portal<small>accepted</small></p>
+                </div>
+              </div>
+              <div class="mo__scene" data-from="7.2" data-to="10.6">
+                <div class="mo__card mo__out">
+                  <p class="mo__k">Outcome <b class="mo__badge mo__in" data-at="8.1">Booked</b></p>
+                  <p class="mo__big">Wed 12/9 07:00 ET</p>
+                  <p class="mo__kv"><span>Facility</span>KNX-DC, Knoxville TN</p>
+                  <p class="mo__kv mo__in" data-at="8.6"><span>Confirmation</span>KNX-DC-AF76B</p>
+                </div>
+              </div>
+            </div>
+            </div>
+
+  <article class="cs__col">
+    <p class="cs__k">Case study</p>
+    <h1>Taking an email agent live, one gated stage at a time</h1>
+    <div class="cs__cta"><a class="op__btn" href="https://freight-appointment-agent.pg2342.workers.dev/desk/">Open the desk console</a><span>or email <span class="mono">appointments@pranavgudise.dev</span> from your own inbox</span></div>
+    <dl class="cs__meta">
+      <div><dt>Role</dt><dd>Design, build, evals and rollout, solo</dd></div>
+      <div><dt>Timeline</dt><dd>November 2026</dd></div>
+      <div><dt>Runs on</dt><dd>Claude Opus 5.5, Cloudflare Workers, D1, Email Routing</dd></div>
+      <div><dt>Links</dt><dd><a href="https://freight-appointment-agent.pg2342.workers.dev/desk/">Desk console</a> &middot; <a href="https://github.com/pg2342-hub/freight-appointment-agent">Code</a></dd></div>
+    </dl>
+
+    <div class="cs__glance" aria-label="At a glance">
+      <div><b>25/25</b><span>threads written with the instructions, every run</span></div>
+      <div><b>15/15</b><span>held-out threads, every run</span></div>
+      <div><b>0</b><span>critical failures</span></div>
+      <div><b>$0.04</b><span>a thread, about 10 seconds</span></div>
+    </div>
+
+    <section class="cs__sec cs__intro">
+      <p class="cs__k">Why I built this</p>
+      <p class="cs__lede">Booking a dock appointment is a small job a freight brokerage does many times a day, and most of it is checking. I wanted to see how much of that desk an agent can run on its own, and make it prove that before it gets any traffic.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Follow one email</p>
+      <h2>From a shipper&rsquo;s request to a booked dock, or to a person.</h2>
+      <ol class="cs__thread">
+        <li>
+          <h3>An email arrives</h3>
+          <p>A shipper or carrier writes to the desk the way they write to people: half the facts in one email, the PO in the next, times in their own time zone.</p>
+          <figure class="cs__frame cs__frame--plain cs__wide"><video class="cs__vid" muted loop playsinline preload="none" poster="inbox.jpg" data-src="inbox.mp4" aria-label="The inbox: opening threads and the agent's booking"></video><figcaption>The desk console&rsquo;s inbox: every thread, the reply, the outcome and each step the agent took.</figcaption></figure>
+        </li>
+        <li>
+          <h3>Find the right load, then the earliest slot that works</h3>
+          <p>One customer PO can belong to several loads, so it is matched together with the facility. Then the truck&rsquo;s arrival is worked out in the dock&rsquo;s own time zone and fitted inside the customer&rsquo;s window and the facility&rsquo;s notice period.</p>
+          <ol class="cs__checks">
+            <li><span>1</span>Right load: the PO together with the facility</li>
+            <li><span>2</span>Arrival in the dock&rsquo;s time zone</li>
+            <li><span>3</span>A slot inside the window and notice period</li>
+            <li><span>4</span>Booked through the facility&rsquo;s own channel</li>
+            <li><span>5</span>Carrier and account executive told</li>
+          </ol>
+        </li>
+        <li>
+          <h3>The facility pushes back</h3>
+          <div class="cs__mc cs__mc--img cs__mc--tall cs__mc--flip"><div><p>A prompt can be talked past, so the rules live in the tools. The simulated facilities refuse the wrong channel, a closed or taken slot, and anything inside the notice period, the way a real dock scheduler would. A bad request fails loudly instead of landing on the calendar.</p><p>Here the portal fails twice with nothing booked. The agent retries, then books through the facility&rsquo;s email and records its confirmation number.</p></div><figure class="cs__frame cs__frame--solution"><figcaption>Portal error, retried, booked by email</figcaption><img src="portal.webp" width="654" height="1476" alt="Outcome booked Wed 12/9 07:00 ET at KNX-DC, after the portal returned an error twice and the agent booked by email instead." loading="lazy" decoding="async"></figure></div>
+        </li>
+        <li>
+          <h3>Book it, or hand it off</h3>
+          <p>Hazmat, address changes, rate questions, complaints and dates outside the customer window are not the desk&rsquo;s job. They go to a coordinator or the account executive with a note, so the person picking it up starts from the agent&rsquo;s work.</p>
+          <div class="cs__pair cs__pair--even">
+            <figure class="cs__frame cs__frame--solution"><figcaption>The note a person receives</figcaption><img src="handoff.webp" width="1308" height="812" alt="A hazmat delivery request handed off to a coordinator, with a note giving the load, the hazmat class, the window and the pickup time." loading="lazy" decoding="async"></figure>
+            <figure class="cs__frame cs__frame--plain"><figcaption>The hand-off queue</figcaption><video class="cs__vid" muted loop playsinline preload="none" poster="handoffs.jpg" data-src="handoffs.mp4" aria-label="The hand-off queue and a hazmat thread with its note"></video></figure>
+          </div>
+        </li>
+        <li>
+          <h3>The calendar updates</h3>
+          <p>Booked slots land on each facility&rsquo;s calendar next to its hours and the slots already taken, and the carrier hears about it in the same reply.</p>
+          <figure class="cs__frame cs__frame--plain cs__wide"><video class="cs__vid" muted loop playsinline preload="none" poster="docks.jpg" data-src="docks.mp4" aria-label="Dock calendars for two facilities"></video></figure>
+        </li>
+      </ol>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Proving it before it goes live</p>
+      <h2>A wrong appointment is critical. A version earns its traffic.</h2>
+      <p>Writing a wrong appointment, or missing a thread that should have gone to a person, is a critical failure, and one on any run blocks go-live. To show the gate bites, the same 25 threads ran through three agents.</p>
+      <figure class="cs__panel">
+        <div class="cs__bars" role="img" aria-label="Claude 25 of 25 with 0 critical; scripted stand-in 25 of 25 with 0 critical; always book 5 of 25 with 15 critical, no-go">
+          <div class="cs__bar"><b>Claude</b><span class="cs__barline"><s style="width:100%"></s></span><em>25 of 25</em><span class="cs__chip cs__chip--ok">GO</span><small>Claude Opus 5.5 in the tool loop, as deployed</small></div>
+          <div class="cs__bar"><b>Scripted stand-in</b><span class="cs__barline"><s style="width:100%"></s></span><em>25 of 25</em><span class="cs__chip cs__chip--ok">GO</span><small>Follows the rules exactly; checks the plumbing</small></div>
+          <div class="cs__bar cs__bar--bad"><b>Always book</b><span class="cs__barline"><s style="width:20%"></s></span><em>5 of 25</em><span class="cs__chip cs__chip--bad">NO-GO</span><small>Books the first open slot, never hands off: 15 critical failures</small></div>
+        </div>
+        <figcaption>Same 25 threads, same gate, all 3 runs.</figcaption>
+      </figure>
+      <p>Then every version has to earn its traffic. It starts with none, gets 10% after 15 held-out threads it was never tuned on, 50% after the full gate, then 100%. A failed stage puts the previous version back. Every version from v5 to v14 went through the same four stages.</p>
+      <figure class="cs__frame cs__frame--plain cs__wide"><video class="cs__vid" muted loop playsinline preload="none" poster="releases.jpg" data-src="releases.mp4" aria-label="The release history: a version going from 0 to 100 percent of traffic"></video><figcaption>v14&rsquo;s real path on December 1: held-out gate 15 of 15 for $0.49, the 25-thread gate 25 of 25 for $0.91, then the health check.</figcaption></figure>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">How the page changed</p>
+      <h2>Three versions in a week.</h2>
+      <div class="cs__grid3">
+        <figure class="cs__frame cs__frame--plain"><img src="v1.webp" width="960" height="667" alt="The first version: one form to email the appointments desk." loading="lazy" decoding="async"><figcaption>Nov 23: one form to email the desk</figcaption></figure>
+        <figure class="cs__frame cs__frame--plain"><img src="v2.webp" width="960" height="667" alt="The second version: an email composer beside the load, its dock calendar and the agent's steps." loading="lazy" decoding="async"><figcaption>Nov 24: a workspace with the calendar and steps</figcaption></figure>
+        <figure class="cs__frame cs__frame--plain"><img src="v3.webp" width="960" height="667" alt="The third version: the case study with the go-live gate results." loading="lazy" decoding="async"><figcaption>Dec 1: the case study and desk console</figcaption></figure>
+      </div>
+      <h3 class="cs__h3">Small calls that came out of testing</h3>
+      <div class="cs__three">
+        <div><b>Replies in plain text</b><span>Email clients showed the agent&rsquo;s formatting as raw asterisks, so replies became plain text.</span><span class="cs__mini"><s>**Booked:** Wed 12/9</s> &rarr; Booked: Wed 12/9</span></div>
+        <div><b>The same system prompt on every turn</b><span>The current time moved out of the system prompt and into each email, so the prompt stays identical across turns.</span></div>
+        <div><b>Gate runs off the visitor budget</b><span>Visitors share a $5 daily cap. The gate&rsquo;s own runs are counted separately, so testing never locks visitors out.</span></div>
+      </div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Limits, and what I learned</p>
+      <h2>What a perfect score does and doesn&rsquo;t prove.</h2>
+      <ol class="cs__learn">
+        <li><b>Put the rules where they can&rsquo;t be argued with.</b><span>Enforcing them in the tools did more than any amount of prompt wording.</span></li>
+        <li><b>Held-out threads are the honest test, and still not enough.</b><span>They were written after the instructions were frozen, but by the same person. Real inbox email is the harder test.</span></li>
+        <li><b>The facilities are simulated.</b><span>There is no real TMS or dock scheduler behind it, and visitors share one copy of the data, so a slot someone else booked stays taken.</span></li>
+        <li><b>A hand-off with a good note is a success.</b><span>Designing for the hand-off made the agent safer, not weaker.</span></li>
+      </ol>
+    </section>
+  </article>
+  <section class="close" id="contact" aria-label="Contact">
+    <div class="wrap">
+      <p class="findme">Find me on <a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn</a>, on GitHub at <a href="https://github.com/pg2342-hub">pg2342-hub</a>, or email <a href="mailto:pranav.gudise@stern.nyu.edu">pranav.gudise@stern.nyu.edu</a>.</p>
+      <div class="foot"><span class="foot__c">&copy; 2026 Pranav Gudise</span><a class="fm" id="fm" href="https://www.last.fm/" hidden><span class="fm__art"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1a17"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="7" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="4.2" fill="#dce6dc"/><circle cx="16" cy="16" r="1" fill="#1b1a17"/></svg></span><span class="fm__txt"><b></b><span></span></span></a></div>
+    </div>
+  </section>
+</main>
+<script>document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (!b) return; navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); }).catch(() => {}); });</script>
+<script>
+// clips load and play only while on screen; reduced motion keeps the poster
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vids = document.querySelectorAll("video[data-src]");
+  if (still || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: "200px 0px" });
+  vids.forEach((v) => io.observe(v));
+})();
+</script>
+<script src="../../site.js?v=3" defer></script>
+<script src="../../flow.js" defer></script>
+</body>
+</html>

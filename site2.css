@@ -848,3 +848,80 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
   .cs__flow li:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -10px; transform: translate(-50%, 50%); }
   .cs__cover { aspect-ratio: 4 / 3.4 !important; }
 }
+.cs__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 24px; color: var(--ink-2); font-size: 14.5px; }
+.cs__cta .mono { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+.cs__flow--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cs__h3 { margin-top: 40px; font-size: 18px; font-weight: 500; }
+.cs__h3 + .cs__three { margin-top: 16px; }
+.cs__mini { margin-top: 10px !important; padding: 8px 10px; border-radius: 6px; background: #f5f4f0; font: 400 12px/1.4 var(--mono) !important; color: var(--ink) !important; }
+.cs__mini s { color: #b3412c; }
+.cs__bars { display: grid; gap: 14px; }
+.cs__bar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 4.5em auto; grid-template-areas: "n l v c" ". s s s"; align-items: center; column-gap: 14px; row-gap: 4px; padding: 14px 16px; border-radius: 8px; background: #fff; }
+.cs__bar b { grid-area: n; font-weight: 500; font-size: 15px; }
+.cs__barline { grid-area: l; display: block; height: 10px; border-radius: 99px; background: #eceae4; overflow: hidden; }
+.cs__barline s { display: block; height: 100%; background: var(--accent); }
+.cs__bar--bad .cs__barline s { background: #c8553f; }
+.cs__bar em { grid-area: v; font: 500 14px/1 var(--mono); font-style: normal; }
+.cs__bar .cs__chip { grid-area: c; }
+.cs__bar small { grid-area: s; color: var(--ink-2); font-size: 13px; }
+.cs__chip:not(.cs__chip--ok):not(.cs__chip--bad) { background: #eceae4; color: var(--ink); }
+.cs__stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.cs__stages li { position: relative; display: grid; justify-items: start; gap: 8px; padding: 16px; border-radius: 8px; background: #fff; }
+.cs__stages li:not(:last-child)::after { content: "\2192"; position: absolute; right: -10px; top: 26px; transform: translateX(50%); color: var(--accent); }
+.cs__stages b { font: 300 34px/1 var(--serif); color: var(--accent); }
+.cs__stages small { color: var(--ink-2); font-size: 13px; line-height: 1.45; }
+.cs__grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.cs__grid3 .cs__frame { margin-top: 0; padding: 10px; }
+.cs__grid3 figcaption { margin: 10px 0 0; font: 500 12px/1.3 var(--mono); color: var(--ink-2); }
+.cs__nums--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cs__nums--4 b { font-size: 42px; }
+@media (max-width: 760px) {
+  .cs__flow--5, .cs__stages, .cs__grid3, .cs__nums--4 { grid-template-columns: minmax(0, 1fr); }
+  .cs__stages li:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -10px; transform: translate(-50%, 50%); }
+  .cs__bar { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "n v c" "l l l" "s s s"; }
+  .cs__nums--4 > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+}
+.cs__mc--tall { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+@media (max-width: 760px) { .cs__mc--tall { grid-template-columns: minmax(0, 1fr); } .cs__mc--tall > .cs__frame { max-width: 360px; } }
+/* variations used by some case studies */
+.cs__glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.cs__glance > div { padding: 16px; border-radius: 10px; background: #f5f4f0; }
+.cs__glance b { display: block; font: 300 34px/1 var(--serif); color: var(--accent); letter-spacing: -.02em; }
+.cs__glance span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.cs__intro { margin-top: 64px; }
+.cs__lede { margin-top: 12px !important; font: 300 clamp(22px, 2.4vw, 27px)/1.4 var(--serif) !important; color: var(--ink) !important; letter-spacing: -.01em; }
+.cs__thread { list-style: none; margin: 36px 0 0; padding: 0; counter-reset: th; }
+.cs__thread > li { position: relative; padding: 0 0 56px 44px; counter-increment: th; }
+.cs__thread > li::before { content: counter(th); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--paper); font: 500 12px/1 var(--mono); }
+.cs__thread > li::after { content: ""; position: absolute; left: 12.5px; top: 34px; bottom: 8px; width: 1px; background: var(--rule); }
+.cs__thread > li:last-child { padding-bottom: 0; }
+.cs__thread > li:last-child::after { display: none; }
+.cs__thread h3 { font-size: 20px; font-weight: 500; line-height: 1.3; padding-top: 1px; }
+.cs__thread p { margin-top: 10px; color: var(--ink-2); font-size: 16.5px; line-height: 1.65; }
+.cs .cs__wide { width: min(940px, calc(100vw - 32px)); max-width: none; margin-left: calc(50% - min(470px, 50vw - 16px) - 22px); }
+.cs__wide figcaption, .cs__frame > figcaption:last-child { margin: 12px 0 0; font: 400 13px/1.4 var(--sans); letter-spacing: 0; color: var(--ink-2); }
+.cs .cs__sec > .cs__wide { margin-left: calc(50% - min(470px, 50vw - 16px)); }
+.cs__checks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; }
+.cs__checks li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 8px; background: #f5f4f0; font-size: 15px; }
+.cs__checks span { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #fff; font: 500 12px/1 var(--mono); color: var(--accent); }
+.cs__mc--flip { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: start; margin-top: 12px; }
+.cs__mc--flip p { margin-top: 0; }
+.cs__mc--flip p + p { margin-top: 12px; }
+.cs__pair--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.cs__learn { list-style: none; margin: 24px 0 0; padding: 0; counter-reset: le; }
+.cs__learn li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 8px; padding: 18px 0; border-top: 1px solid var(--rule); counter-increment: le; }
+.cs__learn li::before { content: counter(le, decimal-leading-zero); grid-row: 1 / 3; font: 300 26px/1 var(--serif); color: var(--accent); }
+.cs__learn b { font-weight: 500; font-size: 16px; }
+.cs__learn span { margin-top: 4px; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+@media (max-width: 760px) {
+  .cs__glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs__thread > li { padding-left: 38px; }
+  .cs .cs__wide, .cs .cs__sec > .cs__wide { width: auto; margin-left: 0; }
+  .cs__mc--flip, .cs__pair--even { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* frames and panels keep their space above (the shared figure reset would otherwise remove it) */
+.cs .cs__frame, .cs .cs__panel { margin-top: 28px; }
+.cs .cs__mc > .cs__frame, .cs .cs__pair > .cs__frame, .cs .cs__grid3 .cs__frame { margin-top: 0; }
+.cs__stages li:not(:last-child)::after { top: 50%; transform: translate(50%, -50%); font-size: 18px; }
+.cs__thread .cs__wide { position: relative; z-index: 1; }
