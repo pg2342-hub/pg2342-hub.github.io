@@ -547,6 +547,8 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 .ft__pic--clinic { --g0: #c48873; --g1: #f4cdb9; --g2: #7e4d64; --g3: #f7e3c8; --g4: #d9705a; --g5: #e0a892; --g6: rgb(252 232 222 / .7); --dur: 12s; --delay: -7s; }
 /* sea glass: teal, sky, lime */
 .ft__pic--vce { --g0: #3f8f93; --g1: #d6e48c; --g2: #1e5468; --g3: #a8d9e8; --g4: #7cc6b6; --g5: #6fb1b8; --g6: rgb(222 244 240 / .7); --dur: 10s; --delay: -2s; }
+/* market stall: butter, tomato, cocoa */
+.ft__pic--pcd { --g0: #c08a2e; --g1: #e2583e; --g2: #5b3a28; --g3: #f6e3a1; --g4: #f0a35e; --g5: #d9a744; --g6: rgb(252 241 212 / .7); --dur: 11s; --delay: -5s; }
 /* the live gradient (flow.js) draws on a canvas under the screen; the CSS gradient above is the fallback */
 .flow__cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .ft__pic.flow.has-gl::before { display: none; }
@@ -1008,3 +1010,17 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 .cs__calls li { align-items: baseline; }
 .cs__mc--calls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .tool > .term { align-self: start; }
+
+/* product content desk: every listing to scale, split by whether a supplier record exists */
+.cs__splitbar { display: flex; gap: 4px; height: 76px; }
+.cs__splitbar > div { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 0 16px; border-radius: 8px; }
+.cs__splitbar > div:first-child { background: #e3efe6; color: #1b5e3b; }
+.cs__splitbar > div:last-child { background: var(--ink); color: var(--paper); }
+.cs__splitbar b { font: 300 28px/1 var(--serif); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.cs__splitbar span { margin-top: 6px; font: 500 12px/1.2 var(--mono); letter-spacing: .03em; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs__splitcap { display: flex; gap: 4px; margin-top: 14px; }
+.cs__splitcap p { min-width: 0; margin: 0; padding-right: 16px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.cs__splitcap b { font-weight: 500; color: var(--ink); }
+@media (max-width: 600px) { .cs__splitbar { height: auto; min-height: 64px; } .cs__splitbar > div { padding: 10px; } .cs__splitbar b { font-size: 21px; } .cs__splitbar span { white-space: normal; font-size: 11px; line-height: 1.25; } .cs__splitcap { flex-direction: column; gap: 8px; } .cs__splitcap p { flex: none !important; } }
+/* bars that compare rows: the same track length on every row, so the bars are to scale */
+@media (min-width: 761px) { .cs__bars--even .cs__bar { grid-template-columns: 9.5em minmax(0, 1fr) 4em 6.5em; } .cs__bars--even .cs__bar .cs__chip { justify-self: end; } }
