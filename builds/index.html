@@ -189,26 +189,22 @@
         </li>
         <li class="ft ft--big ft--open">
           <a class="ft__pic ft__pic--pcd flow" href="../work/product-content-desk/" aria-label="Product content desk">
-            <div class="mo mo--white" data-mo="10.6" data-still="10" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="3.6">
-                <div class="mo__card">
-                  <p class="mo__k">Listing &middot; Albacore tuna</p>
-                  <p class="mo__kv"><span>Ingredients</span>Albacore tuna, water, sea salt</p>
-                  <p class="mo__kv"><span>Allergen tags</span><em class="mo__dim">none</em></p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="3.6" data-to="7.2">
-                <div class="mo__card">
-                  <p class="mo__k">Rules check</p>
-                  <p class="mo__call mo__bad" data-at="3.9">fish &middot; albacore tuna<small>Not tagged</small></p>
-                  <p class="mo__in mo__p" data-at="4.8">The listing names the tuna, but its allergen tags are empty.</p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="7.2" data-to="10.6">
-                <div class="mo__card">
-                  <p class="mo__k">A person decides</p>
-                  <p class="mo__btns"><b class="mo__btn" data-at="7.9"><span>Approve the fix</span><span>Approved</span></b><span class="mo__ghost">Dismiss</span></p>
-                  <p class="mo__done" data-at="8.6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Tagged: fish</span></p>
+            <div class="mo mo--label" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="10.6">
+                <div class="lb">
+                  <div class="lb__tag">
+                    <p class="lb__h">Ingredients</p>
+                    <p class="lb__txt">Albacore <mark class="lb__hit" data-at="1.5">tuna</mark>, water, sea salt.</p>
+                    <p class="lb__contains">Contains: <mark class="lb__hit" data-at="2.1">fish</mark></p>
+                    <i class="lb__scan" data-at=".4"></i>
+                  </div>
+                  <div class="lb__list" data-at="3.2">
+                    <p class="mo__k">Store listing</p>
+                    <p class="lb__name">Wild Caught Albacore Tuna</p>
+                    <div class="lb__row"><span>Allergen tags</span><span class="lb__chips"><em class="lb__none">none</em><b class="lb__chip lb__chip--p" data-at="4.6">fish?</b><b class="lb__chip lb__chip--ok" data-at="8.2">fish &#10003;</b></span></div>
+                    <p class="lb__why mo__in" data-at="5.4">The label declares fish. The listing names the tuna but carries no tag.</p>
+                    <p class="lb__who mo__in" data-at="8.6">Approved by a reviewer</p>
+                  </div>
                 </div>
               </div>
             </div>

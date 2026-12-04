@@ -38,29 +38,22 @@
 <main id="main" class="cs">
   <div class="cs__cover ft__pic ft__pic--pcd flow">
 
-            <div class="mo mo--white" data-mo="10.6" data-still="10" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="3.6">
-                <div class="mo__card">
-                  <p class="mo__k">Listing &middot; Wild Caught Albacore Tuna</p>
-                  <p class="mo__kv"><span>Ingredients</span>Albacore tuna, water, sea salt</p>
-                  <p class="mo__kv"><span>Allergen tags</span><em class="mo__dim">none</em></p>
-                  <p class="mo__kv mo__in" data-at="1.6"><span>Supplier sent</span>ALBACORE TUNA, WATER, SEA SALT.</p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="3.6" data-to="7.2">
-                <div class="mo__card">
-                  <p class="mo__k">Rules check</p>
-                  <p class="mo__call mo__bad" data-at="3.9">fish &middot; &ldquo;albacore tuna&rdquo;<small>Not tagged</small></p>
-                  <p class="mo__in mo__p" data-at="4.8">The listing names the tuna, but its allergen tags are empty.</p>
-                  <p class="mo__in mo__note" data-at="5.6">Reason written by Claude Haiku 5.5</p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="7.2" data-to="10.6">
-                <div class="mo__card">
-                  <p class="mo__k">A person decides</p>
-                  <p class="mo__p">Tag missing &middot; fish</p>
-                  <p class="mo__btns"><b class="mo__btn" data-at="7.9"><span>Approve the fix</span><span>Approved</span></b><span class="mo__ghost">Dismiss</span></p>
-                  <p class="mo__done" data-at="8.6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Tagged: fish</span></p>
+            <div class="mo mo--label" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="10.6">
+                <div class="lb">
+                  <div class="lb__tag">
+                    <p class="lb__h">Ingredients</p>
+                    <p class="lb__txt">Albacore <mark class="lb__hit" data-at="1.5">tuna</mark>, water, sea salt.</p>
+                    <p class="lb__contains">Contains: <mark class="lb__hit" data-at="2.1">fish</mark></p>
+                    <i class="lb__scan" data-at=".4"></i>
+                  </div>
+                  <div class="lb__list" data-at="3.2">
+                    <p class="mo__k">Store listing</p>
+                    <p class="lb__name">Wild Caught Albacore Tuna</p>
+                    <div class="lb__row"><span>Allergen tags</span><span class="lb__chips"><em class="lb__none">none</em><b class="lb__chip lb__chip--p" data-at="4.6">fish?</b><b class="lb__chip lb__chip--ok" data-at="8.2">fish &#10003;</b></span></div>
+                    <p class="lb__why mo__in" data-at="5.4">The label declares fish. The listing names the tuna but carries no tag.</p>
+                    <p class="lb__who mo__in" data-at="8.6">Approved by a reviewer</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -78,91 +71,83 @@
     </dl>
 
     <section class="cs__sec cs__intro">
-      <p class="cs__k">The question</p>
-      <p class="cs__lede">Every grocery store has a team turning supplier data into the product pages shoppers read. Ask where AI helps that team and the usual answer is &ldquo;everywhere&rdquo;. I wanted a real answer, so I ran the diagnostic I&rsquo;d run on day one of an engagement, on public data, and only built what it pointed to.</p>
+      <p class="cs__lede">Ask where AI helps a grocery store&rsquo;s content desk, the team turning supplier data into the product pages shoppers read, and the usual answer is &ldquo;everywhere&rdquo;. I ran the diagnostic I&rsquo;d run on day one of an engagement, on public data, to get a real answer. Most of it turned out not to be AI.</p>
     </section>
 
     <section class="cs__sec">
-      <p class="cs__k">The engagement</p>
-      <h2>Diagnose, decide, then deliver one thing.</h2>
-      <figure class="cs__frame cs__frame--plain cs__wide">
-        <ol class="cs__flow">
-          <li><b>Diagnose</b><span>Join the supplier feed to the listings and measure where the work goes</span></li>
-          <li><b>Rank</b><span>Each opportunity gets a verdict: AI, plain rules, or leave it</span></li>
-          <li><b>Brief</b><span>One page an engineer can build from, with the metric that defines success</span></li>
-          <li><b>Deliver</b><span>The review queue, tested against hand checks before anyone trusts it</span></li>
-        </ol>
-      </figure>
-      <p>The data stands in for a store&rsquo;s own: USDA&rsquo;s Branded Foods records are labels brand owners submit through the industry&rsquo;s data networks, and Open Food Facts is a public catalogue of the same products, built from shoppers&rsquo; scans and label photos. Joined on the barcode, they give 63,934 products where the supplier&rsquo;s record and the listing were built separately.</p>
+      <p class="cs__k">The answer</p>
+      <h2>Six opportunities. Two need AI.</h2>
+      <ol class="cs__verdicts">
+        <li><b>Fill empty listings from the supplier&rsquo;s feed</b><span>71% of listings have no ingredients, though the supplier sent them for every product.</span><em class="cs__v-rules">Plain rules</em></li>
+        <li><b>Re-check a listing when the supplier&rsquo;s record changes</b><span>22% were last edited before the supplier&rsquo;s latest change.</span><em class="cs__v-rules">Plain rules</em></li>
+        <li><b>Screen allergens</b><span>About 7% of listings show incomplete allergen information. A careful rules file catches it: 46 of 50 flags real.</span><em class="cs__v-rules">Plain rules</em></li>
+        <li><b>Explain each allergen flag to a reviewer</b><span>One sentence per flag, at under 4 hundredths of a cent each. A person still decides.</span><em class="cs__v-ai">AI</em></li>
+        <li><b>Read the label when there&rsquo;s no supplier record</b><span>62% of US listings have none. Claude Haiku 5.5 read 107 test labels and lost no allergen.</span><em class="cs__v-ai">AI</em></li>
+        <li><b>Map the supplier&rsquo;s categories to the store&rsquo;s</b><span>218 categories against thousands of tags: map each category once, not each product.</span><em class="cs__v-later">Later</em></li>
+      </ol>
+      <p>That&rsquo;s the recommendation in one list. Below is how I got there, including what I got wrong.</p>
     </section>
 
     <section class="cs__sec">
-      <p class="cs__k">What the diagnostic found</p>
-      <h2>Most of the problem isn&rsquo;t missing intelligence. It&rsquo;s missing plumbing.</h2>
-      <div class="cs__nums cs__nums--4">
-        <div><b>71%</b><span>of listings have no ingredients, though the supplier sent them for every product</span></div>
-        <div><b>22%</b><span>were last edited before the supplier&rsquo;s latest change</span></div>
-        <div><b>7.4%</b><span>show incomplete allergen information, from a hand check of 100</span></div>
-        <div><b>62%</b><span>of US listings have no supplier record at all</span></div>
-      </div>
-      <p>The first two are a data-flow problem: the supplier&rsquo;s text exists and never reaches the page. Copying it across, and re-checking a listing when the supplier&rsquo;s record changes, needs no model at all. That was the first recommendation, and the least exciting one.</p>
-    </section>
-
-    <section class="cs__sec">
-      <p class="cs__k">Two kinds of listing</p>
-      <h2>Where the supplier&rsquo;s record exists, copy and check. Where it doesn&rsquo;t, read the label.</h2>
-      <figure class="cs__frame cs__frame--plain cs__wide cs__split">
-        <div class="cs__splitbar" role="img" aria-label="959,761 US listings: 363,590 have a supplier record, 596,171 do not">
-          <div style="flex: 363590"><b>363,590</b><span>With a supplier record</span></div>
-          <div style="flex: 596171"><b>596,171</b><span>No supplier record</span></div>
-        </div>
-        <div class="cs__splitcap">
-          <p style="flex: 363590"><b>Rules.</b> Fill the listing from the feed and screen allergens with a rules file.</p>
-          <p style="flex: 596171"><b>AI.</b> Claude reads the label photo, then the same rules and a person check it.</p>
-        </div>
-        <figcaption>Every US listing in Open Food Facts, to scale. A store stocks fewer small brands and imports, so its share without a supplier record will be lower; measuring it is the first question for a real client.</figcaption>
-      </figure>
-    </section>
-
-    <section class="cs__sec">
-      <p class="cs__k">Rules first, AI second</p>
-      <h2>A careful rules file did the allergen screening. The model writes the reasons.</h2>
-      <p>Allergen screening looks like an AI job. I tested that before believing it, against products I checked by hand.</p>
-      <div class="cs__bars cs__bars--even">
-        <div class="cs__bar cs__bar--bad"><b>Naive keywords</b><span class="cs__barline"><s style="width: 47%"></s></span><em>47%</em><span class="cs__chip cs__chip--bad">Noise</span><small>Of 100 flags, 47 real. &ldquo;Cocoa butter&rdquo; and &ldquo;oat milk&rdquo; read as dairy.</small></div>
-        <div class="cs__bar"><b>Careful rules</b><span class="cs__barline"><s style="width: 92%"></s></span><em>92%</em><span class="cs__chip cs__chip--ok">Held out</span><small>Of 50 flags on products the rules were never written against, 46 real.</small></div>
-        <div class="cs__bar"><b>Haiku&rsquo;s calls</b><span class="cs__barline"><s style="width: 79%"></s></span><em>79%</em><span class="cs__chip">Reasons</span><small>Agrees with my checks on 116 of 146 flags, and dismisses 1 real gap. Reviewers see every call.</small></div>
-      </div>
-      <p>So the rules file decides what reaches a person, and the food safety lead can read and own it. The model sorts each flag (tag missing, text incomplete, or a false alarm) and writes the sentence a reviewer checks in seconds. Its first prompt dismissed 3 real gaps: it thought lactose doesn&rsquo;t declare milk and soy lecithin is exempt. Telling it those facts, and to never dismiss when unsure, brought that to 1, at the cost of more false alarms for the reviewer. That&rsquo;s the right trade for a safety field.</p>
-      <figure class="cs__frame cs__frame--plain cs__wide cs__solo"><img src="queue.webp" width="1080" height="731" alt="The review queue: a tuna listing that names albacore tuna but has no fish tag, with the supplier's text, the listing's text, the reason, and Approve or Dismiss." loading="lazy" decoding="async"><figcaption>The queue: the supplier&rsquo;s text and the listing&rsquo;s side by side, the allergen marked, and the model&rsquo;s reason under them.</figcaption></figure>
-    </section>
-
-    <section class="cs__sec">
-      <p class="cs__k">Where AI earned its place</p>
-      <h2>Reading labels, with the cheapest model.</h2>
-      <p>For listings with no supplier record, the label photo is the only source. I tested two models on all 107 English label photos in a public set where a person had marked the ingredient list. Each model was told to copy the list exactly, write [illegible] rather than guess, and flag anything cut off.</p>
-      <div class="cs__three">
-        <div><b>No allergen lost</b><span>On any of the 107, by either model. The one apparent miss was an error in the marked list, which read &ldquo;soybean oil&rdquo; as &ldquo;SOYBEAN OSALT&rdquo;.</span></div>
-        <div><b>Seven caught that the marking missed</b><span>&ldquo;Contains: wheat &amp; soy&rdquo; and similar statements printed on the label. Both models found the same seven.</span></div>
-        <div><b>0.08 cents a photo</b><span>Haiku matched Opus on every allergen at about 3% of the cost: roughly $260 to read 300,000 labels.</span></div>
-      </div>
-      <figure class="cs__frame cs__frame--plain cs__wide cs__solo"><img src="photo.webp" width="1080" height="737" alt="A label photo beside Claude Haiku's reading of its ingredient list, with the allergens marked." loading="lazy" decoding="async"><figcaption>A label with no supplier record: the photo, Haiku&rsquo;s reading, and the allergens the rules found in it.</figcaption></figure>
-    </section>
-
-    <section class="cs__sec">
-      <p class="cs__k">What the checks caught</p>
-      <h2>The tests found my mistakes, not just the model&rsquo;s.</h2>
-      <ol class="cs__learn">
-        <li><b>My own first pass was wrong on 3 of 100.</b><span>I judged each product by the first matching word. Two had soy lecithin further down the list. That&rsquo;s the mistake a hurried reviewer makes, and why every mention gets checked.</span></li>
-        <li><b>The rules missed warnings, the models didn&rsquo;t.</b><span>The label test showed my rules counting &ldquo;may be present&rdquo; and &ldquo;made on equipment that processes&rdquo; as ingredients. Four gaps, now fixed, found because the models copied the labels faithfully.</span></li>
-        <li><b>One barcode, two products.</b><span>The model flagged about seven barcodes where the supplier&rsquo;s record and the listing describe different products: a pizza against a peanut butter bread. No allergen question makes sense until that record is fixed.</span></li>
+      <p class="cs__k">How I got there</p>
+      <ol class="cs__log">
+        <li>
+          <span class="cs__log-k">01 &middot; Join the two sides</span>
+          <h3>A supplier feed and a public catalogue, matched on the barcode.</h3>
+          <p>USDA&rsquo;s Branded Foods records are labels brand owners submit through the industry&rsquo;s data networks. Open Food Facts is a public catalogue of the same products, built from shoppers&rsquo; scans. After dropping listings that had been copied from USDA, 63,934 products remained where the two sides were built separately.</p>
+          <figure class="cs__frame cs__frame--plain cs__split">
+            <div class="cs__splitbar" role="img" aria-label="959,761 US listings: 363,590 have a supplier record, 596,171 do not">
+              <div style="flex: 363590"><b>363,590</b><span>With a supplier record</span></div>
+              <div style="flex: 596171"><b>596,171</b><span>No supplier record</span></div>
+            </div>
+            <figcaption>Every US listing in Open Food Facts, to scale. That split became the plan: copy and check on the left, read the label on the right.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <span class="cs__log-k">02 &middot; Hand-check 100 flags</span>
+          <h3>Half of the &ldquo;allergen gaps&rdquo; were cocoa butter.</h3>
+          <p>A keyword check found 2,878 products where the supplier names an allergen the listing doesn&rsquo;t tag. I read 100 of them by hand: 47 were real. The rest were cocoa butter, cream of tartar, oat milk and refined soybean oil, which US labelling rules leave out.</p>
+        </li>
+        <li class="cs__log-x">
+          <span class="cs__log-k">03 &middot; Get it wrong, then catch it</span>
+          <h3>My own first pass missed 3 of the 100.</h3>
+          <p>I had judged each product by the first matching word. Two had soy lecithin further down the list. It&rsquo;s exactly the mistake a hurried reviewer makes, and it&rsquo;s why the queue checks every mention, not the first.</p>
+        </li>
+        <li>
+          <span class="cs__log-k">04 &middot; Write rules, test them on fresh products</span>
+          <h3>Rules that know the look-alikes beat the keywords two to one.</h3>
+          <p>I wrote a rules file against those 100, then tested it on 50 products it had never seen. Allergen screening, the obvious AI job, is a rules job the food safety lead can read and own.</p>
+          <div class="cs__bars cs__bars--even">
+            <div class="cs__bar cs__bar--bad"><b>Naive keywords</b><span class="cs__barline"><s style="width: 47%"></s></span><em>47%</em><span class="cs__chip cs__chip--bad">Noise</span><small>Of 100 flags, 47 real.</small></div>
+            <div class="cs__bar"><b>Careful rules</b><span class="cs__barline"><s style="width: 92%"></s></span><em>92%</em><span class="cs__chip cs__chip--ok">Held out</span><small>Of 50 fresh flags, 46 real.</small></div>
+          </div>
+        </li>
+        <li>
+          <span class="cs__log-k">05 &middot; Give the model the narrow job</span>
+          <h3>Haiku explains each flag, and is never allowed to dismiss one alone.</h3>
+          <p>Its first prompt dismissed 3 real gaps: it believed lactose doesn&rsquo;t declare milk and soy lecithin is exempt. With those facts stated and a rule to never dismiss when unsure, it dismissed 1, at the cost of more false alarms for the reviewer. It also found something I hadn&rsquo;t looked for: about seven barcodes where the supplier&rsquo;s record and the listing are different products, a pizza against a peanut butter bread.</p>
+          <figure class="cs__frame cs__frame--plain"><img src="queue.webp" width="1080" height="731" alt="The review queue: a tuna listing that names albacore tuna but has no fish tag, with the supplier's text, the listing's text, the reason, and Approve or Dismiss." loading="lazy" decoding="async"><figcaption>The review queue: both texts side by side, the allergen marked, Haiku&rsquo;s reason, and a person&rsquo;s decision.</figcaption></figure>
+        </li>
+        <li>
+          <span class="cs__log-k">06 &middot; Test the one job only AI can do</span>
+          <h3>107 labels, two models, no allergen lost.</h3>
+          <p>For listings with no supplier record, I had Claude Opus 5.5 and Claude Haiku 5.5 read every English label in a public set where a person had marked the ingredient list. Neither lost an allergen; the one apparent miss was the marked list reading &ldquo;soybean oil&rdquo; as &ldquo;SOYBEAN OSALT&rdquo;. Both caught the same seven allergen statements the marking had skipped. Haiku did it for 0.08 cents a label, about 3% of Opus&rsquo;s cost. The models also showed my rules counting &ldquo;may be present&rdquo; warnings as ingredients, now fixed.</p>
+          <figure class="cs__frame cs__frame--plain"><img src="photo.webp" width="1080" height="737" alt="A label photo beside Claude Haiku's reading of its ingredient list, with the allergens marked." loading="lazy" decoding="async"><figcaption>A partly unreadable label: Haiku marks what it can&rsquo;t read instead of guessing.</figcaption></figure>
+        </li>
       </ol>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">What I&rsquo;d tell the client</p>
-      <h2>Ship the plumbing and the safety check together, then the labels.</h2>
-      <p>Sync from the supplier feed closes most gaps, but it pours text into listings nobody has checked, so the allergen queue ships with it. Label reading comes next, on the cheapest model, with the queue tracking how often reviewers correct it. The <a href="https://github.com/pg2342-hub/product-content-desk/blob/main/docs/brief.md">requirements brief</a> has the four-week rollout, and the <a href="https://github.com/pg2342-hub/product-content-desk/blob/main/docs/diagnostic.md">diagnostic</a> has every number with its assumptions. The model steps cost about $3.60 to run in total.</p>
+      <div class="cs__memo">
+        <dl><dt>To</dt><dd>Head of the content desk</dd><dt>Re</dt><dd>Where to start with AI</dd></dl>
+        <ol>
+          <li><b>First, measure your own split.</b> A store stocks fewer small brands and imports than a public catalogue, so its share without a supplier record will be lower. That share sizes the AI work.</li>
+          <li><b>Ship the sync and the allergen queue together.</b> Copying from the supplier&rsquo;s feed closes most gaps, but it pours text into listings nobody has checked.</li>
+          <li><b>Then label reading, on the cheapest model.</b> Track how often reviewers correct it; that number decides whether a bigger model ever earns its cost.</li>
+        </ol>
+        <p>The <a href="https://github.com/pg2342-hub/product-content-desk/blob/main/docs/brief.md">requirements brief</a> has the four-week rollout, and the <a href="https://github.com/pg2342-hub/product-content-desk/blob/main/docs/diagnostic.md">diagnostic</a> has every number with its assumptions. All the model runs cost about $3.60.</p>
+      </div>
     </section>
   </article>
   <section class="close" id="contact" aria-label="Contact">
