@@ -2,7 +2,7 @@
 // Colours come from the tile's --g0..--g5 CSS variables. Rendered small and scaled up (a soft
 // gradient loses nothing), paused off screen, and still for visitors who ask for reduced motion.
 (() => {
-  const tiles = document.querySelectorAll(".ft__pic.flow");
+  const tiles = document.querySelectorAll(".ft__pic.flow:not(.fl-curtain)");
   if (!tiles.length) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
