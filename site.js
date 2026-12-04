@@ -274,12 +274,19 @@
   const here = location.pathname;
   // a swap adds a history entry without a load, so Back or Forward can change the address while this page stays:
   // when the address no longer matches the page, load the page that belongs to it
-  addEventListener("popstate", () => { if (location.pathname !== here) location.reload(); });
+  addEventListener("popstate", (e) => {
+    if (location.pathname === here) return;
+    const href = location.href;
+    const y = (e.state && e.state.y) || 0;
+    window.__fetchPage(href).then((html) => window.__softGo(href, html, () => location.reload(), { push: false, y }));
+  });
   window.__fetchPage = (href) => fetch(href, { credentials: "same-origin" })
     .then((res) => (res.ok && (res.headers.get("content-type") || "").includes("text/html") ? res.text() : null))
     .catch(() => null);
-  window.__softGo = (href, html, fallback) => {
-    if (!html || !/<html[\s>]/i.test(html)) return fallback();
+  window.__softGo = (href, html, fallback, opts = {}) => {
+    // only the site's own pages (they all load site.js); anything else loads normally
+    if (!html || !/<html[\s>]/i.test(html) || !/site\.js\?v=\d+/.test(html)) return fallback();
+    const push = opts.push !== false;
     const swap = async () => {
       try {
         // stop this page's timers and animation loops; the new page starts its own
@@ -291,7 +298,11 @@
         document.querySelectorAll("canvas").forEach((cv) => {
           try { const gl = cv.getContext("webgl"); const x = gl && gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } catch (err) {}
         });
-        history.pushState({ soft: 1 }, "", href); // first, so the new page's relative links resolve from its own address
+        if (push) {
+          // remember where this page was scrolled, for Back
+          try { history.replaceState({ ...(history.state || {}), y: scrollY }, ""); } catch (err) {}
+          history.pushState({ soft: 1 }, "", href); // first, so the new page's relative links resolve from its own address
+        }
         document.open();
         document.write(html);
         document.close();
@@ -304,6 +315,7 @@
         .filter((l) => !l.sheet)
         .map((l) => new Promise((done) => { l.addEventListener("load", done, { once: true }); l.addEventListener("error", done, { once: true }); }));
       await Promise.race([Promise.all([...sheets, document.fonts.ready]), new Promise((done) => setTimeout(done, 500))]);
+      if (opts.y) scrollTo(0, opts.y);
     };
     try {
       if (document.startViewTransition) {
@@ -330,12 +342,16 @@
   }
   addEventListener("pageshow", (e) => { if (e.persisted) clear(); });
   if (reduce) return;
-  // only the site's own pages: the header links, the logo, and the links into the full build list
+  // every link to one of the site's own pages: home, About, Tools, Work and its kinds, golive optimize, the case
+  // studies. The demo apps (other projects under the same domain) and other sites load normally; the flagship tiles
+  // have their own colour sweep (fl-reveal.js)
+  const SITE = /^\/(about\/|tools\/|optimize\/|builds\/([a-z-]+\/)?|work\/[a-z-]+\/)?$/;
   document.addEventListener("click", (e) => {
-    const a = e.target.closest(".top .nav a, .top .brand, .idx__more a, .hx__commits");
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]");
+    if (!a || a.closest(".ft") || a.target || a.hasAttribute("download")) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
+    if (url.origin !== location.origin || !SITE.test(url.pathname) || (url.pathname === location.pathname && url.search === location.search)) return;
     e.preventDefault();
     try { sessionStorage.setItem("sw", "1"); } catch (err) {}
     root.classList.add("sw-cover");
