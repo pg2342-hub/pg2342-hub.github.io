@@ -4,8 +4,8 @@
   "clinic-voice-agent",
   "Visual-Context-Extractor",
   "golive-console",
+  "product-content-desk",
   "sensor-fleet-oncall",
-  "tool-recovery-agent",
   "contract-memory-harness"
  ],
  "results": {
@@ -93,7 +93,8 @@
   "sold-job-permit-agent": "30 of 30 jobs on 3 runs, 0 critical",
   "rfq-to-quote-agent": "30 of 30 RFQs on 3 runs, 0 critical",
   "capture-onboarding-kit": "30 of 30 contracts on the worst run, 0 critical",
-  "launch-portfolio-tracker": "30 of 30 agencies on 3 runs, 0 critical misses"
+  "launch-portfolio-tracker": "30 of 30 agencies on 3 runs, 0 critical misses",
+  "product-content-desk": "0 allergens lost on 107 labels"
  },
  "manual_previews": [
   "freight-appointment-agent",
