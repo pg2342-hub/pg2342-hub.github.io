@@ -3,7 +3,7 @@
 
 <head>
 <meta charset="utf-8">
-<script>try{var f=JSON.parse(sessionStorage.getItem("fl")||"null");if(f&&/^ft__pic--[a-z]+$/.test(f.k)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.removeItem("fl");window.__fl=f;var r=document.documentElement;r.classList.add("fl-on");var g=f.g||[];if(g.length===6&&g.every(function(x){return /^#[0-9a-f]{3,8}$/i.test(x)})){r.style.background="radial-gradient(38% 46% at 25% 30%,"+g[1]+",transparent 70%),radial-gradient(42% 50% at 75% 70%,"+g[2]+",transparent 72%),radial-gradient(36% 40% at 78% 22%,"+g[3]+",transparent 70%),radial-gradient(40% 44% at 22% 78%,"+g[4]+",transparent 70%),linear-gradient(135deg,"+g[5]+","+g[0]+") fixed "+g[0]}}}catch(e){}</script>
+<script>try{var f=JSON.parse(sessionStorage.getItem("fl")||"null");if(f&&/^ft__pic--[a-z]+$/.test(f.k)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.removeItem("fl");window.__fl=f;var r=document.documentElement;r.classList.add("fl-on");var g=f.g||[];if(g.length===6&&g.every(function(x){return /^#[0-9a-f]{3,8}$/i.test(x)})){var rad="radial-gradient(38% 46% at 25% 30%,"+g[1]+",transparent 70%),radial-gradient(42% 50% at 75% 70%,"+g[2]+",transparent 72%),radial-gradient(36% 40% at 78% 22%,"+g[3]+",transparent 70%),radial-gradient(40% 44% at 22% 78%,"+g[4]+",transparent 70%),linear-gradient(135deg,"+g[5]+","+g[0]+")";r.style.background=rad+" fixed "+g[0];var s=document.createElement("style");s.textContent="@font-face{font-family:\"Newsreader\";font-style:normal;font-weight:200 800;font-display:block;src:url(\"/fonts/newsreader-normal-latin.woff2\") format(\"woff2\")}"+"html.fl-on body{background:transparent!important}"+".fl-curtain.fl-arrived{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;padding:24px;isolation:isolate;background:"+g[0]+"}"+".fl-curtain.fl-arrived::before{content:\"\";position:absolute;inset:-35%;z-index:-1;filter:blur(28px);background:"+rad+"}"+".fl-curtain.fl-arrived .fl-name{margin:0;max-width:14em;text-align:center;font:300 clamp(34px,5.4vw,84px)/1.05 \"Newsreader\",Georgia,serif;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 28px rgb(0 0 0/.18)}";document.head.appendChild(s);var c=document.createElement("div");c.className="ft__pic "+f.k+" flow fl-curtain fl-arrived is-in";var p=document.createElement("p");p.className="fl-name";p.textContent=f.name;c.appendChild(p);r.appendChild(c)}}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Freight appointment agent case study | Pranav Gudise</title>
 <meta name="description" content="How I took an email agent that books freight dock appointments live: rules in the tools, a gate where a wrong booking is critical, hand-offs with notes, and a staged rollout.">
@@ -28,7 +28,7 @@
 <link rel="expect" href="#main" blocking="render">
 </head>
 <body>
-<script>try{var f=window.__fl;if(f){var c=document.createElement("div");c.className="ft__pic "+f.k+" flow fl-curtain fl-arrived is-in";var p=document.createElement("p");p.className="fl-name";p.textContent=f.name;c.appendChild(p);document.body.appendChild(c)}}catch(e){}</script>
+<script>try{var f=window.__fl;if(f&&!document.querySelector(".fl-curtain.fl-arrived")){var c=document.createElement("div");c.className="ft__pic "+f.k+" flow fl-curtain fl-arrived is-in";var p=document.createElement("p");p.className="fl-name";p.textContent=f.name;c.appendChild(p);document.body.appendChild(c)}}catch(e){}</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
@@ -198,8 +198,8 @@
   vids.forEach((v) => io.observe(v));
 })();
 </script>
-<script src="../../site.js?v=3" defer></script>
+<script src="../../site.js?v=6" defer></script>
 <script src="../../flow.js" defer></script>
-<script src="../../fl-reveal.js?v=4" defer></script>
+<script src="../../fl-reveal.js?v=8" defer></script>
 </body>
 </html>

@@ -267,14 +267,66 @@
   document.querySelectorAll('a[href="#work"]').forEach((a) => a.addEventListener("click", (e) => { if (on()) { e.preventDefault(); go(panel); } }));
 })();
 
+// soft page change: some browsers (Arc) paint a white frame on every page load, so moving between the site's own
+// pages swaps the next page into this one instead of loading it. The screen stays frozen on the current frame until
+// the new page's stylesheets and fonts are in; anything unexpected falls back to a normal page load.
+(() => {
+  const here = location.pathname;
+  // a swap adds a history entry without a load, so Back or Forward can change the address while this page stays:
+  // when the address no longer matches the page, load the page that belongs to it
+  addEventListener("popstate", () => { if (location.pathname !== here) location.reload(); });
+  window.__fetchPage = (href) => fetch(href, { credentials: "same-origin" })
+    .then((res) => (res.ok && (res.headers.get("content-type") || "").includes("text/html") ? res.text() : null))
+    .catch(() => null);
+  window.__softGo = (href, html, fallback) => {
+    if (!html || !/<html[\s>]/i.test(html)) return fallback();
+    const swap = async () => {
+      try {
+        // stop this page's timers and animation loops; the new page starts its own
+        const t = setTimeout(() => {});
+        for (let i = 0; i <= t; i++) clearTimeout(i);
+        const f = requestAnimationFrame(() => {});
+        for (let i = 0; i <= f; i++) cancelAnimationFrame(i);
+        // release this page's WebGL contexts (the moving gradients) so they don't pile up across swaps
+        document.querySelectorAll("canvas").forEach((cv) => {
+          try { const gl = cv.getContext("webgl"); const x = gl && gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } catch (err) {}
+        });
+        history.pushState({ soft: 1 }, "", href); // first, so the new page's relative links resolve from its own address
+        document.open();
+        document.write(html);
+        document.close();
+        scrollTo(0, 0);
+      } catch (err) {
+        location.href = href;
+        return;
+      }
+      const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')]
+        .filter((l) => !l.sheet)
+        .map((l) => new Promise((done) => { l.addEventListener("load", done, { once: true }); l.addEventListener("error", done, { once: true }); }));
+      await Promise.race([Promise.all([...sheets, document.fonts.ready]), new Promise((done) => setTimeout(done, 500))]);
+    };
+    try {
+      if (document.startViewTransition) {
+        // the transition only freezes the screen while the swap runs; it ends by being skipped once the page has been
+        // replaced, which is expected, so its promises are quietly settled rather than reported as errors
+        const vt = document.startViewTransition(swap);
+        [vt.ready, vt.finished, vt.updateCallbackDone].forEach((pr) => pr && pr.catch(() => {}));
+      } else swap();
+    } catch (err) {
+      location.href = href;
+    }
+  };
+})();
+
 // page change: the band sweeps in over this page, the next page opens under it, and the band sweeps off
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clear = () => root.classList.remove("sw-cover", "sw-arrive", "sw-go");
   if (root.classList.contains("sw-arrive")) {
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("sw-go")));
-    setTimeout(clear, 760);
+    // the clean-up waits for the sweep to start: during a soft page change the screen can stay frozen for a moment,
+    // which holds animation frames back but not timers
+    requestAnimationFrame(() => requestAnimationFrame(() => { root.classList.add("sw-go"); setTimeout(clear, 760); }));
   }
   addEventListener("pageshow", (e) => { if (e.persisted) clear(); });
   if (reduce) return;
@@ -287,7 +339,9 @@
     e.preventDefault();
     try { sessionStorage.setItem("sw", "1"); } catch (err) {}
     root.classList.add("sw-cover");
-    setTimeout(() => { location.href = url.href; }, 470);
+    const page = window.__fetchPage(url.href);
+    const covered = new Promise((done) => setTimeout(done, 470));
+    Promise.all([page, covered]).then(([html]) => window.__softGo(url.href, html, () => { location.href = url.href; }));
   });
 })();
 

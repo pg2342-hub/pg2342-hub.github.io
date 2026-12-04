@@ -45,13 +45,19 @@
     const cs = getComputedStyle(pic);
     const g = [0, 1, 2, 3, 4, 5].map((i) => cs.getPropertyValue(`--g${i}`).trim());
     try { sessionStorage.setItem("fl", JSON.stringify({ k, name, g })); } catch (err) {}
-    // just before leaving, paint this page's own background in the curtain's colours and hide its content, so if the
-    // browser drops the curtain layer while it swaps pages, what shows underneath is the same colour, never white
-    const grad = `radial-gradient(38% 46% at 25% 30%,${g[1]},transparent 70%),radial-gradient(42% 50% at 75% 70%,${g[2]},transparent 72%),radial-gradient(36% 40% at 78% 22%,${g[3]},transparent 70%),radial-gradient(40% 44% at 22% 78%,${g[4]},transparent 70%),linear-gradient(135deg,${g[5]},${g[0]}) fixed ${g[0]}`;
-    setTimeout(() => {
-      document.documentElement.style.background = grad;
-      document.documentElement.classList.add("fl-on", "fl-leaving");
-      location.href = a.href;
-    }, 760);
+    // Fetch the case study while the colour grows, then swap it in (site.js); if that can't happen, load it normally
+    const page = window.__fetchPage ? window.__fetchPage(a.href) : Promise.resolve(null);
+    const grown = new Promise((done) => setTimeout(done, 760));
+    Promise.all([page, grown]).then(([html]) => {
+      const fallback = () => {
+        // fallback, a normal page load: paint this page in the curtain's colours first and hide its content, so if the
+        // browser drops the curtain layer while it swaps pages, what shows underneath is the same colour
+        document.documentElement.style.background = `radial-gradient(38% 46% at 25% 30%,${g[1]},transparent 70%),radial-gradient(42% 50% at 75% 70%,${g[2]},transparent 72%),radial-gradient(36% 40% at 78% 22%,${g[3]},transparent 70%),radial-gradient(40% 44% at 22% 78%,${g[4]},transparent 70%),linear-gradient(135deg,${g[5]},${g[0]}) fixed ${g[0]}`;
+        document.documentElement.classList.add("fl-on", "fl-leaving");
+        location.href = a.href;
+      };
+      if (html && html.includes("fl-arrived") && window.__softGo) window.__softGo(a.href, html, fallback);
+      else fallback();
+    });
   });
 })();
