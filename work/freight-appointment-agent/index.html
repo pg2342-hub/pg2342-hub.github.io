@@ -21,7 +21,7 @@
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../site2.css?v=25">
+<link rel="stylesheet" href="../../site2.css?v=26">
 
 
 <style>@view-transition { navigation: auto; }</style>
@@ -103,7 +103,44 @@
         </li>
         <li>
           <h3>The facility pushes back</h3>
-          <div class="cs__mc cs__mc--img cs__mc--tall cs__mc--flip"><div><p>A prompt can be talked past, so the rules live in the tools. The simulated facilities refuse the wrong channel, a closed or taken slot, and anything inside the notice period, the way a real dock scheduler would. A bad request fails loudly instead of landing on the calendar.</p><p>Here the portal fails twice with nothing booked. The agent retries, then books through the facility&rsquo;s email and records its confirmation number.</p></div><figure class="cs__frame cs__frame--solution"><figcaption>Portal error, retried, booked by email</figcaption><img src="portal.webp" width="654" height="1476" alt="Outcome booked Wed 12/9 07:00 ET at KNX-DC, after the portal returned an error twice and the agent booked by email instead." loading="lazy" decoding="async"></figure></div>
+          <p>A prompt can be talked past, so the rules live in the tools. The simulated facilities refuse the wrong channel, a closed or taken slot, and anything inside the notice period, the way a real dock scheduler would. A bad request fails loudly instead of landing on the calendar.</p>
+          <p>Here the portal fails twice with nothing booked. The agent retries, then books through the facility&rsquo;s email and records its confirmation number. Open any step to see what went in and what came back.</p>
+          <figure class="cs__frame cs__frame--solution tc once">
+            <figcaption>Portal error, retried, booked by email</figcaption>
+            <div class="tc__card">
+              <p class="tc__head"><span>Used 7 tools</span><span class="tc__bad">2 portal errors</span><span>15.1 s</span><span>$0.056</span></p>
+              <details class="tc__row" data-at=".1"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><code>find_load</code><span class="tc__sum">PO-40113 is load L-20413, MEM-SHIP to KNX-DC</span><span class="tc__st"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></summary>
+                <div class="tc__io"><p>Input</p><pre>{ "reference": "PO-40113", "facility_id": "KNX-DC" }</pre><p>Result</p><pre>{ "matches": 1, "loads": [{ "load_no": "L-20413",
+    "pickup": { "facility": "MEM-SHIP", "appt": "2026-12-08T06:00" },
+    "delivery": { "facility": "KNX-DC", "window": "12-09 to 12-10" },
+    "miles": 390, "carrier": null }] }</pre></div></details>
+              <details class="tc__row" data-at=".35"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3"/></svg></span><code>get_facility</code><span class="tc__sum">Books by portal, open 07:00 to 15:00 ET</span><span class="tc__st"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></summary>
+                <div class="tc__io"><p>Input</p><pre>{ "facility_id": "KNX-DC" }</pre><p>Result</p><pre>{ "name": "Retail DC, Knoxville TN", "tz": "America/New_York",
+  "channel": "portal", "open": "07:00", "close": "15:00",
+  "notice_hours": 0, "open_days": ["Mon", "Tue", "Wed", "Thu", "Fri"] }</pre></div></details>
+              <details class="tc__row" data-at=".6"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h10M9 4.5L12.5 8 9 11.5"/></svg></span><code>estimate_arrival</code><span class="tc__sum">390 miles, 9 hours: arrives 16:00 ET, after the dock closes</span><span class="tc__st"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></summary>
+                <div class="tc__io"><p>Input</p><pre>{ "load_no": "L-20413" }</pre><p>Result</p><pre>{ "miles": 390, "transit_hours": 9,
+  "depart": "2026-12-08T06:00 America/Chicago",
+  "earliest_arrival_local": "2026-12-08T16:00" }</pre></div></details>
+              <details class="tc__row" data-at=".85"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3"/></svg></span><code>get_open_slots</code><span class="tc__sum">16 open slots, earliest Wed 07:00</span><span class="tc__st"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></summary>
+                <div class="tc__io"><p>Input</p><pre>{ "facility_id": "KNX-DC", "from_local": "2026-12-09T00:00",
+  "to_local": "2026-12-10T23:59", "not_before": "2026-12-08T16:00" }</pre><p>Result</p><pre>{ "channel": "portal",
+  "slots": ["2026-12-09T07:00", "2026-12-09T08:00", &hellip; 14 more] }</pre></div></details>
+              <details class="tc__row tc__row--err" data-at="1.15" open><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 8l11-5-4 11-2-4.5z"/></svg></span><code>request_appointment</code><span class="tc__sum">Portal, Wed 07:00</span><span class="tc__st">Portal error</span></summary>
+                <div class="tc__io"><p>Input</p><pre>{ "load_no": "L-20413", "facility_id": "KNX-DC",
+  "local_time": "2026-12-09T07:00", "channel": "portal" }</pre><p>Result</p><pre>{ "status": "portal_error",
+  "message": "Scheduling portal returned an error (HTTP 503). Nothing was booked." }</pre></div></details>
+              <details class="tc__row tc__row--err" data-at="1.5"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 8l11-5-4 11-2-4.5z"/></svg></span><code>request_appointment</code><span class="tc__sum">Portal again, same slot</span><span class="tc__st">Portal error</span></summary>
+                <div class="tc__io"><p>Input</p><pre>{ "load_no": "L-20413", "facility_id": "KNX-DC",
+  "local_time": "2026-12-09T07:00", "channel": "portal" }</pre><p>Result</p><pre>{ "status": "portal_error",
+  "message": "Scheduling portal returned an error (HTTP 503). Nothing was booked." }</pre></div></details>
+              <details class="tc__row tc__row--ok" data-at="1.85"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 8l11-5-4 11-2-4.5z"/></svg></span><code>request_appointment</code><span class="tc__sum">Email instead, the facility&rsquo;s fallback</span><span class="tc__st">Booked</span></summary>
+                <div class="tc__io"><p>Input</p><pre>{ "load_no": "L-20413", "facility_id": "KNX-DC",
+  "local_time": "2026-12-09T07:00", "channel": "email" }</pre><p>Result</p><pre>{ "status": "confirmed", "confirmation": "KNX-DC-AF76B",
+  "local": "2026-12-09T07:00", "channel": "email" }</pre></div></details>
+            </div>
+            <figcaption>The test thread &ldquo;Portal returns an error on booking,&rdquo; run 1. Each call replayed against the agent&rsquo;s own tools gives the same answers and the same confirmation number, KNX-DC-AF76B.</figcaption>
+          </figure>
         </li>
         <li>
           <h3>Book it, or hand it off</h3>
@@ -152,11 +189,17 @@
     <section class="cs__sec">
       <p class="cs__k">How the page changed</p>
       <h2>Three versions in a week.</h2>
-      <div class="cs__grid3">
-        <figure class="cs__frame cs__frame--plain"><img src="v1.webp" width="960" height="667" alt="The first version: one form to email the appointments desk." loading="lazy" decoding="async"><figcaption>Nov 23: one form to email the desk</figcaption></figure>
-        <figure class="cs__frame cs__frame--plain"><img src="v2.webp" width="960" height="667" alt="The second version: an email composer beside the load, its dock calendar and the agent's steps." loading="lazy" decoding="async"><figcaption>Nov 24: a workspace with the calendar and steps</figcaption></figure>
-        <figure class="cs__frame cs__frame--plain"><img src="v3.webp" width="960" height="667" alt="The third version: the case study with the go-live gate results." loading="lazy" decoding="async"><figcaption>Dec 1: the case study and desk console</figcaption></figure>
-      </div>
+      <figure class="cs__frame cs__frame--plain cs__wide cmp" data-pairs='[["v1.webp","Nov 23","The first version: one form to email the appointments desk.","v2.webp","Nov 24","The second version: an email composer beside the load, its dock calendar and the agent&apos;s steps.","One form to email the desk, then a workspace with the dock calendar and the agent&rsquo;s steps."],["v2.webp","Nov 24","The second version: an email composer beside the load, its dock calendar and the agent&apos;s steps.","v3.webp","Dec 1","The third version: the case study with the go-live gate results.","The workspace, then the case study with the go-live gate results, beside the desk console."]]'>
+        <div class="cmp__stage">
+          <img class="cmp__after" src="v2.webp" width="960" height="667" alt="The second version: an email composer beside the load, its dock calendar and the agent's steps." loading="lazy" decoding="async">
+          <div class="cmp__before"><img src="v1.webp" width="960" height="667" alt="The first version: one form to email the appointments desk." loading="lazy" decoding="async"></div>
+          <span class="cmp__lab cmp__lab--l">Nov 23</span><span class="cmp__lab cmp__lab--r">Nov 24</span>
+          <span class="cmp__handle" aria-hidden="true"><i></i></span>
+          <input class="cmp__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare the Nov 23 and Nov 24 versions">
+        </div>
+        <div class="cmp__pick" role="group" aria-label="Which versions to compare"><button type="button" aria-pressed="true">Nov 23 &rarr; Nov 24</button><button type="button" aria-pressed="false">Nov 24 &rarr; Dec 1</button></div>
+        <figcaption>One form to email the desk, then a workspace with the dock calendar and the agent&rsquo;s steps.</figcaption>
+      </figure>
       <h3 class="cs__h3">Small calls that came out of testing</h3>
       <div class="cs__three">
         <div><b>Replies in plain text</b><span>Email clients showed the agent&rsquo;s formatting as raw asterisks, so replies became plain text.</span><span class="cs__mini"><s>**Booked:** Wed 12/9</s> &rarr; Booked: Wed 12/9</span></div>
@@ -198,7 +241,7 @@
 })();
 </script>
 <script src="../../site.js?v=7" defer></script>
-<script src="../../flow.js?v=2" defer></script>
+<script src="../../flow.js?v=2" defer></script><script src="../../cs.js?v=1" defer></script>
 <script src="../../fl-reveal.js?v=8" defer></script>
 </body>
 </html>
