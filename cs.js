@@ -94,16 +94,18 @@
       svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
       const stacked = getComputedStyle(r).gridTemplateColumns.split(" ").length < 3;
       if (stacked) { svg.innerHTML = ""; return; }
-      const path = (x1, y1, x2, y2) => { const dx = (x2 - x1) / 2; return `<path d="M${x1} ${y1}C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}"/>`; };
+      const path = (x1, y1, x2, y2, cls, i) => { const dx = (x2 - x1) / 2; return `<path class="${cls}" style="--i:${i}" d="M${x1} ${y1}C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}"/>`; };
       const my = m.top + m.height / 2 - b.top;
       svg.innerHTML =
-        ins.map((e) => { const q = e.getBoundingClientRect(); return path(q.right - b.left, q.top + q.height / 2 - b.top, m.left - b.left, my); }).join("") +
-        outs.map((e) => { const q = e.getBoundingClientRect(); return path(m.right - b.left, my, q.left - b.left, q.top + q.height / 2 - b.top); }).join("");
+        ins.map((e, i) => { const q = e.getBoundingClientRect(); return path(q.right - b.left, q.top + q.height / 2 - b.top, m.left - b.left, my, "w-in", i); }).join("") +
+        outs.map((e, i) => { const q = e.getBoundingClientRect(); return path(m.right - b.left, my, q.left - b.left, q.top + q.height / 2 - b.top, "w-out", i); }).join("");
     };
     draw();
     addEventListener("resize", draw, { passive: true });
     if (document.fonts) document.fonts.ready.then(draw);
-    if (still) r.classList.add("is-on"); else seen(r, () => r.classList.add("is-on"), 0.5);
+    // Inputs light up, their wires run into the step, the step pulses, then the wires run out to each lens.
+    [...ins, ...outs].forEach((e, i) => e.style.setProperty("--i", i < ins.length ? i : i - ins.length));
+    if (still) r.classList.add("is-on"); else { r.classList.add("is-armed"); seen(r, () => setTimeout(() => r.classList.add("is-on"), 500), 0.85); }
   });
 
   // Headline numbers roll into place, digit by digit, the first time they're seen.
