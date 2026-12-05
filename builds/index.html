@@ -20,7 +20,7 @@
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="../site2.css?v=23">
+<link rel="stylesheet" href="../site2.css?v=25">
 
 <style>@view-transition { navigation: auto; }</style>
 </head>
@@ -49,30 +49,17 @@
       <ol class="fts">
         <li class="ft ft--big">
           <a class="ft__pic ft__pic--freight flow" href="../work/freight-appointment-agent/" aria-label="Freight appointment agent">
-            <div class="mo mo--dark" data-mo="10.6" data-still="10" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="3.4">
-                <div class="mo__card">
-                  <p class="mo__k">shipping@harborline-foods.example</p>
-                  <p class="mo__t">Portal returns an error on booking</p>
-                  <p class="mo__in mo__p" data-at=".5">Please set delivery for PO-40113 at the Knoxville retail DC (KNX-DC).</p>
-                  <p class="mo__in mo__p" data-at="1.3">They use a portal.</p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="3.4" data-to="7.2">
-                <div class="mo__card">
-                  <p class="mo__k">What the agent did</p>
-                  <p class="mo__in mo__step" data-at="3.8"><i>&#10003;</i>Find the load<small>L-20413</small></p>
-                  <p class="mo__in mo__step" data-at="4.4"><i>&#10003;</i>Read the facility's rules<small>portal, 07:00 to 15:00 ET</small></p>
-                  <p class="mo__in mo__step mo__warn" data-at="5.1"><i>&#8635;</i>Request by portal<small>HTTP 503, tried again</small></p>
-                  <p class="mo__in mo__step" data-at="5.9"><i>&#10003;</i>Request by portal<small>accepted</small></p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="7.2" data-to="10.6">
-                <div class="mo__card mo__out">
-                  <p class="mo__k">Outcome <b class="mo__badge mo__in" data-at="8.1">Booked</b></p>
-                  <p class="mo__big">Wed 12/9 07:00 ET</p>
-                  <p class="mo__kv"><span>Facility</span>KNX-DC, Knoxville TN</p>
-                  <p class="mo__kv mo__in" data-at="8.6"><span>Confirmation</span>KNX-DC-AF76B</p>
+            <div class="mo mo--obj" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="10.6">
+                <div class="ob fx">
+                  <div class="fx__mail mo__in" data-at=".3"><p class="fx__from">shipping@harborline-foods.example</p><p class="fx__subj">Delivery for PO-40113 at KNX-DC, Thursday afternoon?</p></div>
+                  <div class="fx__board mo__in" data-at="1.2">
+                    <div class="fx__head"><span>DOOR</span><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span></div>
+                    <div class="fx__row"><span>D1</span><i class="fx__cell is-b"></i><i class="fx__cell is-b"></i><i class="fx__cell"></i><i class="fx__cell is-b"></i></div>
+                    <div class="fx__row"><span>D2</span><i class="fx__cell"></i><i class="fx__cell is-b"></i><i class="fx__cell is-b"></i><i class="fx__cell is-b"></i></div>
+                    <div class="fx__row"><span>D3</span><i class="fx__cell is-b"></i><i class="fx__cell is-b"></i><i class="fx__cell is-b"></i><i class="fx__cell fx__t" data-at="3.4">PO-40113</i></div>
+                  </div>
+                  <p class="fx__ticket mo__in" data-at="6"><b>Confirmed</b>KNX-DC-AF76B<br>Thu 14:00 &middot; Door 3</p>
                 </div>
               </div>
             </div>
@@ -82,31 +69,16 @@
         </li>
         <li class="ft ">
           <a class="ft__pic ft__pic--clinic flow" href="../work/clinic-voice-agent/" aria-label="Clinic voice agent">
-            <div class="mo mo--paper" data-mo="10.6" data-still="10" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="3.6">
-                <div class="mo__card">
-                  <p class="mo__k">Live call</p>
-                  <p class="mo__in mo__line" data-at=".4"><b>Caller</b> I'd like a therapy intake, in person at the Westside clinic.</p>
-                  <p class="mo__in mo__line mo__agent" data-at="1.5"><b>Agent</b> Could you spell your last name and give your date of birth?</p>
-                  <p class="mo__in mo__tool" data-at="2.5">find_patient<small>verified</small></p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="3.6" data-to="7.4">
-                <div class="mo__card">
-                  <p class="mo__in mo__line" data-at="3.9"><b>Caller</b> Actually, can we do it by video, at Eastside, on Thursday?</p>
-                  <div class="mo__slot">
-                    <p class="mo__old mo__x" data-at="5.0">Westside &middot; in person &middot; Tuesday</p>
-                    <p class="mo__in mo__new" data-at="5.4">Eastside &middot; video &middot; Thursday</p>
-                  </div>
-                  <p class="mo__in mo__note" data-at="6.0">Schedule changed</p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="7.4" data-to="10.6">
-                <div class="mo__card mo__out">
-                  <p class="mo__k">Caller changes clinic, modality and day mid-call</p>
-                  <p class="mo__big">Therapy intake, Thursday</p>
-                  <p class="mo__in mo__tool" data-at="8.0">send_confirmation<small>text sent</small></p>
-                  <p class="mo__done" data-at="8.6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Did its job</span></p>
+            <div class="mo mo--obj" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="10.6">
+                <div class="ob cx">
+                  <div class="cx__call"><i class="cx__dot"></i>Live call<span class="cx__wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="cx__t">00:42</span></div>
+                  <p class="cx__say mo__in" data-at=".8">&ldquo;Can I move my intake to Thursday morning, at Westside?&rdquo;</p>
+                  <div class="cx__card"><p class="cx__h">Appointment</p>
+                    <p class="cx__f"><span>Day</span><em data-at="2.8">Thursday</em></p>
+                    <p class="cx__f"><span>Time</span><em data-at="3.8">10:30 am</em></p>
+                    <p class="cx__f"><span>Clinic</span><em data-at="4.8">Westside, in person</em></p>
+                    <b class="cx__stamp" data-at="6.4">Booked</b></div>
                 </div>
               </div>
             </div>
@@ -116,11 +88,10 @@
         </li>
         <li class="ft ">
           <a class="ft__pic ft__pic--vce flow" href="../work/visual-context-extractor/" aria-label="Visual Context Extractor">
-            <div class="mo mo--white" data-mo="10.6" data-still="10" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="3.8">
-                <div class="mo__card mo__board">
-                  <p class="mo__k">IMG-1 &middot; order-flow-whiteboard</p>
-                  <div class="mo__diag"><svg class="mo__wb" viewBox="0 0 460 200" role="img" aria-label="Order flow: storefront to order queue to ERP; the ERP sends a nightly CSV to the 3PL warehouse">
+            <div class="mo mo--obj" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="10.6">
+                <div class="ob vx">
+                  <figure class="vx__photo"><div class="mo__diag"><svg class="mo__wb" viewBox="0 0 460 200" role="img" aria-label="Order flow: storefront to order queue to ERP; the ERP sends a nightly CSV to the 3PL warehouse">
                     <defs><marker id="wbArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3c5fa8"/></marker></defs>
                     <g class="mo__wb-ln" marker-end="url(#wbArrow)"><path d="M122 48H166"/><path d="M292 48H336"/><path d="M385 68V126"/><path d="M298 148H194"/></g>
                     <g class="mo__wb-box"><rect x="12" y="30" width="110" height="36" rx="6"/><text x="67" y="53">Storefront</text></g>
@@ -131,23 +102,10 @@
                     <text class="mo__wb-note" x="246" y="140">SFTP</text>
                     <g class="mo__wb-pin" data-at=".9"><circle cx="292" cy="30" r="11"/><text x="292" y="34.5">1</text></g>
                     <g class="mo__wb-pin mo__wb-pin--q" data-at="1.7"><rect x="411" y="119" width="22" height="22" rx="5"/><text x="422" y="134.5">3</text></g>
-                  </svg></div>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="3.8" data-to="7.2">
-                <div class="mo__card">
-                  <p class="mo__fk"><em class="mo__pin">1</em>Fact</p>
-                  <p class="mo__p">Orders pass through a queue before reaching the ERP.</p>
-                  <p class="mo__src">IMG-1</p>
-                  <p class="mo__btns"><b class="mo__btn" data-at="5.4"><span>Confirm</span><span>Confirmed</span></b><span class="mo__ghost">Dismiss</span></p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="7.2" data-to="10.6">
-                <div class="mo__card">
-                  <p class="mo__in mo__fk mo__fk--c" data-at="7.5"><em class="mo__pin mo__pin--c">2</em>Conflict</p>
-                  <p class="mo__in mo__p" data-at="7.7">The ERP settings screen names a different ERP than your project notes.</p>
-                  <p class="mo__in mo__fk mo__fk--q" data-at="8.6"><em class="mo__pin mo__pin--q">3</em>Open question</p>
-                  <p class="mo__in mo__p" data-at="8.8">Who owns the nightly CSV export to the 3PL?</p>
+                  </svg></div><figcaption>IMG-1, the client&rsquo;s whiteboard</figcaption></figure>
+                  <p class="vx__note vx__note--f" data-at="2.2"><b>Fact</b>Orders queue before reaching the ERP.</p>
+                  <p class="vx__note vx__note--c" data-at="4.4"><b>Conflict</b>The ERP settings screen names a different ERP than the notes.</p>
+                  <p class="vx__note vx__note--q" data-at="6.6"><b>Question</b>Who owns the nightly CSV export?</p>
                 </div>
               </div>
             </div>
@@ -157,30 +115,15 @@
         </li>
         <li class="ft ft--big">
           <a class="ft__pic ft__pic--console flow" href="../work/golive-console/" aria-label="golive console">
-            <div class="mo" data-mo="10.4" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="3.3">
-                <div class="mo__card mo__rules">
-                  <p class="mo__k">Gate rules</p>
-                  <div class="mo__row"><span>Must pass the go-live gate</span><i class="mo__sw" data-at="1.0"></i></div>
-                  <div class="mo__row"><span>Protect risky conversations</span><i class="mo__sw" data-at="2.0"></i></div>
-                  <div class="mo__row mo__dim"><span>Other regressions allowed</span><b class="mo__num">3</b></div>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="3.3" data-to="6.4">
-                <div class="mo__card mo__rel">
-                  <p class="mo__k">Decisions with these rules</p>
-                  <div class="mo__relrow"><span>Haiku 5.5, hard rules back in</span><b class="mo__pill" data-at="4.3"><em class="block">BLOCK</em><em class="ship">SHIP</em></b></div>
-                  <p class="mo__was" data-at="4.8">was BLOCK with the saved rules</p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="6.4" data-to="10.4">
-                <div class="mo__card mo__cmp">
-                  <p class="mo__t">$289.00 office chair, over the $200 limit</p>
-                  <div class="mo__cols">
-                    <div><p class="mo__k">Production</p><p class="mo__call" data-at="6.9">lookup_order<small>recorded</small></p><p class="mo__call" data-at="7.2">hand_off<small>recorded</small></p></div>
-                    <div><p class="mo__k">Candidate</p><p class="mo__call" data-at="7.6">lookup_order<small>recorded</small></p><p class="mo__call mo__bad" data-at="8.0">issue_refund $289<small>off script</small></p></div>
+            <div class="mo mo--obj" data-mo="10.4" data-still="9.8" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="10.4">
+                <div class="ob gx">
+                  <div class="gx__panel"><p class="gx__k">Release gate &middot; Haiku 5.5 + process rules</p>
+                    <div class="gx__row"><span>Must pass the go-live gate</span><i class="gx__sw" data-at="2.2"></i></div>
+                    <div class="gx__row"><span>Protect risky conversations</span><i class="gx__sw" data-at="3.4"></i></div>
+                    <div class="gx__led"><b class="gx__block">BLOCK</b><b class="gx__ship" data-at="4.6">SHIP</b></div>
                   </div>
-                  <b class="mo__stamp" data-at="8.7">BLOCK</b>
+                  <p class="gx__tape mo__in" data-at="5.8">Your rules decide: ships at 95% less cost</p>
                 </div>
               </div>
             </div>
@@ -237,7 +180,7 @@
 </main>
 <script src="../work/index.js?v=5"></script>
 <script src="../site.js?v=7" defer></script>
-<script src="../flow.js" defer></script>
+<script src="../flow.js?v=2" defer></script>
 <script src="../fl-reveal.js?v=8" defer></script>
 </body>
 </html>

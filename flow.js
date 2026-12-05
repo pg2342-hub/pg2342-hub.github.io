@@ -118,3 +118,18 @@ void main(){
   };
   requestAnimationFrame(loop);
 })();
+
+// In-page pieces (.once): anything with data-at switches on at that second, played once when the piece
+// is first a third on screen, then held.
+(() => {
+  const els = [...document.querySelectorAll(".once")];
+  if (!els.length) return;
+  const all = (el) => el.querySelectorAll("[data-at]").forEach((x) => x.classList.add("is-on"));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { els.forEach(all); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    e.target.querySelectorAll("[data-at]").forEach((x) => setTimeout(() => x.classList.add("is-on"), +x.dataset.at * 1000));
+  }), { threshold: 0.33 });
+  els.forEach((el) => io.observe(el));
+})();

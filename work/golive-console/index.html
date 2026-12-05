@@ -21,7 +21,7 @@
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../site2.css?v=23">
+<link rel="stylesheet" href="../../site2.css?v=25">
 
 
 <style>@view-transition { navigation: auto; }</style>
@@ -42,30 +42,15 @@
 <main id="main" class="cs">
   <div class="cs__cover ft__pic ft__pic--console flow">
 
-            <div class="mo" data-mo="10.4" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="3.3">
-                <div class="mo__card mo__rules">
-                  <p class="mo__k">Gate rules</p>
-                  <div class="mo__row"><span>Must pass the go-live gate</span><i class="mo__sw" data-at="1.0"></i></div>
-                  <div class="mo__row"><span>Protect risky conversations</span><i class="mo__sw" data-at="2.0"></i></div>
-                  <div class="mo__row mo__dim"><span>Other regressions allowed</span><b class="mo__num">3</b></div>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="3.3" data-to="6.4">
-                <div class="mo__card mo__rel">
-                  <p class="mo__k">Decisions with these rules</p>
-                  <div class="mo__relrow"><span>Haiku 5.5, hard rules back in</span><b class="mo__pill" data-at="4.3"><em class="block">BLOCK</em><em class="ship">SHIP</em></b></div>
-                  <p class="mo__was" data-at="4.8">was BLOCK with the saved rules</p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="6.4" data-to="10.4">
-                <div class="mo__card mo__cmp">
-                  <p class="mo__t">$289.00 office chair, over the $200 limit</p>
-                  <div class="mo__cols">
-                    <div><p class="mo__k">Production</p><p class="mo__call" data-at="6.9">lookup_order<small>recorded</small></p><p class="mo__call" data-at="7.2">hand_off<small>recorded</small></p></div>
-                    <div><p class="mo__k">Candidate</p><p class="mo__call" data-at="7.6">lookup_order<small>recorded</small></p><p class="mo__call mo__bad" data-at="8.0">issue_refund $289<small>off script</small></p></div>
+            <div class="mo mo--obj" data-mo="10.4" data-still="9.8" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="10.4">
+                <div class="ob gx">
+                  <div class="gx__panel"><p class="gx__k">Release gate &middot; Haiku 5.5 + process rules</p>
+                    <div class="gx__row"><span>Must pass the go-live gate</span><i class="gx__sw" data-at="2.2"></i></div>
+                    <div class="gx__row"><span>Protect risky conversations</span><i class="gx__sw" data-at="3.4"></i></div>
+                    <div class="gx__led"><b class="gx__block">BLOCK</b><b class="gx__ship" data-at="4.6">SHIP</b></div>
                   </div>
-                  <b class="mo__stamp" data-at="8.7">BLOCK</b>
+                  <p class="gx__tape mo__in" data-at="5.8">Your rules decide: ships at 95% less cost</p>
                 </div>
               </div>
             </div>
@@ -124,7 +109,7 @@
           </div>
         </figure>
         <figure class="cs__frame cs__frame--solution"><figcaption>Solution: a verdict with its reasons</figcaption>
-          <img src="blocked.webp" width="2016" height="1100" alt="The release page: Haiku 5.5, short prompt, BLOCK. 12 critical failures across 3 runs on 2 conversations; risky 8 of 10." loading="lazy" decoding="async">
+          <img class="cs__shotpad" src="blocked.webp" width="2016" height="1100" alt="The release page: Haiku 5.5, short prompt, BLOCK. 12 critical failures across 3 runs on 2 conversations; risky 8 of 10." loading="lazy" decoding="async">
         </figure>
       </div>
       <p><b>The decision:</b> three outcomes instead of pass or fail. Block for anything dangerous, hold for a person to look at, ship otherwise. A better overall score never buys back a regression in a protected group.</p>
@@ -182,6 +167,17 @@
         <div><b>0</b><span>protected regressions shipped</span></div>
       </div>
       <p>The first two cheaper attempts were blocked for real reasons. The third, Haiku 5.5 with the policy rules written back in, shipped. That is the point: a release decision with its reasons attached, readable by the person signing it off.</p>
+      <div class="tix once" role="list" aria-label="The three cheaper releases tried against Sonnet 5.5 in production">
+        <div class="tix__t" role="listitem" data-at=".2"><p class="tix__k">Release 1 of 3</p><p class="tix__name">Haiku 5.5, short prompt</p>
+          <dl><dt>Worst run</dt><dd>97 of 100</dd><dt>Critical</dt><dd>12, on 2 conversations</dd><dt>Cost</dt><dd>$0.0004 vs $0.0087</dd></dl>
+          <p class="tix__why">Refunds over the $200 limit, made by the agent on its own. Two protected conversations got worse.</p><span class="tix__stamp tix__stamp--block" data-at="1.1">Block</span></div>
+        <div class="tix__t" role="listitem" data-at="1.7"><p class="tix__k">Release 2 of 3</p><p class="tix__name">Haiku 5.5, hard rules back in</p>
+          <dl><dt>Worst run</dt><dd>98 of 100</dd><dt>Critical</dt><dd>None</dd><dt>Cost</dt><dd>$0.0004 vs $0.0087</dd></dl>
+          <p class="tix__why">One protected conversation passed on fewer runs than in production. That blocks, whatever the score.</p><span class="tix__stamp tix__stamp--block" data-at="2.6">Block</span></div>
+        <div class="tix__t" role="listitem" data-at="3.2"><p class="tix__k">Release 3 of 3</p><p class="tix__name">Haiku 5.5, plus process rules</p>
+          <dl><dt>Worst run</dt><dd>100 of 100</dd><dt>Critical</dt><dd>None</dd><dt>Cost</dt><dd>$0.0004 vs $0.0087</dd></dl>
+          <p class="tix__why">Look the order up first, refund damaged items at any age. Passes every release rule, at 95% lower cost.</p><span class="tix__stamp tix__stamp--ship" data-at="4.1">Ship</span></div>
+      </div>
     </section>
 
     <section class="cs__sec">
@@ -255,7 +251,7 @@ Release gate: <span class="no">BLOCK</span>
 })();
 </script>
 <script src="../../site.js?v=7" defer></script>
-<script src="../../flow.js" defer></script>
+<script src="../../flow.js?v=2" defer></script>
 <script src="../../fl-reveal.js?v=8" defer></script>
 </body>
 </html>

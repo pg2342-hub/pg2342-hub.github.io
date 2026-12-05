@@ -21,7 +21,7 @@
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../site2.css?v=23">
+<link rel="stylesheet" href="../../site2.css?v=25">
 
 
 <style>@view-transition { navigation: auto; }</style>
@@ -42,11 +42,10 @@
 <main id="main" class="cs">
   <div class="cs__cover ft__pic ft__pic--vce flow">
 
-            <div class="mo mo--white" data-mo="10.6" data-still="10" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="3.8">
-                <div class="mo__card mo__board">
-                  <p class="mo__k">IMG-1 &middot; order-flow-whiteboard</p>
-                  <div class="mo__diag"><svg class="mo__wb" viewBox="0 0 460 200" role="img" aria-label="Order flow: storefront to order queue to ERP; the ERP sends a nightly CSV to the 3PL warehouse">
+            <div class="mo mo--obj" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="10.6">
+                <div class="ob vx">
+                  <figure class="vx__photo"><div class="mo__diag"><svg class="mo__wb" viewBox="0 0 460 200" role="img" aria-label="Order flow: storefront to order queue to ERP; the ERP sends a nightly CSV to the 3PL warehouse">
                     <defs><marker id="wbArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3c5fa8"/></marker></defs>
                     <g class="mo__wb-ln" marker-end="url(#wbArrow)"><path d="M122 48H166"/><path d="M292 48H336"/><path d="M385 68V126"/><path d="M298 148H194"/></g>
                     <g class="mo__wb-box"><rect x="12" y="30" width="110" height="36" rx="6"/><text x="67" y="53">Storefront</text></g>
@@ -57,23 +56,10 @@
                     <text class="mo__wb-note" x="246" y="140">SFTP</text>
                     <g class="mo__wb-pin" data-at=".9"><circle cx="292" cy="30" r="11"/><text x="292" y="34.5">1</text></g>
                     <g class="mo__wb-pin mo__wb-pin--q" data-at="1.7"><rect x="411" y="119" width="22" height="22" rx="5"/><text x="422" y="134.5">3</text></g>
-                  </svg></div>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="3.8" data-to="7.2">
-                <div class="mo__card">
-                  <p class="mo__fk"><em class="mo__pin">1</em>Fact</p>
-                  <p class="mo__p">Orders pass through a queue before reaching the ERP.</p>
-                  <p class="mo__src">IMG-1</p>
-                  <p class="mo__btns"><b class="mo__btn" data-at="5.4"><span>Confirm</span><span>Confirmed</span></b><span class="mo__ghost">Dismiss</span></p>
-                </div>
-              </div>
-              <div class="mo__scene" data-from="7.2" data-to="10.6">
-                <div class="mo__card">
-                  <p class="mo__in mo__fk mo__fk--c" data-at="7.5"><em class="mo__pin mo__pin--c">2</em>Conflict</p>
-                  <p class="mo__in mo__p" data-at="7.7">The ERP settings screen names a different ERP than your project notes.</p>
-                  <p class="mo__in mo__fk mo__fk--q" data-at="8.6"><em class="mo__pin mo__pin--q">3</em>Open question</p>
-                  <p class="mo__in mo__p" data-at="8.8">Who owns the nightly CSV export to the 3PL?</p>
+                  </svg></div><figcaption>IMG-1, the client&rsquo;s whiteboard</figcaption></figure>
+                  <p class="vx__note vx__note--f" data-at="2.2"><b>Fact</b>Orders queue before reaching the ERP.</p>
+                  <p class="vx__note vx__note--c" data-at="4.4"><b>Conflict</b>The ERP settings screen names a different ERP than the notes.</p>
+                  <p class="vx__note vx__note--q" data-at="6.6"><b>Question</b>Who owns the nightly CSV export?</p>
                 </div>
               </div>
             </div>
@@ -177,8 +163,34 @@
           <li><b>A person reviews</b><span>Confirm, mark as conflict, or dismiss</span></li>
           <li><b>Project memory</b><span>Read by the next analysis</span></li>
         </ol>
-        <img src="findings.webp" width="1200" height="829" alt="A client project's analysis: two images with numbered pins beside proposed findings to confirm or dismiss." loading="lazy" decoding="async">
-        <figcaption>Inside a client project: the images with their pins, and the findings waiting for review. Every run is saved with the memory it used, so past results can be reviewed.</figcaption>
+        <div class="cork once" aria-label="One review on a corkboard: the whiteboard and the ERP settings screen, and three proposed findings settled by a person">
+          <div class="cork__shots">
+            <figure class="cork__shot"><i class="cork__pin"></i><svg class="mo__wb" viewBox="0 0 460 200" role="img" aria-label="Order flow: storefront to order queue to ERP; the ERP sends a nightly CSV to the 3PL warehouse">
+                    <defs><marker id="wbArrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3c5fa8"/></marker></defs>
+                    <g class="mo__wb-ln" marker-end="url(#wbArrow2)"><path d="M122 48H166"/><path d="M292 48H336"/><path d="M385 68V126"/><path d="M298 148H194"/></g>
+                    <g class="mo__wb-box"><rect x="12" y="30" width="110" height="36" rx="6"/><text x="67" y="53">Storefront</text></g>
+                    <g class="mo__wb-box"><rect x="168" y="30" width="124" height="36" rx="6"/><text x="230" y="53">Order queue</text></g>
+                    <g class="mo__wb-box"><rect x="338" y="30" width="94" height="36" rx="6"/><text x="385" y="53">ERP</text></g>
+                    <g class="mo__wb-box"><rect x="60" y="130" width="132" height="36" rx="6"/><text x="126" y="153">3PL warehouse</text></g>
+                    <g class="mo__wb-box"><rect x="300" y="130" width="122" height="36" rx="6"/><text x="361" y="153">Nightly CSV</text></g>
+                    <text class="mo__wb-note" x="246" y="140">SFTP</text>
+                    <g class="mo__wb-pin" data-at=".9"><circle cx="292" cy="30" r="11"/><text x="292" y="34.5">1</text></g>
+                    <g class="mo__wb-pin mo__wb-pin--q" data-at="1.7"><rect x="411" y="119" width="22" height="22" rx="5"/><text x="422" y="134.5">3</text></g>
+                  </svg><figcaption><b>IMG-1</b>order-flow-whiteboard</figcaption></figure>
+            <figure class="cork__shot cork__erp"><i class="cork__pin"></i><p>ERP &middot; Administration &middot; Integrations</p>
+              <table><tr><th>Name</th><th>Type</th><th>Schedule</th><th>Status</th></tr>
+              <tr><td>3PL order export</td><td>CSV / SFTP</td><td>Nightly</td><td>Active</td></tr>
+              <tr><td>Storefront orders</td><td>Queue poll</td><td>Every 5 min</td><td>Active</td></tr>
+              <tr class="is-flag"><td>Returns sync</td><td>Not configured</td><td>&nbsp;</td><td>Off</td></tr></table>
+              <figcaption><b>IMG-2</b>erp-settings.png <span class="cork__n cork__n--c"><span>2</span></span></figcaption></figure>
+          </div>
+          <div class="cork__notes">
+            <p class="cork__note cork__note--f" data-at=".4"><b>1 &middot; Fact</b>Orders pass through a queue before reaching the ERP.<small>IMG-1</small><span class="cork__stamp" data-at="1.4">Confirmed</span></p>
+            <p class="cork__note cork__note--c" data-at="2"><b>2 &middot; Conflict</b>The ERP settings screen names a different ERP than your project notes.<small>IMG-2 &middot; Project notes</small><span class="cork__stamp" data-at="3">Marked as conflict</span></p>
+            <p class="cork__note cork__note--q" data-at="3.6"><b>3 &middot; Open question</b>Who owns the nightly CSV export to the 3PL, and what happens when it fails?<small>IMG-1</small><span class="cork__stamp" data-at="4.6">Kept open</span></p>
+          </div>
+        </div>
+        <figcaption>One review: the two sample images with their pins, and three of the findings they produced, with what a reviewer can do with each. Every run is saved with the memory it used, so past results can be reviewed.</figcaption>
       </figure>
     </section>
 
@@ -215,7 +227,7 @@
 })();
 </script>
 <script src="../../site.js?v=7" defer></script>
-<script src="../../flow.js" defer></script>
+<script src="../../flow.js?v=2" defer></script>
 <script src="../../fl-reveal.js?v=8" defer></script>
 </body>
 </html>
