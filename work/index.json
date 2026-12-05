@@ -1,11 +1,11 @@
 {
  "selected": [
+  "agent-accountability",
   "freight-appointment-agent",
   "clinic-voice-agent",
   "Visual-Context-Extractor",
   "golive-console",
   "product-content-desk",
-  "sensor-fleet-oncall",
   "contract-memory-harness"
  ],
  "results": {
@@ -112,10 +112,12 @@
   "shopper-funnel-investigator": "3 leaks, $11,322 a week at stake",
   "coding-agent-guard": "1 of 6 attacks landed, 0 of 8 tasks blocked",
   "feature-platform-migration-kit": "14 of 14 features tie on 1,000 transactions",
-  "tariff-autonomy-console": "300 of 300 checked, 0 unchecked misses"
+  "tariff-autonomy-console": "300 of 300 checked, 0 unchecked misses",
+  "agent-accountability": "1 redirect held, 7 payments signed off"
  },
  "manual_previews": [
   "freight-appointment-agent",
-  "Visual-Context-Extractor"
+  "Visual-Context-Extractor",
+  "agent-accountability"
  ]
 }

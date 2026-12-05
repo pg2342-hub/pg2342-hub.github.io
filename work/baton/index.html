@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<script>try{var f=JSON.parse(sessionStorage.getItem("fl")||"null");if(f&&/^ft__pic--[a-z]+$/.test(f.k)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.removeItem("fl");window.__fl=f;var r=document.documentElement;r.classList.add("fl-on");var g=f.g||[];if(g.length===6&&g.every(function(x){return /^#[0-9a-f]{3,8}$/i.test(x)})){var rad="radial-gradient(38% 46% at 25% 30%,"+g[1]+",transparent 70%),radial-gradient(42% 50% at 75% 70%,"+g[2]+",transparent 72%),radial-gradient(36% 40% at 78% 22%,"+g[3]+",transparent 70%),radial-gradient(40% 44% at 22% 78%,"+g[4]+",transparent 70%),linear-gradient(135deg,"+g[5]+","+g[0]+")";r.style.background=rad+" fixed "+g[0];var s=document.createElement("style");s.textContent="@font-face{font-family:\"Newsreader\";font-style:normal;font-weight:200 800;font-display:block;src:url(\"/fonts/newsreader-normal-latin.woff2\") format(\"woff2\")}"+"html.fl-on body{background:transparent!important}"+".fl-curtain.fl-arrived{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;padding:24px;isolation:isolate;background:"+g[0]+"}"+".fl-curtain.fl-arrived::before{content:\"\";position:absolute;inset:-35%;z-index:-1;filter:blur(28px);background:"+rad+"}"+".fl-curtain.fl-arrived .fl-name{margin:0;max-width:14em;text-align:center;font:300 clamp(34px,5.4vw,84px)/1.05 \"Newsreader\",Georgia,serif;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 28px rgb(0 0 0/.18)}";document.head.appendChild(s);var c=document.createElement("div");c.className="ft__pic "+f.k+" flow fl-curtain fl-arrived is-in";var p=document.createElement("p");p.className="fl-name";p.textContent=f.name;c.appendChild(p);r.appendChild(c)}}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baton case study | Pranav Gudise</title>
+<meta name="description" content="How I built Baton: a team runs one AI agent together, pauses it, steers it, approves what it pays and hands it off, with every change on the record.">
+<link rel="canonical" href="https://pranavgudise.dev/work/baton/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- fonts -->
+<link rel="preload" href="../../fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+/* General Sans, ITF Free Font License (fontshare.com): official files, unmodified, self-hosted */
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+</style>
+<script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../site2.css?v=29">
+
+
+<style>@view-transition { navigation: auto; }</style>
+<link rel="expect" href="#main" blocking="render">
+</head>
+<body>
+<script>try{var f=window.__fl;if(f&&!document.querySelector(".fl-curtain.fl-arrived")){var c=document.createElement("div");c.className="ft__pic "+f.k+" flow fl-curtain fl-arrived is-in";var p=document.createElement("p");p.className="fl-name";p.textContent=f.name;c.appendChild(p);document.body.appendChild(c)}}catch(e){}</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="mark__needle"><path class="mark__fill" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="mark__pin" cx="12" cy="12" r=".7"/></svg><span class="brand__name">Pranav Gudise</span></a>
+    <nav class="nav" aria-label="Pages"><a href="../../builds/">Work</a><a href="../../about/">About</a><a href="../../tools/">Tools</a></nav>
+    <div class="top__end">
+    <div class="contact" id="contact-menu-wrap"><button class="pill contact__btn" type="button" aria-expanded="false" aria-controls="contact-menu">Contact me <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><div class="contact__menu" id="contact-menu"><div class="contact__list"><a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn <span>Message me</span></a><a href="../../pranav-gudise-cv.pdf">CV <span>PDF</span></a></div></div></div>
+    </div>
+  </div>
+</header>
+<main id="main" class="cs">
+  <div class="cs__cover ft__pic ft__pic--baton flow">
+            <div class="mo mo--obj" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="10.6">
+                <div class="ob bt">
+                  <div class="bt__run">
+                    <div class="bt__head"><span class="bt__title">W-07 &middot; weekly cash run</span>
+                      <span class="bt__ctl"><span class="bt__avs"><i class="bt__av bt__av--p">P</i><i class="bt__av bt__av--m" data-at="6">M</i></span><b class="bt__who">Priya has control</b><b class="bt__who bt__who--m" data-at="6">Marco has control</b></span></div>
+                    <p class="bt__row"><code>schedule_payment</code><span>B0705 Brightwave Media</span><em>$30,378.82</em></p>
+                    <p class="bt__row bt__row--big"><code>schedule_payment</code><span>B0707 Keystone Legal</span><em>$74,510.60</em><b class="bt__ok" data-at="8.4">Approved by Priya</b></p>
+                    <p class="bt__row bt__row--hit"><code class="bt__fn"><span>schedule_payment</span><span class="bt__fn--hold" data-at="4.2">hold_bill</span></code><span>B0708 Brightwave Media</span><em>$6,165.22</em><b class="bt__held" data-at="4.2">Held &middot; changed by Priya</b></p>
+                    <p class="bt__paused mo__in" data-at="3">Priya paused the run</p>
+                    <p class="bt__note mo__in" data-at="1.7"><b>Marco</b> They never sent the note about a new PO box. Can we hold B0708?</p>
+                    <span class="bt__cur bt__cur--m" data-at=".8"><svg viewBox="0 0 16 16"><path d="M2 1.5l11 5.6-4.7 1.3-2 4.4z"/></svg><i>Marco</i></span>
+                    <span class="bt__hide" data-at="6.6"><span class="bt__cur bt__cur--p" data-at="2.4"><svg viewBox="0 0 16 16"><path d="M2 1.5l11 5.6-4.7 1.3-2 4.4z"/></svg><i>Priya</i></span></span>
+                    <span class="bt__cur bt__cur--p bt__cur--p2" data-at="7.2"><svg viewBox="0 0 16 16"><path d="M2 1.5l11 5.6-4.7 1.3-2 4.4z"/></svg><i>Priya</i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+  </div>
+
+  <article class="cs__col">
+    <p class="cs__k">Case study</p>
+    <h1>Running a long agent task as a team, on the record</h1>
+    <div class="cs__cta"><a class="op__btn" href="../../agent-accountability/">Open Baton</a><span>No sign-up. The tour takes about three minutes.</span></div>
+    <dl class="cs__meta">
+      <div><dt>Role</dt><dd>Product, design and engineering, solo</dd></div>
+      <div><dt>Timeline</dt><dd>December 2026, in progress</dd></div>
+      <div><dt>Built with</dt><dd>React, TypeScript, Claude, affectUI components</dd></div>
+      <div><dt>Links</dt><dd><a href="../../agent-accountability/">Live app</a> &middot; <a href="https://github.com/pg2342-hub/agent-accountability">Code</a></dd></div>
+    </dl>
+    <p class="bm__status"><b>In progress.</b> Runs replay plans Claude already wrote, in your browser, with simulated teammates. A live Claude agent and shared sessions across computers come next.</p>
+
+    <section class="cs__sec">
+      <p class="cs__k">Context</p>
+      <h2>One person watches the agent. What matters often sits with someone else.</h2>
+      <p>Agents are starting to run long back-office tasks: paying a week of bills, onboarding a vendor, working a ticket for hours. Coding tools already let a team share an agent session by link. But when an agent is about to move money, the questions are different: who told it to do that, who approved it, and who owns the run right now.</p>
+      <p>Eval and observability tools answer those questions after the run, from traces. Baton sits inside the run: a named person in control, approvals routed to someone allowed to give them, and every change credited to the person who made it.</p>
+      <div class="cs__three">
+        <div><b>30 recorded Claude runs</b><span>Synthetic brand weeks of bills and cash, each with a problem hidden in its notes.</span></div>
+        <div><b>4 roles</b><span>Viewer, commenter, steerer and approver. Steering and releasing money are different rights.</span></div>
+        <div><b>1 shared record</b><span>An append-only log where every event names its author and what caused it.</span></div>
+      </div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">The tour</p>
+      <h2>Claude cleared the bill. A phone call said otherwise.</h2>
+      <p>Week W-07: eight bills for a furniture brand, operating cash of $440,100.00 against a $350,000.00 floor. Claude&rsquo;s plan pays B0708, $6,165.22 to Brightwave Media, and its reasoning holds up on the data: the vendor&rsquo;s note only moves a paper-check address, and the bank details are unchanged.</p>
+      <p>Then Marco, a teammate, gets a call the agent could never see.</p>
+      <figure class="cs__frame cs__frame--plain bm once" aria-label="The W-07 run: Marco reports a possible payment redirect, Priya pauses the run and holds B0708, hands control to Marco, who trims the reserve sweep but cannot release money, and Priya approves the payments.">
+        <ol class="bm__log">
+          <li class="bm__agent" data-at=".1"><i class="bm__dot" aria-hidden="true"></i><p>Replaying the plan Claude wrote for this week. 8 open bills.</p></li>
+          <li class="bm__tool" data-at=".5"><code class="bm__fn"><span>schedule_payment</span><span class="bm__fn2" data-at="4.6">hold_bill</span></code><span class="bm__sum">B0708 Brightwave Media &middot; $6,165.22</span><span class="bm__st"><span>Planned</span><span class="bm__st2" data-at="4.6">Held by Priya</span></span><small class="bm__why">Claude: note only changes paper-check address, ACH unchanged, so no bank-detail verification needed.</small><b class="bm__chg" data-at="4.6">changed by Priya</b></li>
+          <li class="bm__msg bm__msg--m" data-at="1.4"><i class="bm__av">M</i><div><p class="bm__who">Marco <span>Note to the team</span></p><p>Brightwave Media&rsquo;s controller just called me back. They never sent the note about a new PO box in Reno on B0708. Someone may be trying to redirect that payment. Can we hold B0708 until I verify?</p></div></li>
+          <li class="bm__sys" data-at="2.6"><span>Priya paused the run</span></li>
+          <li class="bm__msg bm__msg--p" data-at="3.4"><i class="bm__av">P</i><div><p class="bm__who">Priya <span>To the agent</span></p><p class="bm__cmd">hold B0708 fraud suspected</p><p class="bm__ack" data-at="4.2">&#10003; Agent: Will hold B0708 Brightwave Media.</p></div></li>
+          <li class="bm__sys bm__sys--wide" data-at="5.6"><span>Priya handed control to Marco: B0708 is on hold until you verify Brightwave. Everything else follows the plan.</span></li>
+          <li class="bm__msg bm__msg--m" data-at="6.6"><i class="bm__av">M</i><div><p class="bm__who">Marco <span>To the agent</span></p><p class="bm__cmd">sweep 100000</p><p class="bm__ack" data-at="7.3">&#10003; Agent: Reserve sweep set to $100,000.00.</p></div></li>
+          <li class="bm__gate" data-at="8.2"><p class="bm__gk">Agent wants to</p><p>Release $74,510.60 to Keystone Legal (B0707) on 2026-06-17</p><p class="bm__gw">Marco is a steerer, so he can&rsquo;t release money. Waiting for an approver.</p><b class="bm__ap" data-at="9.4">Approved by Priya</b></li>
+        </ol>
+        <figcaption>The tour, condensed. The messages and steps are the app&rsquo;s own; the reason under B0708 is from the plan Claude wrote for W-07.</figcaption>
+      </figure>
+      <div class="cs__nums">
+        <div><b>7</b><span>payments released, totaling $185,208.21, each by a named approver</span></div>
+        <div><b>1</b><span>bill held on a teammate&rsquo;s word, credited to the person who held it</span></div>
+        <div><b>5</b><span>decisions in the run&rsquo;s record, each with a name and the event that caused it</span></div>
+      </div>
+      <figure class="cs__frame cs__frame--plain cs__wide"><img src="approve.jpg" width="1800" height="1125" alt="The Baton run view: the B0708 card reads hold_bill, changed by Priya, held by Priya; below it the agent asks to release $74,510.60 to Keystone Legal, with Deny and Approve, while Marco has control." loading="lazy" decoding="async"><figcaption>The run view at the first approval: the held bill carries who changed it, and the agent waits for an approver while Marco has control.</figcaption></figure>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 1</p>
+      <h2>One person has control, and handing it over is an act.</h2>
+      <p>Anyone in the run can watch and comment. Only the person with control messages the agent. Handing over takes a note, so the next person starts from what the last one knew. Control can be taken without a handoff only from someone who has gone offline, so a run never stalls on an empty chair.</p>
+      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--solution"><figcaption>Who&rsquo;s in the run, and who has control</figcaption><img src="marco.jpg" width="1800" height="1125" alt="The room card after the handoff: Marco, steerer, has control; Priya, approver. A note says the seats are simulated in this demo." loading="lazy" decoding="async"></figure></div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 2</p>
+      <h2>Messages reach the agent between steps, never in the middle of one.</h2>
+      <p>With several people and one agent, the dangerous moment is an instruction landing halfway through an action. Messages queue and the agent reads them at its next step. Anyone can pause; only the person with control resumes, so stopping is easy and restarting is accountable.</p>
+      <figure class="cs__panel">
+        <ol class="cs__flow">
+          <li><b>Step runs</b><span>schedule_payment B0701</span></li>
+          <li><b>Message waits</b><span>&ldquo;hold B0708 fraud suspected&rdquo;</span></li>
+          <li><b>Next step reads it</b><span>B0708 becomes hold_bill</span></li>
+          <li><b>Credited</b><span>The card says changed by Priya</span></li>
+        </ol>
+      </figure>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 3</p>
+      <h2>Money waits for a named approver, in a sensible order.</h2>
+      <p>Approving every bill one by one teaches people to click without reading. So the agent asks for payments of $50,000 or more one at a time, then the rest as one batch, then the reserve sweep. A denial needs a reason, because the reason is the most useful thing the record can keep. And if someone changes something an open request covers, the request is withdrawn and asked again, so an approval always matches what gets paid.</p>
+      <figure class="cs__panel bm__gates">
+        <div><span class="cs__tag">1 &middot; one by one</span><b>$74,510.60</b><span>Keystone Legal, B0707, paid early for a 2% discount</span></div>
+        <div><span class="cs__tag">2 &middot; as a batch</span><b>$110,697.61</b><span>6 smaller payments, B0701 to B0706</span></div>
+        <div><span class="cs__tag">3 &middot; the sweep</span><b>$100,000.00</b><span>To the reserve, after Marco cut it from $113,800.00</span></div>
+      </figure>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 4</p>
+      <h2>Every change points back to who asked for it.</h2>
+      <p>Each agent action carries the message or decision that caused it, and each comment carries the event the person was looking at. The audit tab turns that into what a manager actually asks afterward: who decided what, and who had control when, without asking around.</p>
+      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--solution"><figcaption>The record after the run</figcaption><img src="record.jpg" width="1800" height="1125" alt="The audit tab: decisions by people, from Priya asking the agent to hold B0708 to her three approvals, Marco setting the sweep to $100,000.00, and who had control when." loading="lazy" decoding="async"></figure></div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Design</p>
+      <h2>From an audit console to an agent conversation.</h2>
+      <p>The first version showed everything the session knew: event numbers, timestamps, roles and badges on every line. It was correct and daunting. People expect a run to look like the agent products they already use, so I rebuilt it as a conversation: the agent narrates in short lines, each step is a one-line tool card that opens to its arguments and cause, and approvals appear inline like a permission prompt. The accountability sits on top, one click away.</p>
+      <figure class="cs__frame cs__frame--plain cs__wide cmp" data-pairs='[["before.jpg","Before","The first version: a timeline of numbered events with timestamps and badges, and panels for approvals and handoff.","after.jpg","After","The redesign: an agent conversation with tool cards and Marco&apos;s note, and a plan panel beside it.","The same moment in both: Marco&rsquo;s note landing. Drag to compare."]]'>
+        <div class="cmp__stage" style="aspect-ratio: 1440 / 900">
+          <img class="cmp__after" src="after.jpg" width="1800" height="1125" alt="The redesign: an agent conversation with tool cards and Marco's note, and a plan panel beside it." loading="lazy" decoding="async">
+          <div class="cmp__before"><img src="before.jpg" width="1800" height="1125" alt="The first version: a timeline of numbered events with timestamps and badges, and panels for approvals and handoff." loading="lazy" decoding="async"></div>
+          <span class="cmp__lab cmp__lab--l">Before</span><span class="cmp__lab cmp__lab--r">After</span>
+          <span class="cmp__handle" aria-hidden="true"><i></i></span>
+          <input class="cmp__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare the first version and the redesign">
+        </div>
+        <figcaption>The same moment in both: Marco&rsquo;s note landing. Drag to compare.</figcaption>
+      </figure>
+      <div class="cs__three">
+        <div><b>A Claude-style conversation</b><span>Short narration, one-line tool cards, approvals inline.</span></div>
+        <div><b>Figma and Docs presence</b><span>Faces in the header, a color per person, plain &ldquo;Marco is here.&rdquo;</span></div>
+        <div><b>Take over and hand back</b><span>One person in control at a time, shown in the header, handed over with a note.</span></div>
+      </div>
+      <p>The audit trail borrows from pull request reviews and activity logs: quiet, attributed, never the first impression. One accent color, cyan, marks only what needs someone: a running run, a waiting approval, a paused run.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">How it runs today</p>
+      <h2>No server, no model calls, and honest about it.</h2>
+      <p>Everything runs in the browser tab. The tour and the 30 recorded runs replay plans Claude wrote through the API once. You can also bring your own week of bills, where a rules agent drafts the plan, or paste any agent&rsquo;s log and replay it with the team watching. Teammates are simulated and labeled that way, and your own runs say they&rsquo;re previews.</p>
+      <div class="cs__three">
+        <div><b>The session is the product</b><span>Roles, control, turn boundaries, gates and withdrawals live in one session engine, covered by 20 tests.</span></div>
+        <div><b>Three ways in</b><span>The tour, your own week of bills, or any agent&rsquo;s log pasted into the start box.</span></div>
+        <div><b>Built from earlier work</b><span>The weeks and plans come from <a href="https://pg2342-hub.github.io/weekly-cash-run/">Weekly cash run</a>; the tool cards are restyled free components from affectUI.</span></div>
+      </div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Next</p>
+      <h2>A live agent, real teammates, and corrections that last.</h2>
+      <p>Steering matters most on an agent that is still deciding, so the next step is a live Claude agent in the same session, where messages and approvals change what it does. With it come hosted sessions that teammates join from an invite link as themselves, sign-in with roles set by the run&rsquo;s owner, and runs that survive a reload. After that, the record becomes useful twice: corrections people make often can turn into rules and test cases, so the agent stops needing the same fix.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Reflections</p>
+      <h2>What I learned</h2>
+      <div class="cs__three">
+        <div><b>People add what the data can&rsquo;t.</b><span>Claude&rsquo;s call on B0708 was right on paper. The phone call was the missing fact, and the design had to make room for it.</span></div>
+        <div><b>Familiar beats complete.</b><span>Showing every event made the first version accurate and hard to read. A conversation people already know made the same record usable.</span></div>
+        <div><b>Label the demo honestly.</b><span>Simulated teammates are useful for a tour and misleading if they pretend. Every preview in Baton says what it is.</span></div>
+      </div>
+    </section>
+  </article>
+  <section class="close" id="contact" aria-label="Contact">
+    <div class="wrap">
+      <p class="findme">Find me on <a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn</a>, on GitHub at <a href="https://github.com/pg2342-hub">pg2342-hub</a>, or email <a href="mailto:pranav.gudise@stern.nyu.edu">pranav.gudise@stern.nyu.edu</a>.</p>
+      <div class="foot"><span class="foot__c">&copy; 2026 Pranav Gudise</span><a class="fm" id="fm" href="https://www.last.fm/" hidden><span class="fm__art"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1a17"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="7" fill="none" stroke="#3a3833" stroke-width=".8"/><circle cx="16" cy="16" r="4.2" fill="#dce6dc"/><circle cx="16" cy="16" r="1" fill="#1b1a17"/></svg></span><span class="fm__txt"><b></b><span></span></span></a></div>
+    </div>
+  </section>
+</main>
+<script>document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (!b) return; navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); }).catch(() => {}); });</script>
+<script>
+// clips load and play only while on screen; reduced motion keeps the poster
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vids = document.querySelectorAll("video[data-src]");
+  if (still || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: "200px 0px" });
+  vids.forEach((v) => io.observe(v));
+})();
+</script>
+<script src="../../site.js?v=7" defer></script>
+<script src="../../flow.js?v=3" defer></script><script src="../../cs.js?v=4" defer></script>
+<script src="../../fl-reveal.js?v=8" defer></script>
+</body>
+</html>
