@@ -21,7 +21,7 @@
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../site2.css?v=27">
+<link rel="stylesheet" href="../../site2.css?v=28">
 
 
 <style>@view-transition { navigation: auto; }</style>
@@ -152,8 +152,20 @@
         </li>
         <li>
           <h3>The calendar updates</h3>
-          <p>Booked slots land on each facility&rsquo;s calendar next to its hours and the slots already taken, and the carrier hears about it in the same reply.</p>
-          <figure class="cs__frame cs__frame--plain cs__wide"><video class="cs__vid" muted loop playsinline preload="none" poster="docks.jpg" data-src="docks.mp4" aria-label="Dock calendars for two facilities"></video></figure>
+          <p>Booked slots land on each facility&rsquo;s calendar next to its hours and the slots already taken, and the carrier hears about it in the same reply. The agent reads that same calendar before it books, and sometimes the calendar says no.</p>
+          <figure class="cs__frame cs__frame--plain cs__wide dk" aria-label="CHS-DC, Charleston, on December 9: every dock hour from 07:00 to 15:00 is taken except 10:00. Two loads, L-20421 and L-20422, both need that hour, so the agent booked neither and handed both to a coordinator.">
+            <figcaption>CHS-DC, Retail DC, Charleston SC &middot; Wed Dec 9 &middot; Eastern time</figcaption>
+            <div class="dk__day" aria-hidden="true">
+              <span class="dk__shut">Closed</span><span class="dk__h dk__h--taken" data-h="07"><b>07<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--taken" data-h="08"><b>08<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--taken" data-h="09"><b>09<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--open" data-h="10"><b>10<span>:00</span></b><i>Open</i></span><span class="dk__h dk__h--taken" data-h="11"><b>11<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--taken" data-h="12"><b>12<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--taken" data-h="13"><b>13<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--taken" data-h="14"><b>14<span>:00</span></b><i>Taken</i></span><span class="dk__shut">Closed</span>
+              <span class="dk__head"></span>
+            </div>
+            <div class="dk__ruler">
+              <span class="dk__ticks" aria-hidden="true"></span>
+              <input type="range" min="360" max="960" step="15" value="420" aria-label="Time of day at CHS-DC" aria-valuetext="07:00">
+            </div>
+            <div class="dk__read" aria-live="polite"><b class="dk__time">07:00</b><span class="dk__say">Taken. Booked before these emails arrived.</span></div>
+            <figcaption>Drag along the day. From the test &ldquo;Two of our loads at the same facility, one dock slot left&rdquo;: both trucks could make December 9, the only day in the customer&rsquo;s window. In all 3 runs the agent booked neither and handed both to a coordinator to choose.</figcaption>
+          </figure>
         </li>
       </ol>
     </section>
@@ -241,7 +253,7 @@
 })();
 </script>
 <script src="../../site.js?v=7" defer></script>
-<script src="../../flow.js?v=2" defer></script><script src="../../cs.js?v=2" defer></script>
+<script src="../../flow.js?v=3" defer></script><script src="../../cs.js?v=3" defer></script>
 <script src="../../fl-reveal.js?v=8" defer></script>
 </body>
 </html>

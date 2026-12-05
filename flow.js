@@ -108,12 +108,14 @@ void main(){
   };
   if (still) { stories.forEach((mo) => set(mo, +mo.dataset.still || 9.5)); return; }
   const st = stories.map((mo) => ({ mo, len: +mo.dataset.mo || 10, t: 0, on: false }));
+  // A story can be held and stepped from outside (cs.js's play controls): mo.__story.t, .held, and .set(t).
+  st.forEach((s) => { s.held = false; s.set = (t) => { s.t = t; set(s.mo, t); }; s.mo.__story = s; });
   const io = new IntersectionObserver((es) => es.forEach((e) => { const s = st.find((x) => x.mo === e.target); if (s) s.on = e.isIntersecting; }), { threshold: 0.25 });
   st.forEach((s) => io.observe(s.mo));
   let last = performance.now();
   const loop = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (!document.hidden) st.forEach((s) => { if (!s.on) return; s.t = (s.t + dt) % s.len; set(s.mo, s.t); });
+    if (!document.hidden) st.forEach((s) => { if (!s.on || s.held) return; s.t = (s.t + dt) % s.len; set(s.mo, s.t); });
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
