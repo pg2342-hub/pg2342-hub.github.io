@@ -56,8 +56,8 @@
     });
     b.append(wrap);
     if (still) { b.classList.add("is-on"); return; }
-    cols.forEach((c, i) => c.style.setProperty("--delay", `${(cols.length - 1 - i) * 70}ms`));
-    seen(b, () => requestAnimationFrame(() => b.classList.add("is-on")), 0.6);
+    cols.forEach((c, i) => c.style.setProperty("--delay", `${(cols.length - 1 - i) * 90}ms`));
+    seen(b, () => setTimeout(() => b.classList.add("is-on"), 450), 0.9); // fully in view, then a beat, so the roll is seen
   });
 
   // A soft blur at the top and bottom of the screen on long reads. Off at the very top and bottom of the page,
