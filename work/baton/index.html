@@ -64,14 +64,14 @@
   <article class="cs__col">
     <p class="cs__k">Case study</p>
     <h1>Running a long agent task as a team, on the record</h1>
-    <div class="cs__cta"><a class="op__btn" href="../../agent-accountability/">Open Baton</a><span>No sign-up. The tour takes about three minutes.</span></div>
+    <div class="cs__cta"><a class="op__btn" href="../../agent-accountability/">Open Baton</a><span>No sign-up. The tour takes about three minutes. Teams can sign in to the <a href="https://batonpass.replit.app">hosted version</a>.</span></div>
     <dl class="cs__meta">
       <div><dt>Role</dt><dd>Product, design and engineering, solo</dd></div>
       <div><dt>Timeline</dt><dd>December 2026, in progress</dd></div>
-      <div><dt>Built with</dt><dd>React, TypeScript, Claude, affectUI components</dd></div>
-      <div><dt>Links</dt><dd><a href="../../agent-accountability/">Live app</a> &middot; <a href="https://github.com/pg2342-hub/agent-accountability">Code</a></dd></div>
+      <div><dt>Built with</dt><dd>React, TypeScript, Node, Claude, Claude Code hooks, Clerk, affectUI components</dd></div>
+      <div><dt>Links</dt><dd><a href="../../agent-accountability/">Demo</a> &middot; <a href="https://batonpass.replit.app">Hosted version</a> &middot; <a href="https://github.com/pg2342-hub/agent-accountability">Code</a></dd></div>
     </dl>
-    <p class="bm__status"><b>In progress.</b> Runs replay plans Claude already wrote, in your browser, with simulated teammates. A live Claude agent and shared sessions across computers come next.</p>
+    <p class="bm__status"><b>In progress.</b> The demo replays plans Claude already wrote, in your browser, with simulated teammates. The hosted version adds sign-in, teams and shared live runs, and a real Claude Code session can join one. Runs and rules that survive a restart come next.</p>
 
     <section class="cs__sec">
       <p class="cs__k">Context</p>
@@ -151,6 +151,27 @@
     </section>
 
     <section class="cs__sec">
+      <p class="cs__k">A real agent</p>
+      <h2>Claude Code, steered from Baton while it works.</h2>
+      <p>Replays prove the session rules, but steering matters most on an agent that is still deciding. So Baton connects to Claude Code through its hooks. Every tool call becomes a live card in the run. A message from whoever has control reaches Claude before its next step: Baton skips the call Claude was about to make, hands it the message as the reason, and Claude plans again. Pause holds it at its next tool call, and risky shell commands such as <code>rm -rf</code> or <code>git push</code> wait for an approver.</p>
+      <figure class="cs__frame cs__frame--plain cs__wide"><img src="cc-live.jpg" width="1530" height="956" alt="A live Claude Code run in Baton: Priya's message, delivered to Claude before its next step; Bash and Write cards marked done; a Bash card listing sample/tmp and then deleting it, running; and an approval request for that command with Deny and Approve." loading="lazy" decoding="async"><figcaption>A real Claude Code run. Priya asked it to show what&rsquo;s in a folder before deleting anything; its next command does that first, then waits for her approval.</figcaption></figure>
+      <div class="cs__three">
+        <div><b>Out of the way when off</b><span>If Baton isn&rsquo;t running, the hook says nothing and Claude Code works as usual. A risky command nobody answers is blocked, never let through.</span></div>
+        <div><b>Agents act as a person</b><span>On the hosted version, an agent key runs Claude Code as the person who made it, in their team, and can be revoked.</span></div>
+        <div><b>Checked on real runs</b><span>Running it for real turned up a gap: a call Claude Code&rsquo;s own permissions refused never reported back, so its card said Running forever. The bridge now closes failed and refused calls too.</span></div>
+      </div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 5</p>
+      <h2>A correction can become a rule the next run follows.</h2>
+      <p>Teams make the same fix more than once. Under a correction (a held bill, a denied payment or command, a message to the agent), <b>Make it a rule</b> saves it as a standing rule. Baton suggests plain conditions from what was corrected, such as a phrase in a bill&rsquo;s note, the vendor, an amount or the start of a command, and the person picks one and says why. No model writes the rule, so every rule can be read and explained, and the person who made it stays accountable for it.</p>
+      <figure class="cs__frame cs__frame--plain cs__wide"><img src="cc-rule.jpg" width="1530" height="956" alt="Under Priya's message, a New rule form: tell the agent at the start of every run, Before deleting anything, list what's in it first, with the reason So the approver sees what a delete will remove, and Save rule." loading="lazy" decoding="async"><figcaption>Priya&rsquo;s message becomes rule R1, with her reason attached.</figcaption></figure>
+      <p>Later runs follow it, and each time a rule fires the run credits the rule and its author. In the cash runs, a matching bill is held and marked with the rule and the person&rsquo;s name. In Claude Code, a matching command is blocked with the rule quoted, and guidance rules go to Claude when a task starts. A person&rsquo;s own message still wins over any rule.</p>
+      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--solution"><figcaption>The next run follows R1</figcaption><img src="cc-followed.jpg" width="1800" height="1125" alt="A second Claude Code run: Priya asks it to remove the old sample/build folder; Baton notes it gave Claude 1 standing rule from the team, R1; Claude's command shows both files before deleting the folder, approved by Priya." loading="lazy" decoding="async"></figure></div>
+    </section>
+
+    <section class="cs__sec">
       <p class="cs__k">Design</p>
       <h2>From an audit console to an agent conversation.</h2>
       <p>The first version showed everything the session knew: event numbers, timestamps, roles and badges on every line. It was correct and daunting. People expect a run to look like the agent products they already use, so I rebuilt it as a conversation: the agent narrates in short lines, each step is a one-line tool card that opens to its arguments and cause, and approvals appear inline like a permission prompt. The accountability sits on top, one click away.</p>
@@ -174,19 +195,20 @@
 
     <section class="cs__sec">
       <p class="cs__k">How it runs today</p>
-      <h2>No server, no model calls, and honest about it.</h2>
-      <p>Everything runs in the browser tab. The tour and the 30 recorded runs replay plans Claude wrote through the API once. You can also bring your own week of bills, where a rules agent drafts the plan, or paste any agent&rsquo;s log and replay it with the team watching. Teammates are simulated and labeled that way, and your own runs say they&rsquo;re previews.</p>
+      <h2>A demo with no sign-up, and a hosted version for teams.</h2>
+      <p>The demo runs entirely in your browser tab: no server, no model calls, nothing uploaded. The tour and the 30 recorded runs replay plans Claude wrote through the API once. You can also bring your own week of bills, where a rules agent drafts the plan, or paste any agent&rsquo;s log and replay it with the team watching. Teammates there are simulated and labeled that way, and your own runs say they&rsquo;re previews.</p>
+      <p>The <a href="https://batonpass.replit.app">hosted version</a> runs the same session engine on a server. People sign in, teams come with invites and roles (admins approve, members steer), and teammates join a run from its link as themselves. That&rsquo;s where a real Claude Code session connects.</p>
       <div class="cs__three">
-        <div><b>The session is the product</b><span>Roles, control, turn boundaries, gates and withdrawals live in one session engine, covered by 20 tests.</span></div>
-        <div><b>Three ways in</b><span>The tour, your own week of bills, or any agent&rsquo;s log pasted into the start box.</span></div>
+        <div><b>The session is the product</b><span>Roles, control, turn boundaries, gates and withdrawals live in one session engine, covered by 41 tests.</span></div>
+        <div><b>Four ways in</b><span>The tour, your own week of bills, any agent&rsquo;s log pasted into the start box, or Claude Code through its hooks.</span></div>
         <div><b>Built from earlier work</b><span>The weeks and plans come from <a href="https://pg2342-hub.github.io/weekly-cash-run/">Weekly cash run</a>; the tool cards are restyled free components from affectUI.</span></div>
       </div>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">Next</p>
-      <h2>A live agent, real teammates, and corrections that last.</h2>
-      <p>Steering matters most on an agent that is still deciding, so the next step is a live Claude agent in the same session, where messages and approvals change what it does. With it come hosted sessions that teammates join from an invite link as themselves, sign-in with roles set by the run&rsquo;s owner, and runs that survive a reload. After that, the record becomes useful twice: corrections people make often can turn into rules and test cases, so the agent stops needing the same fix.</p>
+      <h2>Runs that last, and agents beyond the terminal.</h2>
+      <p>On the hosted version, live runs are held in memory, and saved rules and agent keys reset when it redeploys. The next step is keeping all three in a database. After that, a remote connector so agents in chat apps can join a run without a terminal, and corrections that become test cases as well as rules, so a fix is checked on every run after it.</p>
     </section>
 
     <section class="cs__sec">
@@ -195,7 +217,7 @@
       <div class="cs__three">
         <div><b>People add what the data can&rsquo;t.</b><span>Claude&rsquo;s call on B0708 was right on paper. The phone call was the missing fact, and the design had to make room for it.</span></div>
         <div><b>Familiar beats complete.</b><span>Showing every event made the first version accurate and hard to read. A conversation people already know made the same record usable.</span></div>
-        <div><b>Label the demo honestly.</b><span>Simulated teammates are useful for a tour and misleading if they pretend. Every preview in Baton says what it is.</span></div>
+        <div><b>Test against the real thing.</b><span>At first, every sign-in on the hosted version was rejected: Baton misread what the sign-in library returns, and my tests never used a real token. One test against the real library would have caught it.</span></div>
       </div>
     </section>
   </article>
