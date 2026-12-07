@@ -68,10 +68,10 @@
     <dl class="cs__meta">
       <div><dt>Role</dt><dd>Product, design and engineering, solo</dd></div>
       <div><dt>Timeline</dt><dd>December 2026, in progress</dd></div>
-      <div><dt>Built with</dt><dd>React, TypeScript, Node, Claude, Claude Code hooks, Clerk, affectUI components</dd></div>
-      <div><dt>Links</dt><dd><a href="https://batonpass.replit.app">Live app</a> &middot; <a href="../../agent-accountability/">Demo, no sign-up</a> &middot; <a href="https://github.com/pg2342-hub/agent-accountability">Code</a></dd></div>
+      <div><dt>Built with</dt><dd>React, TypeScript, Node, Postgres, Claude, Claude Code hooks, Clerk, affectUI components</dd></div>
+      <div><dt>Links</dt><dd><a href="https://batonpass.replit.app">Live app</a> &middot; <a href="../../agent-accountability/">Demo, no sign-up</a> &middot; <a href="../../agent-accountability/#/c/showcase">Showcase scenarios</a> &middot; <a href="https://github.com/pg2342-hub/agent-accountability">Code</a></dd></div>
     </dl>
-    <p class="bm__status"><b>In progress.</b> The demo replays plans Claude already wrote, in your browser, with simulated teammates. The hosted version adds sign-in, teams and shared live runs, and a real Claude Code session can join one. Runs and rules that survive a restart come next.</p>
+    <p class="bm__status"><b>In progress.</b> The demo replays plans Claude already wrote, in your browser, with simulated teammates. The hosted version adds sign-in, teams and shared live runs, and a real Claude Code session can join one. Runs, rules and agent keys are saved, so they survive reloads, restarts and redeploys.</p>
 
     <section class="cs__sec">
       <p class="cs__k">Context</p>
@@ -196,19 +196,19 @@
     <section class="cs__sec">
       <p class="cs__k">How it runs today</p>
       <h2>A demo with no sign-up, and a hosted version for teams.</h2>
-      <p>The demo runs entirely in your browser tab: no server, no model calls, nothing uploaded. The tour and the 30 recorded runs replay plans Claude wrote through the API once. You can also bring your own week of bills, where a rules agent drafts the plan, or paste any agent&rsquo;s log and replay it with the team watching. Teammates there are simulated and labeled that way, and your own runs say they&rsquo;re previews.</p>
-      <p>The <a href="https://batonpass.replit.app">hosted version</a> runs the same session engine on a server. People sign in, teams come with invites and roles (admins approve, members steer), and teammates join a run from its link as themselves. That&rsquo;s where a real Claude Code session connects.</p>
+      <p>The demo runs entirely in your browser tab: no server, no model calls, nothing uploaded. The tour, the scenarios and the 30 recorded runs replay plans Claude wrote through the API once. Scenarios come in collections, each with a link to send, and open with a short guide or on your own: in one, the agent catches a duplicate bill and you check its work; in another, a teammate reports a callback. You can also bring your own week of bills, where a rules agent drafts the plan, or paste any agent&rsquo;s log and replay it with the team watching. Teammates there are simulated and labeled that way, and your own runs say they&rsquo;re previews. Runs are saved in your browser, so the recent ones reopen with their full history.</p>
+      <p>The <a href="https://batonpass.replit.app">hosted version</a> runs the same session engine on a server. People sign in, teams come with invites and roles (admins approve, members steer), and teammates join a run from its link as themselves. That&rsquo;s where a real Claude Code session connects. Runs, rules and agent keys are saved in Postgres, and runs can be filed into a team&rsquo;s projects. A run that was going when the server restarted can&rsquo;t continue, since its agent lived in memory, so it comes back closed out: open approvals withdrawn, running calls marked stopped, and a last line saying what happened.</p>
       <div class="cs__three">
-        <div><b>The session is the product</b><span>Roles, control, turn boundaries, gates and withdrawals live in one session engine, covered by 41 tests.</span></div>
-        <div><b>Four ways in</b><span>The tour, your own week of bills, any agent&rsquo;s log pasted into the start box, or Claude Code through its hooks.</span></div>
+        <div><b>The session is the product</b><span>Roles, control, turn boundaries, gates and withdrawals live in one session engine, covered by 52 tests.</span></div>
+        <div><b>Four ways in</b><span>A scenario, guided or on your own, your own week of bills, any agent&rsquo;s log pasted into the start box, or Claude Code through its hooks.</span></div>
         <div><b>Built from earlier work</b><span>The weeks and plans come from <a href="https://pg2342-hub.github.io/weekly-cash-run/">Weekly cash run</a>; the tool cards are restyled free components from affectUI.</span></div>
       </div>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">Next</p>
-      <h2>Runs that last, and agents beyond the terminal.</h2>
-      <p>On the hosted version, live runs are held in memory, and saved rules and agent keys reset when it redeploys. The next step is keeping all three in a database. After that, a remote connector so agents in chat apps can join a run without a terminal, and corrections that become test cases as well as rules, so a fix is checked on every run after it.</p>
+      <h2>Agents beyond the terminal, and fixes that stay fixed.</h2>
+      <p>Runs now last across restarts. Next is a remote connector so agents in chat apps can join a run without a terminal, then corrections that become test cases as well as rules, so a fix is checked on every run after it.</p>
     </section>
 
     <section class="cs__sec">
