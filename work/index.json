@@ -113,7 +113,15 @@
   "coding-agent-guard": "1 of 6 attacks landed, 0 of 8 tasks blocked",
   "feature-platform-migration-kit": "14 of 14 features tie on 1,000 transactions",
   "tariff-autonomy-console": "300 of 300 checked, 0 unchecked misses",
-  "agent-accountability": "1 redirect held, 7 payments signed off"
+  "agent-accountability": "1 redirect held, 7 payments signed off",
+  "provider-directory-check": "213 of 2,933 listings queued, 85 high severity",
+  "gtm-expansion-map": "9 of 48 accounts have a post naming Clay",
+  "autopost-threshold-ramp": "41% auto-posted, 1 wrong of 81, WATCH",
+  "matter-wall-connector": "GO, 0 questions sent walled text",
+  "opsgenie-cutover-checker": "One-to-one port: 71% of scenarios differ",
+  "ivr-to-agent": "GO, 22 of 22 cases kept in all 3 runs",
+  "coverage-session-kit": "36 of 40 questions ready, 843 of 847 traced",
+  "workflow-estate-audit": "382 of 1,000 templates need a fix first"
  },
  "manual_previews": [
   "freight-appointment-agent",
