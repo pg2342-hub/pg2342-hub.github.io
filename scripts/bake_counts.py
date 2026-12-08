@@ -33,6 +33,11 @@ def sub1(pattern: str, repl, text: str, what: str) -> str:
     return out
 
 
+def sub_opt(pattern: str, repl, text: str) -> str:
+    """Like sub1, for parts a page may no longer have (the About wall and its key were retired 2026-12-08)."""
+    return re.sub(pattern, repl, text, count=1, flags=re.S)
+
+
 def main() -> int:
     req = urllib.request.Request(FEED, headers={"User-Agent": "site-build"})
     d = json.load(urllib.request.urlopen(req, timeout=30))
@@ -54,18 +59,17 @@ def main() -> int:
     # About: caption, key, and one square per commit
     p = ROOT / "about/index.html"
     a = p.read_text()
-    a = sub1(r'(data-commits="total">)\d+', rf"\g<1>{total}", a, "the About commit total")
-    a = sub1(r'(data-commits="repos">)\d+', rf"\g<1>{repos}", a, "the About repo count")
-    a = sub1(r'(data-count="total">)\d+', rf"\g<1>{len(builds)}", a, "the About build count")
+    a = sub_opt(r'(data-commits="total">)\d+', rf"\g<1>{total}", a)
+    a = sub_opt(r'(data-commits="repos">)\d+', rf"\g<1>{repos}", a)
+    a = sub_opt(r'(data-count="total">)\d+', rf"\g<1>{len(builds)}", a)
     for k in ORDER:
-        a = sub1(rf'(data-commits-kind="{k}">)\d+', rf"\g<1>{sums[k]}", a, f"the {k} key")
+        a = sub_opt(rf'(data-commits-kind="{k}">)\d+', rf"\g<1>{sums[k]}", a)
     squares = "".join(
         f'<i data-k="{k}" title="{html.escape(name.get(r["name"], r["name"]), quote=True)}"></i>' * r["commits"]
         for k in ORDER for r in sorted(by[k], key=lambda r: -r["commits"])
     )
-    a = sub1(r'<div class="wall" role="img" aria-label="[^"]*">.*?</div>',
-             lambda _: f'<div class="wall" role="img" aria-label="{html.escape(label, quote=True)}">{squares}</div>',
-             a, "the About wall")
+    a = sub_opt(r'<div class="wall" role="img" aria-label="[^"]*">.*?</div>',
+                lambda _: f'<div class="wall" role="img" aria-label="{html.escape(label, quote=True)}">{squares}</div>', a)
     p.write_text(a)
 
     # Homepage: the mini wall and its number
@@ -73,7 +77,7 @@ def main() -> int:
     seq = (seq + ["other"] * CELLS)[:CELLS]
     p = ROOT / "index.html"
     h = p.read_text()
-    h = sub1(r'(class="hx__commits" href="about/#cm-h" aria-label=")\d+', rf"\g<1>{total}", h, "the homepage label")
+    h = sub1(r'(class="hx__commits" href="about/" aria-label=")\d+', rf"\g<1>{total}", h, "the homepage label")
     h = sub1(r'(<span class="wall wall--mini" aria-hidden="true">).*?(</span>)',
              lambda m: m.group(1) + "".join(f'<i data-k="{k}"></i>' for k in seq) + m.group(2), h, "the mini wall")
     h = sub1(r'(<b data-commits="total">)\d+', rf"\g<1>{total}", h, "the homepage total")
