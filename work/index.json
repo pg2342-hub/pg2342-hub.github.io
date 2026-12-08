@@ -121,7 +121,14 @@
   "opsgenie-cutover-checker": "One-to-one port: 71% of scenarios differ",
   "ivr-to-agent": "GO, 22 of 22 cases kept in all 3 runs",
   "coverage-session-kit": "36 of 40 questions ready, 843 of 847 traced",
-  "workflow-estate-audit": "382 of 1,000 templates need a fix first"
+  "workflow-estate-audit": "382 of 1,000 templates need a fix first",
+  "campaign-watchtower": "18 to act on, 35 held back",
+  "tax-change-watcher": "34 figures entered, 21 waiting for a person",
+  "incidental-followup-agent": "91.6% of 3,851 reports closed with no person",
+  "case-status-bridge": "98.0% of 91,954 app users linked to a case",
+  "account-family-map": "222 of 453 split companies made whole",
+  "rate-drop-launch-kit": "78,297 borrowers worth a refinance call",
+  "kickoff-tracking-audit": "Code only"
  },
  "manual_previews": [
   "freight-appointment-agent",
