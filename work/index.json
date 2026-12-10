@@ -132,7 +132,11 @@
   "tariff-classification-flow": "41 of 150 coded with no person",
   "grant-fit-desk": "437 open, 19 pass the rules",
   "tax-id-desk": "34 of 36 confirmed, 8 sent to a person",
-  "team-redesign-simulator": "374 h a week today, 267 h with an agent"
+  "team-redesign-simulator": "374 h a week today, 267 h with an agent",
+  "minutes-agent": "GO, 12 of 12 regression, 33 of 34 launch",
+  "quarterly-review-agent": "GO, 25 of 25 cases, 0 wrong numbers shipped",
+  "first-plays-desk": "First play set on 54 sites, 36 ready for week one",
+  "book-transition-kit": "441 of 441 known issues caught, 0 false flags"
  },
  "manual_previews": [
   "freight-appointment-agent",
