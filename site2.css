@@ -1705,3 +1705,10 @@ body:has(.ph) :is(.top, .close, .ab2__main, .ab2__side > :not(.ph)) { transition
   border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); transform: rotate(45deg); border-top-left-radius: 2px; }
 .ph__cap.is-on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .ph__cap, .ph__i, body:has(.ph) :is(.top, .close, .ab2__main, .ab2__side > :not(.ph)) { transition: none; } }
+/* one column (tablets and phones): the photos lead the page, then the story, then experience and stack */
+@media (max-width: 1099px) {
+  .ab2__grid { display: flex; flex-direction: column; }
+  .ab2__side { display: contents; }
+  .ab2__side .ph { order: -1; margin: 0 0 40px; }
+  .ab2__side .ab2__sec { order: 1; }
+}
