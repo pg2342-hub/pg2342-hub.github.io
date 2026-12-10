@@ -199,7 +199,8 @@ document.querySelectorAll(".xp__b").forEach((b) => b.addEventListener("click", (
   link.setAttribute("aria-expanded", "false");
   link.addEventListener("click", (e) => { e.stopPropagation(); d.open ? close() : open(); });
   d.querySelector(".hi__x").addEventListener("click", close);
-  document.addEventListener("click", (e) => { if (d.open && !d.contains(e.target)) close(); });
+  // a tap or click anywhere else closes it (pointerdown, since iOS sends no click for taps on plain page areas)
+  document.addEventListener("pointerdown", (e) => { if (d.open && !d.contains(e.target) && !link.contains(e.target)) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open) close(); });
   addEventListener("resize", () => { if (d.open) place(); });
 })();
@@ -228,9 +229,12 @@ document.querySelectorAll(".xp__b").forEach((b) => b.addEventListener("click", (
     f.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
     f.addEventListener("focus", () => { if (f.matches(":focus-visible")) show(f); });
     f.addEventListener("blur", hide);
-    f.addEventListener("click", (e) => { e.stopPropagation(); if (e.pointerType === "mouse") return; cur === f ? hide() : show(f); });   // taps toggle
+    // taps toggle the caption. Safari reports taps' click events as "mouse", so go by the pointerdown that started it
+    f.addEventListener("pointerdown", (e) => { f.dataset.via = e.pointerType; });
+    f.addEventListener("click", (e) => { e.stopPropagation(); if ((f.dataset.via || e.pointerType) === "mouse") return; cur === f ? hide() : show(f); });
   });
-  document.addEventListener("click", () => { if (cur) hide(); });
+  // a tap or click anywhere else closes it (iOS doesn't send clicks for taps on plain page areas, so listen for pointerdown)
+  document.addEventListener("pointerdown", (e) => { if (cur && !e.target.closest(".ph__i")) hide(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && cur) { cur.blur(); hide(); } });
 })();
 </script>
