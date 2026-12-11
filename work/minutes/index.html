@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<script>try{var f=JSON.parse(sessionStorage.getItem("fl")||"null");if(f&&/^ft__pic--[a-z]+$/.test(f.k)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.removeItem("fl");window.__fl=f;var r=document.documentElement;r.classList.add("fl-on");var g=f.g||[];if(g.length===6&&g.every(function(x){return /^#[0-9a-f]{3,8}$/i.test(x)})){var rad="radial-gradient(38% 46% at 25% 30%,"+g[1]+",transparent 70%),radial-gradient(42% 50% at 75% 70%,"+g[2]+",transparent 72%),radial-gradient(36% 40% at 78% 22%,"+g[3]+",transparent 70%),radial-gradient(40% 44% at 22% 78%,"+g[4]+",transparent 70%),linear-gradient(135deg,"+g[5]+","+g[0]+")";r.style.background=rad+" fixed "+g[0];var s=document.createElement("style");s.textContent="@font-face{font-family:\"Newsreader\";font-style:normal;font-weight:200 800;font-display:block;src:url(\"/fonts/newsreader-normal-latin.woff2\") format(\"woff2\")}"+"html.fl-on body{background:transparent!important}"+".fl-curtain.fl-arrived{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;padding:24px;isolation:isolate;background:"+g[0]+"}"+".fl-curtain.fl-arrived::before{content:\"\";position:absolute;inset:-35%;z-index:-1;filter:blur(28px);background:"+rad+"}"+".fl-curtain.fl-arrived .fl-name{margin:0;max-width:14em;text-align:center;font:300 clamp(34px,5.4vw,84px)/1.05 \"Newsreader\",Georgia,serif;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 28px rgb(0 0 0/.18)}";document.head.appendChild(s);var c=document.createElement("div");c.className="ft__pic "+f.k+" flow fl-curtain fl-arrived is-in";var p=document.createElement("p");p.className="fl-name";p.textContent=f.name;c.appendChild(p);r.appendChild(c)}}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minutes case study | Pranav Gudise</title>
+<meta name="description" content="How I built Minutes, an agent that turns meeting notes into Notion tasks a person approves, and graded it end to end on 71 meetings: what failed, what I changed, and what broke.">
+<link rel="canonical" href="https://pranavgudise.dev/work/minutes/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- fonts -->
+<link rel="preload" href="../../fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+/* General Sans, ITF Free Font License (fontshare.com): official files, unmodified, self-hosted */
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../../fonts/general-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+</style>
+<script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../site2.css?v=32">
+
+
+<style>@view-transition { navigation: auto; }</style>
+<link rel="expect" href="#main" blocking="render">
+</head>
+<body>
+<script>try{var f=window.__fl;if(f&&!document.querySelector(".fl-curtain.fl-arrived")){var c=document.createElement("div");c.className="ft__pic "+f.k+" flow fl-curtain fl-arrived is-in";var p=document.createElement("p");p.className="fl-name";p.textContent=f.name;c.appendChild(p);document.body.appendChild(c)}}catch(e){}</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="mark__needle"><path class="mark__fill" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="mark__pin" cx="12" cy="12" r=".7"/></svg><span class="brand__name">Pranav Gudise</span></a>
+    <nav class="nav" aria-label="Pages"><a href="../../builds/">Work</a><a href="../../about/">About</a><a href="../../tools/">Tools</a></nav>
+    <div class="top__end">
+    <div class="contact" id="contact-menu-wrap"><button class="pill contact__btn" type="button" aria-expanded="false" aria-controls="contact-menu">Contact me <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><div class="contact__menu" id="contact-menu"><div class="contact__list"><a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn <span>Message me</span></a><a href="mailto:pranav.gudise@stern.nyu.edu">Email <span>Email me</span></a><a href="../../pranav-gudise-cv.pdf">Resume <span>PDF</span></a></div></div></div>
+    </div>
+  </div>
+</header>
+<main id="main" class="cs">
+  <div class="cs__cover ft__pic ft__pic--minutes flow">
+            <div class="mo mo--obj" data-mo="10.6" data-still="10" aria-hidden="true">
+              <div class="mo__scene" data-from="0" data-to="10.6">
+                <div class="ob mn">
+                  <div class="mn__page">
+                    <p class="mn__t">Product sync, week 10</p>
+                    <p class="mn__l"><mark data-at="1">Dana to mock up the toggle by Wednesday.</mark></p>
+                    <p class="mn__l">We decided to keep dark mode out of this quarter.</p>
+                    <p class="mn__l"><mark data-at="2.6">Sam Rivera will tag the top 20 tickets tomorrow.</mark></p>
+                    <div class="mn__tbl">
+                      <p class="mn__h"><span></span><span>Task</span><span>Owner</span><span>Due</span></p>
+                      <p class="mn__r mo__in" data-at="1.7"><span class="mn__cb"></span><b>Mock up the toggle</b><i class="mn__c mn__c--p">Dana Ortiz</i><em>Mar 4</em></p>
+                      <p class="mn__r mo__in" data-at="3.3"><span class="mn__cb"></span><b>Tag the top 20 tickets</b><i class="mn__c mn__c--g">Sam Rivera</i><em>Mar 3</em></p>
+                    </div>
+                    <div class="mn__act"><b class="mn__btn">Write 2 tasks</b><b class="mn__done" data-at="5.4">2 written to Tasks</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+  </div>
+
+  <article class="cs__col">
+    <p class="cs__k">Case study</p>
+    <h1>Turning meeting notes into Notion tasks a team can trust</h1>
+    <div class="cs__cta"><a class="op__btn" href="../../minutes-agent/">See the eval results</a><span>71 meetings, three runs each, every run recorded.</span></div>
+    <dl class="cs__meta">
+      <div><dt>Role</dt><dd>Product, design and engineering, solo</dd></div>
+      <div><dt>Timeline</dt><dd>December 2026</dd></div>
+      <div><dt>Built with</dt><dd>TypeScript, Node, Postgres, React, the Notion API, Claude Opus 5.5, golive-gate</dd></div>
+      <div><dt>Links</dt><dd><a href="../../minutes-agent/">Eval results</a> &middot; <a href="https://github.com/pg2342-hub/minutes-agent">Code</a></dd></div>
+    </dl>
+
+    <section class="cs__sec">
+      <p class="cs__k">Context</p>
+      <h2>Someone has to turn the notes into tasks, and a board people stop trusting is worse than none.</h2>
+      <p>After most meetings, one person rereads the notes and types the follow-ups into the team&rsquo;s task database. An agent can do the reading. The risk is what it writes: a decision filed as a task, the same work added twice, a task given to the wrong one of two people named Sam. A few of those and the team stops believing the board.</p>
+      <div class="cs__three">
+        <div><b>A person approves</b><span>Nothing reaches the board until someone checks the list and presses Write.</span></div>
+        <div><b>Never written twice</b><span>Each task carries a key, so approving again adds nothing.</span></div>
+        <div><b>Graded end to end</b><span>71 invented meetings, run 3 times through Notion itself.</span></div>
+      </div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">The app</p>
+      <h2>It looks like a Notion page, because that is where the work already lives.</h2>
+      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--plain"><img src="review.webp" width="1280" height="800" alt="Minutes: a meeting note's proposed tasks in a Notion-style table with checkboxes, owners, due dates and the quote each task came from." loading="lazy" decoding="async"></figure><div><b>Review</b><span>Each proposed task shows the exact line of the note it came from. Click any cell to change the title, owner or date.</span></div></div>
+      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--plain"><img src="flags.webp" width="1280" height="800" alt="A task flagged No owner, with the agent's note that Sam could be Sam Park or Sam Rivera." loading="lazy" decoding="async"></figure><div><b>Flags</b><span>Doubts are shown, not hidden. Here two people are named Sam, so the owner is left blank for the reviewer to pick.</span></div></div>
+      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--plain"><img src="setup.webp" width="1280" height="800" alt="The setup page: a checklist of server checks that tick themselves, with copy buttons for each value." loading="lazy" decoding="async"></figure><div><b>Setup</b><span>A checklist that tests the deployment live: database, keys, and Notion sign-in, checked without anyone signing in.</span></div></div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 1</p>
+      <h2>Claude decides what was agreed. Code checks the facts.</h2>
+      <p>One structured call reads the note and the open tasks on the board and proposes the list. Everything that can be checked exactly is then checked in code, before anyone sees it.</p>
+      <figure class="cs__panel">
+        <ol class="cs__flow">
+          <li><b>Claude proposes</b><span>Each task with its owner, date and the quote it came from</span></li>
+          <li><b>Code checks</b><span>The owner is a real person on the board, the date is real, the quote is in the note</span></li>
+          <li><b>Duplicates</b><span>Work already on the board is set aside, even if the model missed it</span></li>
+          <li><b>Reviewer</b><span>Approves, edits or skips each one, then writes</span></li>
+        </ol>
+      </figure>
+      <p><b>The decision:</b> the model handles judgment, and code handles anything that can be checked exactly. When the model wrote &ldquo;Sam&rdquo; on a team with two Sams, code left the owner blank and kept the task, instead of guessing.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 2</p>
+      <h2>Grade the whole journey, not the prompt.</h2>
+      <p>Every case is a real run. A fresh task database is created in a Notion test workspace and seeded with the tasks already on the board. Minutes reads the note, the review step approves what it shows checked, and the tasks are written. Then the same tasks are approved a second time, and the database is read back.</p>
+      <div class="cs__three">
+        <div><b>12 regression</b><span>Plain notes. Must pass every run, with one miss allowed for model randomness.</span></div>
+        <div><b>34 launch</b><span>Whole meetings, the release bar: right tasks, owners and dates, nothing invented, nothing twice.</span></div>
+        <div><b>25 headroom</b><span>Deliberately hard: 6,000-word raw transcripts, a 120-task board, a wrong AI summary on top.</span></div>
+      </div>
+      <p><b>The decision:</b> a case passes only if the database ends up right. Code checks run first, and one Claude judge, run through the Batches API, reads any written task that is not on the answer key.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Decision 3</p>
+      <h2>When the hard tier got easy, the cases graduated.</h2>
+      <p>The headroom tier was meant to pass about 30% of the time and show where the agent is weak. Claude Opus 5.5 passed 21 of 23, then 16 of 18 on a harder set, then 6 of 7 on raw auto-transcribed meetings with misspelled names. The 18 cases it had mastered moved into the launch tier, which raised the release bar, and harder ones replaced them.</p>
+      <p><b>The decision:</b> report the saturation as a finding instead of writing cases until the number looked right. Five of the failures I chased along the way were mistakes in my own grader, and each one is listed on the results page.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Impact</p>
+      <h2>Four fixes from the first run, proved on a second.</h2>
+      <div class="cs__nums">
+        <div><b>3 &rarr; 0</b><span>critical failures across 3 runs, first final run to second</span></div>
+        <div><b>21 &rarr; 24</b><span>of 25 hard cases right on every run</span></div>
+        <div><b>$0.021</b><span>per note, 9.5 s from note to review list</span></div>
+      </div>
+      <p>The first final run found four failures: a decision written as a task, a delegated task given to the wrong person, &ldquo;end of next week&rdquo; left blank, and two people&rsquo;s tasks merged into one. Each fix went in, all 71 cases ran 3 more times, and all four passed every run. One thing broke: an answered request (&ldquo;Wei, get it shipped by Monday.&rdquo; &ldquo;Monday works.&rdquo;) started unchecked on 2 of 3 runs, probably because of the new rule about delegation. It is on the results page as the next fix.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Underneath</p>
+      <h2>golive-gate grades it</h2>
+      <p>The tiers, checks and gates run on <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>, the open-source package I wrote for go-live decisions on agents. Each tier is a gate a reviewer can read: the cases as YAML, the checks as small Python functions, the rule as one line. CI grades the recorded run on every push and runs the regression tier live whenever the agent changes.</p>
+    </section>
+  </article>
+</main>
+<script>document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (!b) return; navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); }).catch(() => {}); });</script>
+<script>
+// clips load and play only while on screen; reduced motion keeps the poster
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vids = document.querySelectorAll("video[data-src]");
+  if (still || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: "200px 0px" });
+  vids.forEach((v) => io.observe(v));
+})();
+</script>
+<script src="../../site.js?v=7" defer></script>
+<script src="../../flow.js?v=3" defer></script><script src="../../cs.js?v=4" defer></script>
+<script src="../../fl-reveal.js?v=8" defer></script>
+</body>
+</html>

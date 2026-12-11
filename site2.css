@@ -1712,3 +1712,26 @@ body:has(.ph) :is(.top, .close, .ab2__main, .ab2__side > :not(.ph)) { transition
   .ab2__side .ph { order: -1; margin: 0 0 40px; }
   .ab2__side .ab2__sec { order: 1; }
 }
+
+/* ---- Minutes: a meeting note turning into Notion task rows ---- */
+.ft__pic--minutes { --g0: #6f6a60; --g1: #f3d9a8; --g2: #3b3833; --g3: #e9e4da; --g4: #a9c7e8; --g5: #8f877a; --g6: rgb(247 244 238 / .74); --dur: 13s; --delay: -5s; }
+.mn__page { width: 27em; max-width: 80cqw; padding: 1.1em 1.3em 1em; border-radius: 10px; background: #fff; color: rgb(55 53 47); box-shadow: 0 1px 0 rgb(15 15 15 / .04), 0 24px 48px -22px rgb(0 0 0 / .5); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.mn__t { margin: 0 0 .45em; font-size: 1.32em; font-weight: 700; letter-spacing: -.01em; }
+.mn__l { margin: .12em 0; font-size: .84em; line-height: 1.5; color: rgb(55 53 47 / .9); }
+.mn__l::before { content: ""; display: inline-block; width: .32em; height: .32em; margin: 0 .55em .15em 0; border-radius: 50%; background: currentColor; vertical-align: middle; }
+.mn__l mark { background: transparent; color: inherit; padding: 0 .1em; border-radius: 2px; transition: background .45s var(--ease); }
+.mn__l mark.is-on { background: rgb(253 236 200); }
+.mn__tbl { margin-top: .8em; border-top: 1px solid rgb(55 53 47 / .09); }
+.mn__h, .mn__r { display: grid; grid-template-columns: 1.1em minmax(0, 1fr) 6.6em 3.6em; align-items: center; gap: .55em; padding: .42em .1em; border-bottom: 1px solid rgb(55 53 47 / .09); font-size: .78em; }
+.mn__h { color: rgb(55 53 47 / .55); }
+.mn__r b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mn__cb { width: .95em; height: .95em; border-radius: 3px; background: #2383e2; position: relative; }
+.mn__cb::after { content: ""; position: absolute; left: .28em; top: .16em; width: .3em; height: .52em; border: solid #fff; border-width: 0 .13em .13em 0; transform: rotate(45deg); }
+.mn__c { justify-self: start; padding: .05em .4em; border-radius: 3px; font-style: normal; white-space: nowrap; }
+.mn__c--p { background: rgb(232 222 238); } .mn__c--g { background: rgb(219 237 219); }
+.mn__r em { font-style: normal; color: rgb(55 53 47 / .75); }
+.mn__act { display: grid; justify-items: start; margin-top: .75em; }
+.mn__act b { grid-area: 1 / 1; padding: .38em .75em; border-radius: 5px; font-size: .78em; font-weight: 500; transition: opacity .3s; }
+.mn__btn { background: #2383e2; color: #fff; }
+.mn__done { background: rgb(219 237 219); color: rgb(28 56 41); opacity: 0; }
+.mn__done.is-on { opacity: 1; } .mn__act:has(.mn__done.is-on) .mn__btn { opacity: 0; }
