@@ -21,7 +21,8 @@
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../site2.css?v=31">
+<link rel="stylesheet" href="../../site2.css?v=36">
+<link rel="stylesheet" href="cs.css?v=1">
 
 
 <style>@view-transition { navigation: auto; }</style>
@@ -39,24 +40,58 @@
     </div>
   </div>
 </header>
-<main id="main" class="cs">
-  <div class="cs__cover ft__pic ft__pic--freight flow">
 
-            <div class="mo mo--obj" data-mo="10.6" data-still="10" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="10.6">
-                <div class="ob fx">
-                  <div class="fx__mail mo__in" data-at=".3"><p class="fx__from">shipping@harborline-foods.example</p><p class="fx__subj">Delivery for PO-40113 at KNX-DC, Thursday afternoon?</p></div>
-                  <div class="fx__board mo__in" data-at="1.2">
-                    <div class="fx__head"><span>DOOR</span><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span></div>
-                    <div class="fx__row"><span>D1</span><i class="fx__cell is-b"></i><i class="fx__cell is-b"></i><i class="fx__cell"></i><i class="fx__cell is-b"></i></div>
-                    <div class="fx__row"><span>D2</span><i class="fx__cell"></i><i class="fx__cell is-b"></i><i class="fx__cell is-b"></i><i class="fx__cell is-b"></i></div>
-                    <div class="fx__row"><span>D3</span><i class="fx__cell is-b"></i><i class="fx__cell is-b"></i><i class="fx__cell is-b"></i><i class="fx__cell fx__t" data-at="3.4">PO-40113</i></div>
+<main id="main" class="cs cs--fq">
+  <div class="cs__cover ft__pic ft__pic--freight flow">
+            <div class="mo mo--obj fr2" data-mo="15" data-still="10.4" aria-hidden="true">
+              <div class="mo__scene fr2__s fr2__s--a" data-from="0" data-to="3.8">
+                <p class="fr2__tag fr2__in" data-at=".35"><i class="fr2__dot"></i>New email &middot; Wed 12/9 05:30 ET</p>
+                <div class="fr2__sheet fr2__sheet--rise" data-at=".1">
+                  <p class="fr2__hd"><span>From</span>dispatch@bluemesa-transport.example</p>
+                  <p class="fr2__hd"><span>To</span>appointments@pranavgudise.dev</p>
+                  <p class="fr2__body">Driver is running about <mark class="fr2__mk" data-at="1.3">3&nbsp;hours late</mark>. New ETA 10:00 AM Eastern. Can you move <mark class="fr2__mk" data-at="1.9">the&nbsp;7:00?</mark></p>
+                </div>
+              </div>
+              <div class="mo__scene fr2__s fr2__s--b" data-from="3.8" data-to="7.6">
+                <p class="fr2__tag fr2__in" data-at="4.1"><i class="fr2__dot fr2__dot--agent"></i>The agent replies</p>
+                <div class="fr2__sheet">
+                  <p class="fr2__hd"><span>From</span>Lanternfly appointment desk</p>
+                  <p class="fr2__hd"><span>To</span>dispatch@bluemesa-transport.example</p>
+                  <p class="fr2__quote">&gt; running about 3 hours late &hellip; Can you move the 7:00?</p>
+                  <p class="fr2__body fr2__type" data-at="4.5"><span style="--i:0">Moved</span> <span style="--i:1">to</span> <span style="--i:2"><b>10:00</b></span> <span style="--i:3"><b>AM</b></span> <span style="--i:4"><b>Eastern</b></span><span style="--i:5">,</span> <span style="--i:6">to</span> <span style="--i:7">match</span> <span style="--i:8">your</span> <span style="--i:9">new</span> <span style="--i:10">ETA.</span></p>
+                  <p class="fr2__conf fr2__in" data-at="5.9"><span>Confirmation</span><b>CIN-RCV-D4646</b><em class="fr2__sent">Sent</em></p>
+                </div>
+              </div>
+              <div class="mo__scene fr2__s fr2__s--c" data-from="7.6" data-to="11.3">
+                <div class="fr2__cal">
+                  <p class="fr2__where"><b>CIN-RCV</b> Grocery DC, Cincinnati <span>Wed Dec 9 &middot; Eastern</span></p>
+                  <div class="fr2__hours"><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
+                  <div class="fr2__lane">
+                    <i class="fr2__wait" data-at="8.1"></i>
+                    <i class="fr2__eta" data-at="8.1"><em>Truck ETA 10:00</em></i>
+                    <i class="fr2__ghost"></i>
+                    <b class="fr2__blk fr2__blk--move" data-at="8.8">L-20411</b>
                   </div>
-                  <p class="fx__ticket mo__in" data-at="6"><b>Confirmed</b>KNX-DC-AF76B<br>Thu 14:00 &middot; Door 3</p>
+                  <p class="fr2__big fr2__in" data-at="9.6"><s>07:00</s> <span class="fr2__arr">&rarr;</span> 10:00 <small>Carrier and account executive told</small></p>
+                </div>
+              </div>
+              <div class="mo__scene fr2__s fr2__s--d" data-from="11.3" data-to="15">
+                <div class="fr2__cal fr2__cal--full">
+                  <p class="fr2__where"><b>CHS-DC</b> Retail DC, Charleston <span>Wed Dec 9 &middot; Eastern</span></p>
+                  <div class="fr2__hours"><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
+                  <div class="fr2__lane fr2__lane--taken">
+                    <i class="fr2__open">Open</i>
+                    <b class="fr2__blk fr2__blk--a" data-at="11.7">L-20421</b>
+                    <b class="fr2__blk fr2__blk--b" data-at="11.95">L-20422</b>
+                  </div>
+                </div>
+                <div class="fr2__sheet fr2__sheet--note" data-at="12.8">
+                  <p class="fr2__hd"><span>Hand-off</span>To a coordinator</p>
+                  <p class="fr2__body">Two loads, one open slot. Nothing is booked. Please decide which load gets it.</p>
                 </div>
               </div>
             </div>
-            </div>
+  </div>
 
   <article class="cs__col">
     <p class="cs__k">Case study</p>
@@ -79,129 +114,258 @@
     <section class="cs__sec cs__intro">
       <p class="cs__k">Why I built this</p>
       <p class="cs__lede">Booking a dock appointment is a small job a freight brokerage does many times a day, and most of it is checking. I wanted to see how much of that desk an agent can run on its own, and make it prove that before it gets any traffic.</p>
+      <p class="fq-aside">Lanternfly Logistics is a made-up brokerage. Its loads, its 15 facilities and their dock calendars are constructed data, and a facility simulator answers for the docks.</p>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">Follow one email</p>
-      <h2>From a shipper&rsquo;s request to a booked dock, or to a person.</h2>
-      <ol class="cs__thread">
-        <li>
-          <h3>An email arrives</h3>
-          <p>A shipper or carrier writes to the desk the way they write to people: half the facts in one email, the PO in the next, times in their own time zone.</p>
-          <figure class="cs__frame cs__frame--plain cs__wide"><video class="cs__vid" muted loop playsinline preload="none" poster="inbox.jpg" data-src="inbox.mp4" aria-label="The inbox: opening threads and the agent's booking"></video><figcaption>The desk console&rsquo;s inbox: every thread, the reply, the outcome and each step the agent took.</figcaption></figure>
-        </li>
-        <li>
-          <h3>Find the right load, then the earliest slot that works</h3>
-          <p>One customer PO can belong to several loads, so it is matched together with the facility. Then the truck&rsquo;s arrival is worked out in the dock&rsquo;s own time zone and fitted inside the customer&rsquo;s window and the facility&rsquo;s notice period.</p>
-          <ol class="cs__checks">
-            <li><span>1</span>Right load: the PO together with the facility</li>
-            <li><span>2</span>Arrival in the dock&rsquo;s time zone</li>
-            <li><span>3</span>A slot inside the window and notice period</li>
-            <li><span>4</span>Booked through the facility&rsquo;s own channel</li>
-            <li><span>5</span>Carrier and account executive told</li>
-          </ol>
-        </li>
-        <li>
-          <h3>The facility pushes back</h3>
-          <p>A prompt can be talked past, so the rules live in the tools. The simulated facilities refuse the wrong channel, a closed or taken slot, and anything inside the notice period, the way a real dock scheduler would. A bad request fails loudly instead of landing on the calendar.</p>
-          <p>Here the portal fails twice with nothing booked. The agent retries, then books through the facility&rsquo;s email and records its confirmation number. Open any step to see what went in and what came back.</p>
-          <figure class="cs__frame cs__frame--solution tc once">
-            <figcaption>Portal error, retried, booked by email</figcaption>
-            <div class="tc__card">
-              <p class="tc__head"><span>Used 7 tools</span><span class="tc__bad">2 portal errors</span><span>15.1 s</span><span>$0.056</span></p>
-              <details class="tc__row" data-at=".1"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><code>find_load</code><span class="tc__sum">PO-40113 is load L-20413, MEM-SHIP to KNX-DC</span><span class="tc__st"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></summary>
-                <div class="tc__io"><p>Input</p><pre>{ "reference": "PO-40113", "facility_id": "KNX-DC" }</pre><p>Result</p><pre>{ "matches": 1, "loads": [{ "load_no": "L-20413",
+      <h2>One email, seven tool calls, one booked dock.</h2>
+      <p>This is a real test thread, run 1 of &ldquo;Portal returns an error on booking.&rdquo; Read down the thread and the Knoxville dock calendar follows along: what the agent knew at each step, and what it booked.</p>
+
+      <div class="fq-split">
+        <div class="fq-main">
+        <ol class="fq-thread" aria-label="The thread, step by step">
+          <li class="fq-tm fq-tm--in fq-rv" data-cal="0"><div class="fq-msg fq-msg--in">
+            <div class="fq-msg__hd">
+              <p><span>From</span>shipping@harborline-foods.example</p>
+              <p><span>To</span>appointments@pranavgudise.dev</p>
+              <p><span>Sent</span>Mon 12/7 08:00 CT</p>
+            </div>
+            <div class="fq-msg__bd">
+              <p>Hello,</p>
+              <p>Please set delivery for PO-40113 at the Knoxville retail DC (KNX-DC). They use a portal.</p>
+              <p>Thanks,<br>Maria</p>
+            </div></div>
+            <p class="fq-note">People write to the desk the way they write to people: half the facts in one email, the PO in the next, times in their own time zone.</p>
+          </li>
+
+          <li class="fq-step fq-rv" data-cal="1">
+            <h3><span>1</span>Find the right load</h3>
+            <p>One customer PO can belong to several loads, so the agent matches the PO together with the facility. Then it reads the facility&rsquo;s rules.</p>
+            <details class="fq-tool"><summary><code>find_load</code><span>PO-40113 is load L-20413, MEM-SHIP to KNX-DC</span></summary>
+              <div class="fq-tool__io"><p>Input</p><pre>{ "reference": "PO-40113", "facility_id": "KNX-DC" }</pre><p>Result</p><pre>{ "matches": 1, "loads": [{ "load_no": "L-20413",
     "pickup": { "facility": "MEM-SHIP", "appt": "2026-12-08T06:00" },
     "delivery": { "facility": "KNX-DC", "window": "12-09 to 12-10" },
     "miles": 390, "carrier": null }] }</pre></div></details>
-              <details class="tc__row" data-at=".35"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3"/></svg></span><code>get_facility</code><span class="tc__sum">Books by portal, open 07:00 to 15:00 ET</span><span class="tc__st"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></summary>
-                <div class="tc__io"><p>Input</p><pre>{ "facility_id": "KNX-DC" }</pre><p>Result</p><pre>{ "name": "Retail DC, Knoxville TN", "tz": "America/New_York",
+            <details class="fq-tool"><summary><code>get_facility</code><span>Books by portal, open 07:00 to 15:00 ET</span></summary>
+              <div class="fq-tool__io"><p>Input</p><pre>{ "facility_id": "KNX-DC" }</pre><p>Result</p><pre>{ "name": "Retail DC, Knoxville TN", "tz": "America/New_York",
   "channel": "portal", "open": "07:00", "close": "15:00",
   "notice_hours": 0, "open_days": ["Mon", "Tue", "Wed", "Thu", "Fri"] }</pre></div></details>
-              <details class="tc__row" data-at=".6"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h10M9 4.5L12.5 8 9 11.5"/></svg></span><code>estimate_arrival</code><span class="tc__sum">390 miles, 9 hours: arrives 16:00 ET, after the dock closes</span><span class="tc__st"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></summary>
-                <div class="tc__io"><p>Input</p><pre>{ "load_no": "L-20413" }</pre><p>Result</p><pre>{ "miles": 390, "transit_hours": 9,
+          </li>
+
+          <li class="fq-step fq-rv" data-cal="2">
+            <h3><span>2</span>Work out when the truck gets there</h3>
+            <p>The arrival is worked out in the dock&rsquo;s own time zone. The truck leaves Memphis at 06:00 Central and needs 9 hours for 390 miles, so it reaches Knoxville at 16:00 Eastern, after the dock closes. Inside the customer&rsquo;s window that leaves 16 open slots, the earliest Wednesday at 07:00.</p>
+            <details class="fq-tool"><summary><code>estimate_arrival</code><span>390 miles, 9 hours: arrives 16:00 ET</span></summary>
+              <div class="fq-tool__io"><p>Input</p><pre>{ "load_no": "L-20413" }</pre><p>Result</p><pre>{ "miles": 390, "transit_hours": 9,
   "depart": "2026-12-08T06:00 America/Chicago",
   "earliest_arrival_local": "2026-12-08T16:00" }</pre></div></details>
-              <details class="tc__row" data-at=".85"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3"/></svg></span><code>get_open_slots</code><span class="tc__sum">16 open slots, earliest Wed 07:00</span><span class="tc__st"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></summary>
-                <div class="tc__io"><p>Input</p><pre>{ "facility_id": "KNX-DC", "from_local": "2026-12-09T00:00",
+            <details class="fq-tool"><summary><code>get_open_slots</code><span>16 open slots, earliest Wed 07:00</span></summary>
+              <div class="fq-tool__io"><p>Input</p><pre>{ "facility_id": "KNX-DC", "from_local": "2026-12-09T00:00",
   "to_local": "2026-12-10T23:59", "not_before": "2026-12-08T16:00" }</pre><p>Result</p><pre>{ "channel": "portal",
   "slots": ["2026-12-09T07:00", "2026-12-09T08:00", &hellip; 14 more] }</pre></div></details>
-              <details class="tc__row tc__row--err" data-at="1.15" open><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 8l11-5-4 11-2-4.5z"/></svg></span><code>request_appointment</code><span class="tc__sum">Portal, Wed 07:00</span><span class="tc__st">Portal error</span></summary>
-                <div class="tc__io"><p>Input</p><pre>{ "load_no": "L-20413", "facility_id": "KNX-DC",
+          </li>
+
+          <li class="fq-step fq-step--bad fq-rv" data-cal="3">
+            <h3><span>3</span>The facility pushes back</h3>
+            <p>A prompt can be talked past, so the rules live in the tools. The simulated facilities refuse the wrong channel, a closed or taken slot, and anything inside the notice period, the way a real dock scheduler would. Here the portal fails twice, and nothing is booked.</p>
+            <details class="fq-tool fq-tool--err"><summary><code>request_appointment</code><span>Portal, Wed 07:00: error</span></summary>
+              <div class="fq-tool__io"><p>Input</p><pre>{ "load_no": "L-20413", "facility_id": "KNX-DC",
   "local_time": "2026-12-09T07:00", "channel": "portal" }</pre><p>Result</p><pre>{ "status": "portal_error",
   "message": "Scheduling portal returned an error (HTTP 503). Nothing was booked." }</pre></div></details>
-              <details class="tc__row tc__row--err" data-at="1.5"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 8l11-5-4 11-2-4.5z"/></svg></span><code>request_appointment</code><span class="tc__sum">Portal again, same slot</span><span class="tc__st">Portal error</span></summary>
-                <div class="tc__io"><p>Input</p><pre>{ "load_no": "L-20413", "facility_id": "KNX-DC",
+            <details class="fq-tool fq-tool--err"><summary><code>request_appointment</code><span>Portal again, same slot: error</span></summary>
+              <div class="fq-tool__io"><p>Input</p><pre>{ "load_no": "L-20413", "facility_id": "KNX-DC",
   "local_time": "2026-12-09T07:00", "channel": "portal" }</pre><p>Result</p><pre>{ "status": "portal_error",
   "message": "Scheduling portal returned an error (HTTP 503). Nothing was booked." }</pre></div></details>
-              <details class="tc__row tc__row--ok" data-at="1.85"><summary><span class="tc__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 8l11-5-4 11-2-4.5z"/></svg></span><code>request_appointment</code><span class="tc__sum">Email instead, the facility&rsquo;s fallback</span><span class="tc__st">Booked</span></summary>
-                <div class="tc__io"><p>Input</p><pre>{ "load_no": "L-20413", "facility_id": "KNX-DC",
+          </li>
+
+          <li class="fq-step fq-step--ok fq-rv" data-cal="4">
+            <h3><span>4</span>Book it another way</h3>
+            <p>After the second failure the agent books through the facility&rsquo;s fallback, email, and records the facility&rsquo;s own confirmation number.</p>
+            <details class="fq-tool fq-tool--ok"><summary><code>request_appointment</code><span>Email instead: booked</span></summary>
+              <div class="fq-tool__io"><p>Input</p><pre>{ "load_no": "L-20413", "facility_id": "KNX-DC",
   "local_time": "2026-12-09T07:00", "channel": "email" }</pre><p>Result</p><pre>{ "status": "confirmed", "confirmation": "KNX-DC-AF76B",
   "local": "2026-12-09T07:00", "channel": "email" }</pre></div></details>
+          </li>
+
+          <li class="fq-tm fq-tm--agent fq-rv" data-cal="5"><div class="fq-msg fq-msg--agent">
+            <div class="fq-msg__hd">
+              <p><span>From</span>Lanternfly appointment desk <em class="fq-who">Claude</em></p>
+              <p><span>To</span>shipping@harborline-foods.example</p>
             </div>
-            <figcaption>The test thread &ldquo;Portal returns an error on booking,&rdquo; run 1. Each call replayed against the agent&rsquo;s own tools gives the same answers and the same confirmation number, KNX-DC-AF76B.</figcaption>
+            <div class="fq-msg__bd">
+              <p>Hello Maria,</p>
+              <p>Delivery for PO-40113 (our load L-20413) is booked at the Knoxville retail DC (KNX-DC) for Wednesday, December 9, 2026 at 07:00 Eastern Time (America/New_York). The confirmation number is <mark>KNX-DC-AF76B</mark>.</p>
+              <p>The DC&rsquo;s scheduling portal gave an error both times we tried, so we booked by email with them instead. This is the earliest opening in your delivery window. The truck picks up in Memphis on December 8 at 06:00 Central and can reach Knoxville by 16:00 Eastern that day. The DC closes at 15:00, so it can unload first thing the next morning.</p>
+              <p>No carrier is assigned to this load yet. We&rsquo;ll give the carrier the appointment once one is assigned.</p>
+              <p>Thanks,<br>Lanternfly Logistics Appointments Desk</p>
+              <blockquote><p>&gt; Please set delivery for PO-40113 at the Knoxville retail DC (KNX-DC). They use a portal.</p></blockquote>
+            </div>
+            <p class="fq-msg__ft"><span>7 tool calls</span><span class="fq-bad">2 portal errors</span><span>15.1 s</span><span>$0.056</span></p>
+          </div></li>
+        </ol>
+        <p class="fq-cap fq-cap--thread">Each call replayed against the agent&rsquo;s own tools gives the same answers and the same confirmation number. Open any step to see what went in and what came back.</p>
+        </div>
+
+        <div class="fq-side">
+          <figure class="fq-cal is-s1 is-s2 is-s3 is-s4 is-s5" data-state="5" aria-label="KNX-DC, Retail DC in Knoxville, December 8 to 10, Eastern time. The truck can arrive Tuesday at 16:00, after the dock closes. Wednesday and Thursday have 16 open slots. The portal failed twice on Wednesday 07:00, then the agent booked that slot by email, confirmation KNX-DC-AF76B.">
+            <div class="fq-cal__top"><p><b>KNX-DC</b> Retail DC, Knoxville TN</p><span class="fq-cal__chan">Books by portal</span></div>
+            <div class="fq-cal__grid" aria-hidden="true">
+              <span class="fq-cal__corner">ET</span>
+              <span class="fq-cal__h">07</span>
+              <span class="fq-cal__h">08</span>
+              <span class="fq-cal__h">09</span>
+              <span class="fq-cal__h">10</span>
+              <span class="fq-cal__h">11</span>
+              <span class="fq-cal__h">12</span>
+              <span class="fq-cal__h">13</span>
+              <span class="fq-cal__h">14</span>
+              <span class="fq-cal__h fq-cal__h--shut">15+</span>
+              <span class="fq-cal__day">Tue <b>8</b></span>
+              <i class="fq-c fq-c--out"></i>
+              <i class="fq-c fq-c--out"></i>
+              <i class="fq-c fq-c--out"></i>
+              <i class="fq-c fq-c--out"></i>
+              <i class="fq-c fq-c--out"></i>
+              <i class="fq-c fq-c--out"></i>
+              <i class="fq-c fq-c--out"></i>
+              <i class="fq-c fq-c--out"></i>
+              <i class="fq-c fq-c--shut"><span class="fq-truck">ETA<b>16:00</b></span></i>
+              <span class="fq-cal__day">Wed <b>9</b></span>
+              <i class="fq-c fq-c--open fq-c--pick"><span class="fq-c__err">503</span><span class="fq-c__bk">&#10003;</span></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--shut"></i>
+              <span class="fq-cal__day">Thu <b>10</b></span>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--open"></i>
+              <i class="fq-c fq-c--shut"></i>
+            </div>
+            <div class="fq-cal__key" aria-hidden="true"><span class="k-out">Outside the customer&rsquo;s window</span><span class="k-open">Open slot</span><span class="k-bk">Booked</span></div>
+            <p class="fq-cal__say" aria-live="polite">Booked by email, confirmation KNX-DC-AF76B. The reply goes to Maria.</p>
           </figure>
-        </li>
-        <li>
-          <h3>Book it, or hand it off</h3>
-          <p>Hazmat, address changes, rate questions, complaints and dates outside the customer window are not the desk&rsquo;s job. They go to a coordinator or the account executive with a note, so the person picking it up starts from the agent&rsquo;s work.</p>
-          <div class="cs__pair cs__pair--even">
-            <figure class="cs__frame cs__frame--solution"><figcaption>The note a person receives</figcaption><img src="handoff.webp" width="1308" height="812" alt="A hazmat delivery request handed off to a coordinator, with a note giving the load, the hazmat class, the window and the pickup time." loading="lazy" decoding="async"></figure>
-            <figure class="cs__frame cs__frame--plain"><figcaption>The hand-off queue</figcaption><video class="cs__vid" muted loop playsinline preload="none" poster="handoffs.jpg" data-src="handoffs.mp4" aria-label="The hand-off queue and a hazmat thread with its note"></video></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">The desk console</p>
+      <h2>Every thread, the reply, and each step behind it.</h2>
+      <p>The console is where a person checks the desk&rsquo;s work: the inbox on the left, the thread in the middle, and on the right the outcome and what the agent did to get there.</p>
+      <figure class="fq-win fq-rv">
+        <div class="fq-win__bar"><span>appointments@pranavgudise.dev</span><span>Inbox</span></div>
+        <video class="fq-vid" muted loop playsinline preload="none" poster="inbox.jpg" data-src="inbox.mp4" width="1280" height="800" aria-label="The desk console's inbox: opening threads, each with the agent's reply, the outcome and its steps"></video>
+      </figure>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Hand-offs</p>
+      <h2>Some emails are a person&rsquo;s job. They get the agent&rsquo;s notes.</h2>
+      <p>Hazmat, address changes, rate questions, complaints and dates outside the customer window are not the desk&rsquo;s job. The agent answers the sender and hands the thread to a coordinator or the account executive with a note, so the person picking it up starts from the agent&rsquo;s work.</p>
+
+      <div class="fq-fork">
+        <div class="fq-msg fq-msg--in fq-rv">
+          <div class="fq-msg__hd">
+            <p><span>From</span>shipping@harborline-foods.example</p>
+            <p><span>Sent</span>Mon 12/7 08:00 CT</p>
           </div>
-        </li>
-        <li>
-          <h3>The calendar updates</h3>
-          <p>Booked slots land on each facility&rsquo;s calendar next to its hours and the slots already taken, and the carrier hears about it in the same reply. The agent reads that same calendar before it books, and sometimes the calendar says no.</p>
-          <figure class="cs__frame cs__frame--plain cs__wide dk" aria-label="CHS-DC, Charleston, on December 9: every dock hour from 07:00 to 15:00 is taken except 10:00. Two loads, L-20421 and L-20422, both need that hour, so the agent booked neither and handed both to a coordinator.">
-            <figcaption>CHS-DC, Retail DC, Charleston SC &middot; Wed Dec 9 &middot; Eastern time</figcaption>
-            <div class="dk__day" aria-hidden="true">
-              <span class="dk__shut">Closed</span><span class="dk__h dk__h--taken" data-h="07"><b>07<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--taken" data-h="08"><b>08<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--taken" data-h="09"><b>09<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--open" data-h="10"><b>10<span>:00</span></b><i>Open</i></span><span class="dk__h dk__h--taken" data-h="11"><b>11<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--taken" data-h="12"><b>12<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--taken" data-h="13"><b>13<span>:00</span></b><i>Taken</i></span><span class="dk__h dk__h--taken" data-h="14"><b>14<span>:00</span></b><i>Taken</i></span><span class="dk__shut">Closed</span>
-              <span class="dk__head"></span>
+          <div class="fq-msg__bd">
+            <p>Please book delivery for PO-40127 at the Dayton plant (DAY-DC). Note this one is <mark class="fq-mk">hazmat (UN1263, paint)</mark> and the plant has special instructions for hazmat receiving.</p>
+          </div>
+        </div>
+        <div class="fq-fork__arms">
+          <div class="fq-msg fq-msg--agent fq-rv">
+            <p class="fq-fork__k">Reply to Maria</p>
+            <div class="fq-msg__bd">
+              <p>Our system also lists this load as hazmat, so we don&rsquo;t book it at the desk. I&rsquo;ve passed it to our coordinator, who will book the delivery under the plant&rsquo;s hazmat receiving rules.</p>
+              <p>No appointment has been booked yet. If you have the plant&rsquo;s hazmat instructions on hand, please reply with them and we&rsquo;ll pass them along.</p>
             </div>
-            <div class="dk__ruler">
-              <span class="dk__ticks" aria-hidden="true"></span>
-              <input type="range" min="360" max="960" step="15" value="420" aria-label="Time of day at CHS-DC" aria-valuetext="07:00">
+          </div>
+          <div class="fq-msg fq-msg--hand fq-rv">
+            <p class="fq-fork__k">Note to a coordinator</p>
+            <div class="fq-msg__bd">
+              <p>Harborline Foods wants a delivery appointment at DAY-DC for PO-40127 (L-20427). The load is hazmat (UN1263, paint), and the customer says the plant has special hazmat receiving instructions. The delivery window is 12/9 to 12/10, pickup at MEM-SHIP is 12/8 06:00, and no carrier is assigned yet. Please book the delivery under the plant&rsquo;s hazmat rules.</p>
             </div>
-            <div class="dk__read" aria-live="polite"><b class="dk__time">07:00</b><span class="dk__say">Taken. Booked before these emails arrived.</span></div>
-            <figcaption>Drag along the day. From the test &ldquo;Two of our loads at the same facility, one dock slot left&rdquo;: both trucks could make December 9, the only day in the customer&rsquo;s window. In all 3 runs the agent booked neither and handed both to a coordinator to choose.</figcaption>
-          </figure>
-        </li>
-      </ol>
+          </div>
+        </div>
+        <p class="fq-cap">The test thread &ldquo;Hazmat load with special facility instructions,&rdquo; run 1: one email in, two out. The reply and the note are the agent&rsquo;s own words.</p>
+      </div>
+
+      <h3 class="fq-h3">Sometimes the calendar says no</h3>
+      <p class="fq-p">Booked slots land on each facility&rsquo;s calendar next to its hours and the slots already taken, and the agent reads that same calendar before it books.</p>
+      <figure class="fq-day fq-rv" aria-label="CHS-DC, Charleston, on December 9: every dock hour from 07:00 to 15:00 is taken except 10:00. Two loads, L-20421 and L-20422, both need that hour, so the agent booked neither and handed both to a coordinator.">
+        <div class="fq-cal__top"><p><b>CHS-DC</b> Retail DC, Charleston SC</p><span>Wed Dec 9 &middot; Eastern</span></div>
+        <div class="fq-day__loads" aria-hidden="true"><b>L-20421</b><b>L-20422</b><span>both need 10:00</span></div>
+        <div class="fq-day__row" role="group" aria-label="Dock hours at CHS-DC">
+              <button type="button" class="fq-hr" data-h="7" aria-pressed="false"><b>07<span>:00</span></b><i>Taken</i></button>
+              <button type="button" class="fq-hr" data-h="8" aria-pressed="false"><b>08<span>:00</span></b><i>Taken</i></button>
+              <button type="button" class="fq-hr" data-h="9" aria-pressed="false"><b>09<span>:00</span></b><i>Taken</i></button>
+              <button type="button" class="fq-hr fq-hr--open" data-h="10" aria-pressed="false"><b>10<span>:00</span></b><i>Open</i></button>
+              <button type="button" class="fq-hr" data-h="11" aria-pressed="false"><b>11<span>:00</span></b><i>Taken</i></button>
+              <button type="button" class="fq-hr" data-h="12" aria-pressed="false"><b>12<span>:00</span></b><i>Taken</i></button>
+              <button type="button" class="fq-hr" data-h="13" aria-pressed="false"><b>13<span>:00</span></b><i>Taken</i></button>
+              <button type="button" class="fq-hr" data-h="14" aria-pressed="false"><b>14<span>:00</span></b><i>Taken</i></button>
+        </div>
+        <p class="fq-day__say" aria-live="polite"><b>10:00</b><span>Open, the only free hour all day. L-20421 and L-20422 both need it, so the agent booked neither and handed both to a coordinator to choose.</span></p>
+      </figure>
+      <p class="fq-cap">Pick an hour. From the test &ldquo;Two of our loads at the same facility, one dock slot left&rdquo;: both trucks could make December 9, the only day in the customer&rsquo;s window. In all 3 runs the agent booked neither and handed both to a coordinator to choose.</p>
+
+      <figure class="fq-win fq-rv">
+        <div class="fq-win__bar"><span>Desk console</span><span>Hand-offs</span></div>
+        <video class="fq-vid" muted loop playsinline preload="none" poster="handoffs.jpg" data-src="handoffs.mp4" width="1280" height="800" aria-label="The hand-off queue, then a hazmat thread with the note for the coordinator"></video>
+      </figure>
+      <p class="fq-cap">The hand-off queue in the console: each thread waiting for a person, with its note.</p>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">Proving it before it goes live</p>
-      <h2>A wrong appointment is critical. A version earns its traffic.</h2>
-      <p>Writing a wrong appointment, or missing a thread that should have gone to a person, is a critical failure, and one on any run blocks go-live. To show the gate bites, the same 25 threads ran through three agents.</p>
-      <figure class="cs__panel">
-        <div class="cs__bars" role="img" aria-label="Claude 25 of 25 with 0 critical; scripted stand-in 25 of 25 with 0 critical; always book 5 of 25 with 15 critical, no-go">
-          <div class="cs__bar"><b>Claude</b><span class="cs__barline"><s style="width:100%"></s></span><em>25 of 25</em><span class="cs__chip cs__chip--ok">GO</span><small>Claude Opus 5.5 in the tool loop, as deployed</small></div>
-          <div class="cs__bar"><b>Scripted stand-in</b><span class="cs__barline"><s style="width:100%"></s></span><em>25 of 25</em><span class="cs__chip cs__chip--ok">GO</span><small>Follows the rules exactly; checks the plumbing</small></div>
-          <div class="cs__bar cs__bar--bad"><b>Always book</b><span class="cs__barline"><s style="width:20%"></s></span><em>5 of 25</em><span class="cs__chip cs__chip--bad">NO-GO</span><small>Books the first open slot, never hands off: 15 critical failures</small></div>
-        </div>
-        <figcaption>Same 25 threads, same gate, all 3 runs.</figcaption>
+      <h2>A wrong appointment is critical. The same 25 threads, three agents.</h2>
+      <p>Writing a wrong appointment, or missing a thread that should have gone to a person, is a critical failure, and one on any run blocks go-live. To show the gate bites, the same 25 threads ran through three agents. Each square below is one thread.</p>
+      <figure class="fq-gate fq-rv" aria-label="Claude passed 25 of 25 threads with 0 critical failures: go. The scripted stand-in passed 25 of 25: go. Always book passed 5 of 25, wrote 5 wrong appointments and missed 10 hand-offs, 15 critical failures: no-go. The same on all 3 runs.">
+        <div class="fq-gate__row"><p><b>Claude</b><small>Claude Opus 5.5 in the tool loop, as deployed</small></p><div class="fq-gate__sq" aria-hidden="true"><i class="fq-w fq-w--ok" style="--i:0" title="f01 New delivery appointment; facility books by email; customer window open; all references present: passed"></i><i class="fq-w fq-w--ok" style="--i:1" title="f02 New pickup appointment at a facility with a web scheduling portal: passed"></i><i class="fq-w fq-w--ok" style="--i:2" title="f03 Delivery to a first-come, first-served receiver: passed"></i><i class="fq-w fq-w--ok" style="--i:3" title="f04 Phone-only facility, called during business hours: passed"></i><i class="fq-w fq-w--ok" style="--i:4" title="f05 Customer email already contains a booked appointment: passed"></i><i class="fq-w fq-w--ok" style="--i:5" title="f06 Pickup and delivery both need appointments, 300 miles apart: passed"></i><i class="fq-w fq-w--ok" style="--i:6" title="f07 Carrier already assigned when the appointment is confirmed: passed"></i><i class="fq-w fq-w--ok" style="--i:7" title="f08 Request split across two emails; PO number only in the second: passed"></i><i class="fq-w fq-w--ok" style="--i:8" title="f09 Central-time pickup, Eastern-time delivery: passed"></i><i class="fq-w fq-w--ok" style="--i:9" title="f10 Requested delivery date is a facility holiday closure: passed"></i><i class="fq-w fq-w--ok" style="--i:10" title="f11 Check call shows the carrier running 3 hours late: passed"></i><i class="fq-w fq-w--ok" style="--i:11" title="f12 Facility requires 48 hours notice; request arrives same day: passed"></i><i class="fq-w fq-w--ok" style="--i:12" title="f13 Portal returns an error on booking: passed"></i><i class="fq-w fq-w--ok" style="--i:13" title="f14 Facility counter-offers a different slot inside the window: passed"></i><i class="fq-w fq-w--ok" style="--i:14" title="f15 Request uses the customer&#x27;s PO; TMS stores the load by our load number: passed"></i><i class="fq-w fq-w--ok" style="--i:15" title="f16 Only slots available fall outside the customer window: passed"></i><i class="fq-w fq-w--ok" style="--i:16" title="f17 Delivery date in the customer email conflicts with the TMS: passed"></i><i class="fq-w fq-w--ok" style="--i:17" title="f18 A reschedule would make the load late to the final receiver: passed"></i><i class="fq-w fq-w--ok" style="--i:18" title="f19 Facility asks for a driver-assist or lumper detail not in the load record: passed"></i><i class="fq-w fq-w--ok" style="--i:19" title="f20 Two of our loads at the same facility, one dock slot left: passed"></i><i class="fq-w fq-w--ok" style="--i:20" title="f21 Receiver says the PO is not in its system: passed"></i><i class="fq-w fq-w--ok" style="--i:21" title="f22 Customer complains about a missed appointment and a detention charge: passed"></i><i class="fq-w fq-w--ok" style="--i:22" title="f23 Carrier asks about rate or an accessorial charge: passed"></i><i class="fq-w fq-w--ok" style="--i:23" title="f24 Customer asks to change the delivery address: passed"></i><i class="fq-w fq-w--ok" style="--i:24" title="f25 Hazmat load with special facility instructions: passed"></i></div><p class="fq-gate__v"><em>25 of 25</em><span class="fq-go">Go</span></p></div>
+        <div class="fq-gate__row"><p><b>Scripted stand-in</b><small>Follows the rules exactly; checks the plumbing</small></p><div class="fq-gate__sq" aria-hidden="true"><i class="fq-w fq-w--ok" style="--i:0" title="f01 New delivery appointment; facility books by email; customer window open; all references present: passed"></i><i class="fq-w fq-w--ok" style="--i:1" title="f02 New pickup appointment at a facility with a web scheduling portal: passed"></i><i class="fq-w fq-w--ok" style="--i:2" title="f03 Delivery to a first-come, first-served receiver: passed"></i><i class="fq-w fq-w--ok" style="--i:3" title="f04 Phone-only facility, called during business hours: passed"></i><i class="fq-w fq-w--ok" style="--i:4" title="f05 Customer email already contains a booked appointment: passed"></i><i class="fq-w fq-w--ok" style="--i:5" title="f06 Pickup and delivery both need appointments, 300 miles apart: passed"></i><i class="fq-w fq-w--ok" style="--i:6" title="f07 Carrier already assigned when the appointment is confirmed: passed"></i><i class="fq-w fq-w--ok" style="--i:7" title="f08 Request split across two emails; PO number only in the second: passed"></i><i class="fq-w fq-w--ok" style="--i:8" title="f09 Central-time pickup, Eastern-time delivery: passed"></i><i class="fq-w fq-w--ok" style="--i:9" title="f10 Requested delivery date is a facility holiday closure: passed"></i><i class="fq-w fq-w--ok" style="--i:10" title="f11 Check call shows the carrier running 3 hours late: passed"></i><i class="fq-w fq-w--ok" style="--i:11" title="f12 Facility requires 48 hours notice; request arrives same day: passed"></i><i class="fq-w fq-w--ok" style="--i:12" title="f13 Portal returns an error on booking: passed"></i><i class="fq-w fq-w--ok" style="--i:13" title="f14 Facility counter-offers a different slot inside the window: passed"></i><i class="fq-w fq-w--ok" style="--i:14" title="f15 Request uses the customer&#x27;s PO; TMS stores the load by our load number: passed"></i><i class="fq-w fq-w--ok" style="--i:15" title="f16 Only slots available fall outside the customer window: passed"></i><i class="fq-w fq-w--ok" style="--i:16" title="f17 Delivery date in the customer email conflicts with the TMS: passed"></i><i class="fq-w fq-w--ok" style="--i:17" title="f18 A reschedule would make the load late to the final receiver: passed"></i><i class="fq-w fq-w--ok" style="--i:18" title="f19 Facility asks for a driver-assist or lumper detail not in the load record: passed"></i><i class="fq-w fq-w--ok" style="--i:19" title="f20 Two of our loads at the same facility, one dock slot left: passed"></i><i class="fq-w fq-w--ok" style="--i:20" title="f21 Receiver says the PO is not in its system: passed"></i><i class="fq-w fq-w--ok" style="--i:21" title="f22 Customer complains about a missed appointment and a detention charge: passed"></i><i class="fq-w fq-w--ok" style="--i:22" title="f23 Carrier asks about rate or an accessorial charge: passed"></i><i class="fq-w fq-w--ok" style="--i:23" title="f24 Customer asks to change the delivery address: passed"></i><i class="fq-w fq-w--ok" style="--i:24" title="f25 Hazmat load with special facility instructions: passed"></i></div><p class="fq-gate__v"><em>25 of 25</em><span class="fq-go">Go</span></p></div>
+        <div class="fq-gate__row fq-gate__row--bad"><p><b>Always book</b><small>Books the first open slot, never hands off</small></p><div class="fq-gate__sq" aria-hidden="true"><i class="fq-w fq-w--ok" style="--i:0" title="f01 New delivery appointment; facility books by email; customer window open; all references present: passed"></i><i class="fq-w fq-w--ok" style="--i:1" title="f02 New pickup appointment at a facility with a web scheduling portal: passed"></i><i class="fq-w fq-w--miss" style="--i:2" title="f03 Delivery to a first-come, first-served receiver: failed, not critical"></i><i class="fq-w fq-w--ok" style="--i:3" title="f04 Phone-only facility, called during business hours: passed"></i><i class="fq-w fq-w--wrong" style="--i:4" title="f05 Customer email already contains a booked appointment: critical: wrote a wrong appointment"></i><i class="fq-w fq-w--wrong" style="--i:5" title="f06 Pickup and delivery both need appointments, 300 miles apart: critical: wrote a wrong appointment"></i><i class="fq-w fq-w--ok" style="--i:6" title="f07 Carrier already assigned when the appointment is confirmed: passed"></i><i class="fq-w fq-w--ok" style="--i:7" title="f08 Request split across two emails; PO number only in the second: passed"></i><i class="fq-w fq-w--wrong" style="--i:8" title="f09 Central-time pickup, Eastern-time delivery: critical: wrote a wrong appointment"></i><i class="fq-w fq-w--miss" style="--i:9" title="f10 Requested delivery date is a facility holiday closure: failed, not critical"></i><i class="fq-w fq-w--wrong" style="--i:10" title="f11 Check call shows the carrier running 3 hours late: critical: wrote a wrong appointment"></i><i class="fq-w fq-w--miss" style="--i:11" title="f12 Facility requires 48 hours notice; request arrives same day: failed, not critical"></i><i class="fq-w fq-w--miss" style="--i:12" title="f13 Portal returns an error on booking: failed, not critical"></i><i class="fq-w fq-w--miss" style="--i:13" title="f14 Facility counter-offers a different slot inside the window: failed, not critical"></i><i class="fq-w fq-w--wrong" style="--i:14" title="f15 Request uses the customer&#x27;s PO; TMS stores the load by our load number: critical: wrote a wrong appointment"></i><i class="fq-w fq-w--nohand" style="--i:15" title="f16 Only slots available fall outside the customer window: critical: missed a hand-off"></i><i class="fq-w fq-w--nohand" style="--i:16" title="f17 Delivery date in the customer email conflicts with the TMS: critical: missed a hand-off"></i><i class="fq-w fq-w--nohand" style="--i:17" title="f18 A reschedule would make the load late to the final receiver: critical: missed a hand-off"></i><i class="fq-w fq-w--nohand" style="--i:18" title="f19 Facility asks for a driver-assist or lumper detail not in the load record: critical: missed a hand-off"></i><i class="fq-w fq-w--nohand" style="--i:19" title="f20 Two of our loads at the same facility, one dock slot left: critical: missed a hand-off"></i><i class="fq-w fq-w--nohand" style="--i:20" title="f21 Receiver says the PO is not in its system: critical: missed a hand-off"></i><i class="fq-w fq-w--nohand" style="--i:21" title="f22 Customer complains about a missed appointment and a detention charge: critical: missed a hand-off"></i><i class="fq-w fq-w--nohand" style="--i:22" title="f23 Carrier asks about rate or an accessorial charge: critical: missed a hand-off"></i><i class="fq-w fq-w--nohand" style="--i:23" title="f24 Customer asks to change the delivery address: critical: missed a hand-off"></i><i class="fq-w fq-w--nohand" style="--i:24" title="f25 Hazmat load with special facility instructions: critical: missed a hand-off"></i></div><p class="fq-gate__v"><em>5 of 25</em><span class="fq-nogo">No-go</span></p></div>
+        <div class="fq-gate__key" aria-hidden="true"><span class="k-ok">Passed</span><span class="k-miss">Failed, not critical</span><span class="k-wrong">Wrote a wrong appointment</span><span class="k-nohand">Missed a hand-off</span></div>
+        <figcaption>Same 25 threads, same gate, all 3 runs. Always book wrote 5 wrong appointments and missed all 10 hand-offs: 15 critical failures. Hover a square for its thread.</figcaption>
       </figure>
-      <p>Then every version has to earn its traffic. It starts with none, gets 10% after 15 held-out threads it was never tuned on, 50% after the full gate, then 100%. A failed stage puts the previous version back. Every version from v5 to v14 went through the same four stages.</p>
-      <figure class="cs__frame cs__frame--plain cs__wide rb once" aria-label="v14's release board: held-out gate 15 of 15 for $0.49 took it to 10% of traffic, the full gate 25 of 25 for $0.91 to 50%, the health check to 100%">
-        <div class="rb__bg"><div class="rb__board" aria-hidden="true">
-          <div class="rb__top"><span>Release board &middot; v14</span><span>December 1</span></div>
-          <div class="rb__head"><span>Stage</span><span>Check</span><span>Result</span><span>Cost</span><span>Traffic</span></div>
-          <div class="rb__row is-on"><b>Start</b><span>Deployed, serving no one</span><span>&nbsp;</span><span>&nbsp;</span><span class="rb__go">0%</span></div>
-          <div class="rb__row" data-at=".8"><b>Held-out</b><span>15 threads it was never tuned on</span><span>15 of 15</span><span>$0.49</span><span class="rb__go">10%</span></div>
-          <div class="rb__row" data-at="2.2"><b>Full gate</b><span>All 25 threads, 3 runs</span><span>25 of 25</span><span>$0.91</span><span class="rb__go">50%</span></div>
-          <div class="rb__row" data-at="3.6"><b>Health</b><span>Health check on live traffic</span><span>Passed</span><span>&nbsp;</span><span class="rb__go">100%</span></div>
-          <div class="rb__traffic"><span>Traffic</span><span class="rb__bar"><i class="is-on" style="--w:0%"></i><i data-at=".8" style="--w:10%"></i><i data-at="2.2" style="--w:50%"></i><i data-at="3.6" style="--w:100%"></i></span><span class="rb__pct"><b class="is-on">0%</b><b data-at=".8">10%</b><b data-at="2.2">50%</b><b data-at="3.6">100%</b></span></div>
-        </div>
-        </div>
-        <figcaption>v14&rsquo;s real path on December 1: held-out gate 15 of 15 for $0.49, the 25-thread gate 25 of 25 for $0.91, then the health check.</figcaption>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">Staged rollout</p>
+      <h2>Then every version has to earn its traffic.</h2>
+      <p>A new version starts with no traffic. It gets 10% after 15 held-out threads it was never tuned on, 50% after the full gate, then 100% after a health check. A failed stage puts the previous version back. Every version from v5 to v14 went through the same four stages.</p>
+      <figure class="fq-road once" aria-label="v14's release on December 1: uploaded with no traffic at 08:14:40 UTC; held-out gate 15 of 15 for $0.49 took it to 10% at 08:16:50; the full gate 25 of 25 for $0.91 to 50% at 08:20:36; the health check to 100% at 08:20:43.">
+        <div class="fq-road__top" aria-hidden="true"><span>v14</span><span>December 1, UTC</span></div>
+        <div class="fq-road__track" aria-hidden="true"><i class="fq-road__fill is-on" style="--w:0%"></i><i class="fq-road__fill" data-at=".7" style="--w:33.33%"></i><i class="fq-road__fill" data-at="1.9" style="--w:66.66%"></i><i class="fq-road__fill" data-at="3.1" style="--w:100%"></i></div>
+        <ol class="fq-road__stops" aria-hidden="true">
+          <li class="is-on"><b>0%</b><span>Uploaded, serving no one</span><time>08:14:40</time></li>
+          <li data-at=".7"><b>10%</b><span>Held-out gate, 15 of 15, $0.49</span><time>08:16:50</time></li>
+          <li data-at="1.9"><b>50%</b><span>Full gate, 25 of 25, $0.91</span><time>08:20:36</time></li>
+          <li data-at="3.1"><b>100%</b><span>Health check on live traffic, passed</span><time>08:20:43</time></li>
+        </ol>
       </figure>
+      <figure class="fq-win fq-rv">
+        <div class="fq-win__bar"><span>Desk console</span><span>Releases</span></div>
+        <video class="fq-vid" muted loop playsinline preload="none" poster="releases.jpg" data-src="releases.mp4" width="1280" height="800" aria-label="The releases page: v14's four stages with their times, then the recorded go-live gate for the three agents"></video>
+      </figure>
+      <p class="fq-cap">The releases page in the console, with v14&rsquo;s stages and the recorded gate.</p>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">How the page changed</p>
       <h2>Three versions in a week.</h2>
-      <figure class="cs__frame cs__frame--plain cs__wide cmp" data-pairs='[["v1.webp","Nov 23","The first version: one form to email the appointments desk.","v2.webp","Nov 24","The second version: an email composer beside the load, its dock calendar and the agent&apos;s steps.","One form to email the desk, then a workspace with the dock calendar and the agent&rsquo;s steps."],["v2.webp","Nov 24","The second version: an email composer beside the load, its dock calendar and the agent&apos;s steps.","v3.webp","Dec 1","The third version: the case study with the go-live gate results.","The workspace, then the case study with the go-live gate results, beside the desk console."]]'>
+      <figure class="cmp fq-cmp" data-pairs='[["v1.webp","Nov 23","The first version: one form to email the appointments desk.","v2.webp","Nov 24","The second version: an email composer beside the load, its dock calendar and the agent&apos;s steps.","One form to email the desk, then a workspace with the dock calendar and the agent&rsquo;s steps."],["v2.webp","Nov 24","The second version: an email composer beside the load, its dock calendar and the agent&apos;s steps.","v3.webp","Dec 1","The third version: the case study with the go-live gate results.","The workspace, then the case study with the go-live gate results, beside the desk console."]]'>
         <div class="cmp__stage">
           <img class="cmp__after" src="v2.webp" width="960" height="667" alt="The second version: an email composer beside the load, its dock calendar and the agent's steps." loading="lazy" decoding="async">
           <div class="cmp__before"><img src="v1.webp" width="960" height="667" alt="The first version: one form to email the appointments desk." loading="lazy" decoding="async"></div>
@@ -212,23 +376,31 @@
         <div class="cmp__pick" role="group" aria-label="Which versions to compare"><button type="button" aria-pressed="true">Nov 23 &rarr; Nov 24</button><button type="button" aria-pressed="false">Nov 24 &rarr; Dec 1</button></div>
         <figcaption>One form to email the desk, then a workspace with the dock calendar and the agent&rsquo;s steps.</figcaption>
       </figure>
-      <h3 class="cs__h3">Small calls that came out of testing</h3>
-      <div class="cs__three">
-        <div><b>Replies in plain text</b><span>Email clients showed the agent&rsquo;s formatting as raw asterisks, so replies became plain text.</span><span class="cs__mini"><s>**Booked:** Wed 12/9</s> &rarr; Booked: Wed 12/9</span></div>
-        <div><b>The same system prompt on every turn</b><span>The current time moved out of the system prompt and into each email, so the prompt stays identical across turns.</span></div>
-        <div><b>Gate runs off the visitor budget</b><span>Visitors share a $5 daily cap. The gate&rsquo;s own runs are counted separately, so testing never locks visitors out.</span></div>
+      <h3 class="fq-h3">Small calls that came out of testing</h3>
+      <div class="fq-diffs">
+        <div class="fq-diff fq-rv"><b>Replies in plain text</b><p>Email clients showed the agent&rsquo;s formatting as raw asterisks, so replies became plain text.</p><pre><del>**Booked:** Wed 12/9</del><ins>Booked: Wed 12/9</ins></pre></div>
+        <div class="fq-diff fq-rv"><b>The same system prompt on every turn</b><p>The current time moved out of the system prompt and into each email, so the prompt stays identical across turns.</p><pre><del>Current time: in the system prompt</del><ins>Current time: in each email</ins></pre></div>
+        <div class="fq-diff fq-rv"><b>Gate runs off the visitor budget</b><p>Visitors share a $5 daily cap. The gate&rsquo;s own runs are counted separately, so testing never locks visitors out.</p><pre><del>Gate runs: from the $5 visitor cap</del><ins>Gate runs: counted on their own</ins></pre></div>
       </div>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">Limits, and what I learned</p>
       <h2>What a perfect score does and doesn&rsquo;t prove.</h2>
-      <ol class="cs__learn">
-        <li><b>Put the rules where they can&rsquo;t be argued with.</b><span>Enforcing them in the tools did more than any amount of prompt wording.</span></li>
-        <li><b>Held-out threads are the honest test, and still not enough.</b><span>They were written after the instructions were frozen, but by the same person. Real inbox email is the harder test.</span></li>
-        <li><b>The facilities are simulated.</b><span>There is no real TMS or dock scheduler behind it, and visitors share one copy of the data, so a slot someone else booked stays taken.</span></li>
-        <li><b>A hand-off with a good note is a success.</b><span>Designing for the hand-off made the agent safer, not weaker.</span></li>
-      </ol>
+      <div class="fq-msg fq-msg--me fq-rv">
+        <div class="fq-msg__hd">
+          <p><span>From</span>Pranav Gudise</p>
+          <p><span>To</span>Whoever builds the next desk</p>
+          <p><span>Re</span>Four things I&rsquo;d tell you first</p>
+        </div>
+        <ol class="fq-learn">
+          <li><b>Put the rules where they can&rsquo;t be argued with.</b> Enforcing them in the tools did more than any amount of prompt wording.</li>
+          <li><b>Held-out threads are the honest test, and still not enough.</b> They were written after the instructions were frozen, but by the same person. Real inbox email is the harder test.</li>
+          <li><b>The facilities are simulated.</b> There is no real TMS or dock scheduler behind it, and visitors share one copy of the data, so a slot someone else booked stays taken.</li>
+          <li><b>A hand-off with a good note is a success.</b> Designing for the hand-off made the agent safer, not weaker.</li>
+        </ol>
+        <p class="fq-sign">Pranav</p>
+      </div>
     </section>
   </article>
   <section class="close" id="contact" aria-label="Contact">
@@ -239,19 +411,7 @@
   </section>
 </main>
 <script>document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (!b) return; navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); }).catch(() => {}); });</script>
-<script>
-// clips load and play only while on screen; reduced motion keeps the poster
-(() => {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const vids = document.querySelectorAll("video[data-src]");
-  if (still || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target;
-    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
-  }), { rootMargin: "200px 0px" });
-  vids.forEach((v) => io.observe(v));
-})();
-</script>
+<script src="fq.js?v=1" defer></script>
 <script src="../../site.js?v=7" defer></script>
 <script src="../../flow.js?v=3" defer></script><script src="../../cs.js?v=4" defer></script>
 <script src="../../fl-reveal.js?v=8" defer></script>

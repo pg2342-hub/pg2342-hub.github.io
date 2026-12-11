@@ -21,7 +21,8 @@
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../site2.css?v=31">
+<link rel="stylesheet" href="../../site2.css?v=36">
+<link rel="stylesheet" href="cs.css?v=1">
 
 
 <style>@view-transition { navigation: auto; }</style>
@@ -39,118 +40,298 @@
     </div>
   </div>
 </header>
-<main id="main" class="cs">
+<main id="main" class="cs cs--pcd">
   <div class="cs__cover ft__pic ft__pic--pcd flow">
-
-            <div class="mo mo--label" data-mo="10.6" data-still="10" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="10.6">
-                <div class="lb">
-                  <div class="lb__tag">
-                    <p class="lb__h">Ingredients</p>
-                    <p class="lb__txt">Albacore <mark class="lb__hit" data-at="1.5">tuna</mark>, water, sea salt.</p>
-                    <p class="lb__contains">Contains: <mark class="lb__hit" data-at="2.1">fish</mark></p>
-                    <i class="lb__scan" data-at=".4"></i>
+    <p class="pcd-sr">Animation: a tuna label is read and the word tuna is marked as fish; the store listing for the same tuna shows no allergen tag; the flag goes to a person in the review queue, who approves it; the listing now carries a fish tag.</p>
+            <div class="mo mo--obj pc2" data-mo="14.4" data-still="13.6" aria-hidden="true">
+              <div class="mo__scene pc2__s pc2__s--a" data-from="0" data-to="3.9">
+                <div class="pc2__panel pc2__panel--label">
+                  <p class="pc2__k">The label &middot; as the supplier sent it</p>
+                  <p class="pc2__h">Ingredients</p>
+                  <div class="pc2__txtwrap">
+                    <p class="pc2__txt">Albacore <mark class="pc2__hit" data-at="1.5">tuna</mark>, water, sea&nbsp;salt.</p>
+                    <i class="pc2__scan" data-at=".35"></i>
                   </div>
-                  <div class="lb__list" data-at="3.2">
-                    <p class="mo__k">Store listing</p>
-                    <p class="lb__name">Wild Caught Albacore Tuna</p>
-                    <div class="lb__row"><span>Allergen tags</span><span class="lb__chips"><em class="lb__none">none</em><b class="lb__chip lb__chip--p" data-at="4.6">fish?</b><b class="lb__chip lb__chip--ok" data-at="8.2">fish &#10003;</b></span></div>
-                    <p class="lb__why mo__in" data-at="5.4">The label declares fish. The listing names the tuna but carries no tag.</p>
-                    <p class="lb__who mo__in" data-at="8.6">Approved by a reviewer</p>
+                  <div class="pc2__foot">
+                    <p class="pc2__call" data-at="2.2"><b>Tuna</b> is fish, a major allergen</p>
+                    <span class="pc2__bc"><svg viewBox="0 0 90 30" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="1" height="30"/><rect x="2" width="2" height="30"/><rect x="5" width="1" height="30"/><rect x="9" width="1" height="30"/><rect x="12" width="2" height="30"/><rect x="15" width="2" height="30"/><rect x="18" width="1" height="30"/><rect x="20" width="2" height="30"/><rect x="24" width="1" height="30"/><rect x="26" width="1" height="30"/><rect x="30" width="2" height="30"/><rect x="33" width="2" height="30"/><rect x="36" width="1" height="30"/><rect x="40" width="1" height="30"/><rect x="44" width="2" height="30"/><rect x="48" width="1" height="30"/><rect x="50" width="1" height="30"/><rect x="54" width="1" height="30"/><rect x="57" width="2" height="30"/><rect x="60" width="2" height="30"/><rect x="63" width="2" height="30"/><rect x="67" width="2" height="30"/><rect x="70" width="1" height="30"/><rect x="74" width="2" height="30"/><rect x="77" width="1" height="30"/><rect x="79" width="2" height="30"/><rect x="82" width="2" height="30"/><rect x="85" width="2" height="30"/><rect x="88" width="2" height="30"/></svg><small>00719283920195</small></span>
                   </div>
                 </div>
               </div>
+              <div class="mo__scene pc2__s pc2__s--b" data-from="3.9" data-to="7.7">
+                <div class="pc2__panel">
+                  <p class="pc2__k">The store listing</p>
+                  <p class="pc2__name">Wild Caught Albacore Tuna</p>
+                  <div class="pc2__row"><span>Ingredients</span><b>Albacore tuna, water, sea salt <i class="pc2__ok">&#10003;</i></b></div>
+                  <div class="pc2__row pc2__row--bad" data-at="4.7"><span>Allergens</span><b><s>none</s></b></div>
+                  <p class="pc2__call pc2__call--bad" data-at="5.5">Names the tuna. Tags no allergen.</p>
+                </div>
+              </div>
+              <div class="mo__scene pc2__s pc2__s--c" data-from="7.7" data-to="11.3">
+                <div class="pc2__panel pc2__panel--q">
+                  <p class="pc2__k">Review queue &middot; to a person</p>
+                  <p class="pc2__case">Tag missing &middot; Fish</p>
+                  <p class="pc2__why">The label declares fish. The listing names the same tuna, but its allergen tags are empty.</p>
+                  <div class="pc2__act"><b class="pc2__btn">Dismiss</b><b class="pc2__btn pc2__btn--go" data-at="9.75"><span>Approve</span><span>Approved</span></b></div>
+                  <svg class="pc2__cur" data-at="8.6" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1.5v16.2l4.3-4.1 2.9 6.6 2.7-1.2-2.9-6.5h6z"/></svg>
+                </div>
+              </div>
+              <div class="mo__scene pc2__s pc2__s--d" data-from="11.3" data-to="14.4">
+                <div class="pc2__panel">
+                  <p class="pc2__k">The store listing</p>
+                  <p class="pc2__name">Wild Caught Albacore Tuna</p>
+                  <div class="pc2__row"><span>Ingredients</span><b>Albacore tuna, water, sea salt <i class="pc2__ok">&#10003;</i></b></div>
+                  <div class="pc2__row pc2__row--fix"><span>Allergens</span><b><em class="pc2__tag" data-at="11.7">Fish</em></b></div>
+                  <p class="pc2__stamp" data-at="12.3">Approved by a person</p>
+                </div>
+              </div>
             </div>
-            </div>
+  </div>
 
   <article class="cs__col">
     <p class="cs__k">Case study</p>
     <h1>Where AI pays off on a grocery content desk, and where it doesn&rsquo;t</h1>
     <div class="cs__cta"><a class="op__btn" href="../../product-content-desk/">Open the review queue</a><span>207 real items. Your decisions stay in your browser.</span></div>
-    <dl class="cs__meta">
+    <dl class="cs__meta pcd-meta">
       <div><dt>Role</dt><dd>Diagnostic, product and engineering, solo</dd></div>
       <div><dt>Data</dt><dd>USDA FoodData Central, Open Food Facts</dd></div>
       <div><dt>Built with</dt><dd>Python, DuckDB, Claude Haiku 5.5 and Opus 5.5</dd></div>
       <div><dt>Links</dt><dd><a href="../../product-content-desk/">Live demo</a> &middot; <a href="https://github.com/pg2342-hub/product-content-desk/blob/main/docs/diagnostic.md">The diagnostic</a> &middot; <a href="https://github.com/pg2342-hub/product-content-desk">Code</a></dd></div>
     </dl>
 
-    <section class="cs__sec cs__intro">
+    <section class="cs__sec cs__intro pcd-intro">
       <p class="cs__lede">Ask where AI helps a grocery store&rsquo;s content desk, the team turning supplier data into the product pages shoppers read, and the usual answer is &ldquo;everywhere&rdquo;. I ran the diagnostic I&rsquo;d run on day one of an engagement, on public data, to get a real answer. Most of it turned out not to be AI.</p>
     </section>
 
-    <section class="cs__sec">
+    <section class="cs__sec pcd-sec">
+      <p class="cs__k">The listings</p>
+      <h2>Read it like the panel on the box.</h2>
+      <div class="pcd-nfrow">
+        <figure class="pcd-nf pcd-r" aria-labelledby="pcd-nf-cap">
+          <div class="pcd-nf__p">
+            <p class="pcd-nf__t">Listing Facts</p>
+            <p class="pcd-nf__sv">63,934 listings, each matched to its supplier&rsquo;s record on the barcode</p>
+            <p class="pcd-nf__ss"><b>Serving size</b><b>1 listing</b></p>
+            <p class="pcd-nf__ap"><span>Amount per listing</span></p>
+            <p class="pcd-nf__cal"><b>No ingredients</b><b><span data-n="71">71</span>%</b></p>
+            <p class="pcd-nf__dv">% of listings</p>
+            <p class="pcd-nf__r"><b>Category missing</b><span><span data-n="73">73</span>%</span></p>
+            <p class="pcd-nf__r"><b>Quantity missing</b><span><span data-n="72">72</span>%</span></p>
+            <p class="pcd-nf__r"><b>Brand missing</b><span><span data-n="38">38</span>%</span></p>
+            <p class="pcd-nf__r"><b>Older than the supplier&rsquo;s latest change</b><span><span data-n="22">22</span>%</span></p>
+            <p class="pcd-nf__r pcd-nf__r--end"><b>Missing a major allergen*</b><span>about <span data-n="7">7</span>%</span></p>
+            <p class="pcd-nf__r pcd-nf__r--big"><b>No supplier record at all&dagger;</b><span><span data-n="62">62</span>%</span></p>
+            <p class="pcd-nf__fn">* Of the 18,351 listings with ingredients on both sides, estimated from a hand check of 100 flags (likely 5.8% to 8.9%). &dagger; Of all 959,761 US listings, not just the matched ones.</p>
+          </div>
+          <figcaption id="pcd-nf-cap">What a public grocery catalogue is missing, against what its suppliers sent. Supplier: USDA Branded Foods. Listings: Open Food Facts.</figcaption>
+        </figure>
+        <div class="pcd-nfside">
+          <p>I paired two public sources that stand in for the two sides of a content desk. USDA&rsquo;s Branded Foods records are labels brand owners submit through the industry&rsquo;s data networks: the supplier feed. Open Food Facts is a public catalogue of the same products, built from shoppers&rsquo; scans: the listings.</p>
+          <p>The supplier sent ingredients for every one of these products. Seven in ten listings show none. That isn&rsquo;t a reading problem. Nothing has to be inferred; it has to be carried across.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs__sec pcd-sec">
       <p class="cs__k">The answer</p>
       <h2>Six opportunities. Two need AI.</h2>
-      <ol class="cs__verdicts">
-        <li><b>Fill empty listings from the supplier&rsquo;s feed</b><span>71% of listings have no ingredients, though the supplier sent them for every product.</span><em class="cs__v-rules">Plain rules</em></li>
-        <li><b>Re-check a listing when the supplier&rsquo;s record changes</b><span>22% were last edited before the supplier&rsquo;s latest change.</span><em class="cs__v-rules">Plain rules</em></li>
-        <li><b>Screen allergens</b><span>About 7% of listings show incomplete allergen information. A careful rules file catches it: 46 of 50 flags real.</span><em class="cs__v-rules">Plain rules</em></li>
-        <li><b>Explain each allergen flag to a reviewer</b><span>One sentence per flag, at under 4 hundredths of a cent each. A person still decides.</span><em class="cs__v-ai">AI</em></li>
-        <li><b>Read the label when there&rsquo;s no supplier record</b><span>62% of US listings have none. Claude Haiku 5.5 read 107 test labels and lost no allergen.</span><em class="cs__v-ai">AI</em></li>
-        <li><b>Map the supplier&rsquo;s categories to the store&rsquo;s</b><span>218 categories against thousands of tags: map each category once, not each product.</span><em class="cs__v-later">Later</em></li>
+      <ol class="pcd-ops pcd-r">
+        <li><i>1</i><div><b>Fill empty listings from the supplier&rsquo;s feed</b><span>71% of listings have no ingredients, though the supplier sent them for every product.</span></div><em class="pcd-v">Plain rules</em></li>
+        <li><i>2</i><div><b>Re-check a listing when the supplier&rsquo;s record changes</b><span>22% were last edited before the supplier&rsquo;s latest change.</span></div><em class="pcd-v">Plain rules</em></li>
+        <li><i>3</i><div><b>Screen allergens</b><span>About 7% of listings show incomplete allergen information. A careful rules file catches it: 46 of 50 flags real.</span></div><em class="pcd-v">Plain rules</em></li>
+        <li><i>4</i><div><b>Explain each allergen flag to a reviewer</b><span>One sentence per flag, at under 4 hundredths of a cent each. A person still decides.</span></div><em class="pcd-v pcd-v--ai">AI</em></li>
+        <li><i>5</i><div><b>Read the label when there&rsquo;s no supplier record</b><span>62% of US listings have none. Claude Haiku 5.5 read 107 test labels and lost no allergen.</span></div><em class="pcd-v pcd-v--ai">AI</em></li>
+        <li><i>6</i><div><b>Map the supplier&rsquo;s categories to the store&rsquo;s</b><span>218 categories against thousands of tags: map each category once, not each product.</span></div><em class="pcd-v pcd-v--later">Later</em></li>
       </ol>
+      <p class="pcd-contains"><b>Contains:</b> three rules jobs, two AI jobs, one for later.</p>
       <p>That&rsquo;s the recommendation in one list. Below is how I got there, including what I got wrong.</p>
     </section>
 
-    <section class="cs__sec">
-      <p class="cs__k">How I got there</p>
-      <ol class="cs__log">
-        <li>
-          <span class="cs__log-k">01 &middot; Join the two sides</span>
-          <h3>A supplier feed and a public catalogue, matched on the barcode.</h3>
-          <p>USDA&rsquo;s Branded Foods records are labels brand owners submit through the industry&rsquo;s data networks. Open Food Facts is a public catalogue of the same products, built from shoppers&rsquo; scans. After dropping listings that had been copied from USDA, 63,934 products remained where the two sides were built separately.</p>
-          <figure class="cs__frame cs__frame--plain cs__split">
-            <div class="cs__splitbar" role="img" aria-label="959,761 US listings: 363,590 have a supplier record, 596,171 do not">
-              <div style="flex: 363590"><b>363,590</b><span>With a supplier record</span></div>
-              <div style="flex: 596171"><b>596,171</b><span>No supplier record</span></div>
-            </div>
-            <figcaption>Every US listing in Open Food Facts, to scale. That split became the plan: copy and check on the left, read the label on the right.</figcaption>
-          </figure>
-        </li>
-        <li>
-          <span class="cs__log-k">02 &middot; Hand-check 100 flags</span>
-          <h3>Half of the &ldquo;allergen gaps&rdquo; were cocoa butter.</h3>
-          <p>A keyword check found 2,878 products where the supplier names an allergen the listing doesn&rsquo;t tag. I read 100 of them by hand: 47 were real. The rest were cocoa butter, cream of tartar, oat milk and refined soybean oil, which US labelling rules leave out.</p>
-        </li>
-        <li class="cs__log-x">
-          <span class="cs__log-k">03 &middot; Get it wrong, then catch it</span>
-          <h3>My own first pass missed 3 of the 100.</h3>
-          <p>I had judged each product by the first matching word. Two had soy lecithin further down the list. It&rsquo;s exactly the mistake a hurried reviewer makes, and it&rsquo;s why the queue checks every mention, not the first.</p>
-        </li>
-        <li>
-          <span class="cs__log-k">04 &middot; Write rules, test them on fresh products</span>
-          <h3>Rules that know the look-alikes beat the keywords two to one.</h3>
-          <p>I wrote a rules file against those 100, then tested it on 50 products it had never seen. Allergen screening, the obvious AI job, is a rules job the food safety lead can read and own.</p>
-          <div class="cs__bars cs__bars--even">
-            <div class="cs__bar cs__bar--bad"><b>Naive keywords</b><span class="cs__barline"><s style="width: 47%"></s></span><em>47%</em><span class="cs__chip cs__chip--bad">Noise</span><small>Of 100 flags, 47 real.</small></div>
-            <div class="cs__bar"><b>Careful rules</b><span class="cs__barline"><s style="width: 92%"></s></span><em>92%</em><span class="cs__chip cs__chip--ok">Held out</span><small>Of 50 fresh flags, 46 real.</small></div>
-          </div>
-        </li>
-        <li>
-          <span class="cs__log-k">05 &middot; Give the model the narrow job</span>
-          <h3>Haiku explains each flag, and is never allowed to dismiss one alone.</h3>
-          <p>Its first prompt dismissed 3 real gaps: it believed lactose doesn&rsquo;t declare milk and soy lecithin is exempt. With those facts stated and a rule to never dismiss when unsure, it dismissed 1, at the cost of more false alarms for the reviewer. It also found something I hadn&rsquo;t looked for: about seven barcodes where the supplier&rsquo;s record and the listing are different products, a pizza against a peanut butter bread.</p>
-          <figure class="cs__frame cs__frame--plain"><img src="queue.webp" width="1080" height="731" alt="The review queue: a tuna listing that names albacore tuna but has no fish tag, with the supplier's text, the listing's text, the reason, and Approve or Dismiss." loading="lazy" decoding="async"><figcaption>The review queue: both texts side by side, the allergen marked, Haiku&rsquo;s reason, and a person&rsquo;s decision.</figcaption></figure>
-        </li>
-        <li>
-          <span class="cs__log-k">06 &middot; Test the one job only AI can do</span>
-          <h3>107 labels, two models, no allergen lost.</h3>
-          <p>For listings with no supplier record, I had Claude Opus 5.5 and Claude Haiku 5.5 read every English label in a public set where a person had marked the ingredient list. Neither lost an allergen; the one apparent miss was the marked list reading &ldquo;soybean oil&rdquo; as &ldquo;SOYBEAN OSALT&rdquo;. Both caught the same seven allergen statements the marking had skipped. Haiku did it for 0.08 cents a label, about 3% of Opus&rsquo;s cost. The models also showed my rules counting &ldquo;may be present&rdquo; warnings as ingredients, now fixed.</p>
-          <figure class="cs__frame cs__frame--plain"><img src="photo.webp" width="1080" height="737" alt="A label photo beside Claude Haiku's reading of its ingredient list, with the allergens marked." loading="lazy" decoding="async"><figcaption>A partly unreadable label: Haiku marks what it can&rsquo;t read instead of guessing.</figcaption></figure>
-        </li>
-      </ol>
+    <section class="cs__sec pcd-sec">
+      <p class="cs__k">01 &middot; Join the two sides</p>
+      <h2>A supplier feed and a public catalogue, matched on the barcode.</h2>
+      <p>Most listings that matched a supplier record had been copied from USDA at some point, so they weren&rsquo;t really a second opinion. After dropping those, 63,934 products remained where the two sides were built separately. The bigger surprise was the other side of the split.</p>
+      <figure class="pcd-split pcd-r">
+        <div class="pcd-split__bar" role="img" aria-label="959,761 US listings: 363,590 have a supplier record, 596,171 do not">
+          <div style="--w: 37.88%"><b>363,590</b></div>
+          <div style="--w: 62.12%"><b>596,171</b></div>
+        </div>
+        <div class="pcd-split__k"><p style="--w: 37.88%"><b>With a supplier record</b>Copy the fields across and check them. Rules.</p><p style="--w: 62.12%"><b>No supplier record</b>Someone has to read the label. This is the AI job.</p></div>
+        <figcaption>Every US listing in Open Food Facts, to scale.</figcaption>
+      </figure>
     </section>
 
-    <section class="cs__sec">
-      <p class="cs__k">What I&rsquo;d tell the client</p>
-      <div class="cs__memo">
-        <dl><dt>To</dt><dd>Head of the content desk</dd><dt>Re</dt><dd>Where to start with AI</dd></dl>
+    <section class="cs__sec pcd-sec">
+      <p class="cs__k">02 &middot; Hand-check 100 flags</p>
+      <h2>Half of the &ldquo;allergen gaps&rdquo; were cocoa butter.</h2>
+      <p>A keyword check found 2,878 products where the supplier names an allergen the listing doesn&rsquo;t tag. I read 100 of them by hand, drawn at random. 47 were real. The rest were look-alikes that US labelling rules leave out.</p>
+      <figure class="pcd-hc pcd-r" data-hc>
+        <div class="pcd-g" role="img" aria-label="100 flags: 19 where the listing names the allergen but has no tag, 28 where the listing's ingredient text is incomplete, 50 false alarms, 3 unclear.">
+          <i class="pcd-g__c pcd-g__c--t" style="--i:0"></i><i class="pcd-g__c pcd-g__c--t" style="--i:1"></i><i class="pcd-g__c pcd-g__c--t" style="--i:2"></i><i class="pcd-g__c pcd-g__c--t" style="--i:3"></i><i class="pcd-g__c pcd-g__c--t" style="--i:4"></i><i class="pcd-g__c pcd-g__c--t" style="--i:5"></i><i class="pcd-g__c pcd-g__c--t" style="--i:6"></i><i class="pcd-g__c pcd-g__c--t" style="--i:7"></i><i class="pcd-g__c pcd-g__c--t" style="--i:8"></i><i class="pcd-g__c pcd-g__c--t" style="--i:9"></i><i class="pcd-g__c pcd-g__c--t" style="--i:10"></i><i class="pcd-g__c pcd-g__c--t" style="--i:11"></i><i class="pcd-g__c pcd-g__c--t" style="--i:12"></i><i class="pcd-g__c pcd-g__c--t" style="--i:13"></i><i class="pcd-g__c pcd-g__c--t" style="--i:14"></i><i class="pcd-g__c pcd-g__c--t" style="--i:15"></i><i class="pcd-g__c pcd-g__c--t" style="--i:16"></i><i class="pcd-g__c pcd-g__c--t" style="--i:17"></i><i class="pcd-g__c pcd-g__c--t" style="--i:18"></i><i class="pcd-g__c pcd-g__c--x" style="--i:19"></i><i class="pcd-g__c pcd-g__c--x" style="--i:20"></i><i class="pcd-g__c pcd-g__c--x" style="--i:21"></i><i class="pcd-g__c pcd-g__c--x" style="--i:22"></i><i class="pcd-g__c pcd-g__c--x" style="--i:23"></i><i class="pcd-g__c pcd-g__c--x" style="--i:24"></i><i class="pcd-g__c pcd-g__c--x" style="--i:25"></i><i class="pcd-g__c pcd-g__c--x" style="--i:26"></i><i class="pcd-g__c pcd-g__c--x" style="--i:27"></i><i class="pcd-g__c pcd-g__c--x" style="--i:28"></i><i class="pcd-g__c pcd-g__c--x" style="--i:29"></i><i class="pcd-g__c pcd-g__c--x" style="--i:30"></i><i class="pcd-g__c pcd-g__c--x" style="--i:31"></i><i class="pcd-g__c pcd-g__c--x" style="--i:32"></i><i class="pcd-g__c pcd-g__c--x" style="--i:33"></i><i class="pcd-g__c pcd-g__c--x" style="--i:34"></i><i class="pcd-g__c pcd-g__c--x" style="--i:35"></i><i class="pcd-g__c pcd-g__c--x" style="--i:36"></i><i class="pcd-g__c pcd-g__c--x" style="--i:37"></i><i class="pcd-g__c pcd-g__c--x" style="--i:38"></i><i class="pcd-g__c pcd-g__c--x" style="--i:39"></i><i class="pcd-g__c pcd-g__c--x" style="--i:40"></i><i class="pcd-g__c pcd-g__c--x" style="--i:41"></i><i class="pcd-g__c pcd-g__c--x" style="--i:42"></i><i class="pcd-g__c pcd-g__c--x" style="--i:43"></i><i class="pcd-g__c pcd-g__c--x" style="--i:44"></i><i class="pcd-g__c pcd-g__c--x" style="--i:45"></i><i class="pcd-g__c pcd-g__c--x" style="--i:46"></i><i class="pcd-g__c pcd-g__c--f" style="--i:47"></i><i class="pcd-g__c pcd-g__c--f" style="--i:48"></i><i class="pcd-g__c pcd-g__c--f" style="--i:49"></i><i class="pcd-g__c pcd-g__c--f" style="--i:50"></i><i class="pcd-g__c pcd-g__c--f" style="--i:51"></i><i class="pcd-g__c pcd-g__c--f" style="--i:52"></i><i class="pcd-g__c pcd-g__c--f" style="--i:53"></i><i class="pcd-g__c pcd-g__c--f" style="--i:54"></i><i class="pcd-g__c pcd-g__c--f" style="--i:55"></i><i class="pcd-g__c pcd-g__c--f" style="--i:56"></i><i class="pcd-g__c pcd-g__c--f" style="--i:57"></i><i class="pcd-g__c pcd-g__c--f" style="--i:58"></i><i class="pcd-g__c pcd-g__c--f" style="--i:59"></i><i class="pcd-g__c pcd-g__c--f" style="--i:60"></i><i class="pcd-g__c pcd-g__c--f" style="--i:61"></i><i class="pcd-g__c pcd-g__c--f" style="--i:62"></i><i class="pcd-g__c pcd-g__c--f" style="--i:63"></i><i class="pcd-g__c pcd-g__c--f" style="--i:64"></i><i class="pcd-g__c pcd-g__c--f" style="--i:65"></i><i class="pcd-g__c pcd-g__c--f" style="--i:66"></i><i class="pcd-g__c pcd-g__c--f" style="--i:67"></i><i class="pcd-g__c pcd-g__c--f" style="--i:68"></i><i class="pcd-g__c pcd-g__c--f" style="--i:69"></i><i class="pcd-g__c pcd-g__c--f" style="--i:70"></i><i class="pcd-g__c pcd-g__c--f" style="--i:71"></i><i class="pcd-g__c pcd-g__c--f" style="--i:72"></i><i class="pcd-g__c pcd-g__c--f" style="--i:73"></i><i class="pcd-g__c pcd-g__c--f" style="--i:74"></i><i class="pcd-g__c pcd-g__c--f" style="--i:75"></i><i class="pcd-g__c pcd-g__c--f" style="--i:76"></i><i class="pcd-g__c pcd-g__c--f" style="--i:77"></i><i class="pcd-g__c pcd-g__c--f" style="--i:78"></i><i class="pcd-g__c pcd-g__c--f" style="--i:79"></i><i class="pcd-g__c pcd-g__c--f" style="--i:80"></i><i class="pcd-g__c pcd-g__c--f" style="--i:81"></i><i class="pcd-g__c pcd-g__c--f" style="--i:82"></i><i class="pcd-g__c pcd-g__c--f" style="--i:83"></i><i class="pcd-g__c pcd-g__c--f" style="--i:84"></i><i class="pcd-g__c pcd-g__c--f" style="--i:85"></i><i class="pcd-g__c pcd-g__c--f" style="--i:86"></i><i class="pcd-g__c pcd-g__c--f" style="--i:87"></i><i class="pcd-g__c pcd-g__c--f" style="--i:88"></i><i class="pcd-g__c pcd-g__c--f" style="--i:89"></i><i class="pcd-g__c pcd-g__c--f" style="--i:90"></i><i class="pcd-g__c pcd-g__c--f" style="--i:91"></i><i class="pcd-g__c pcd-g__c--f" style="--i:92"></i><i class="pcd-g__c pcd-g__c--f" style="--i:93"></i><i class="pcd-g__c pcd-g__c--f" style="--i:94"></i><i class="pcd-g__c pcd-g__c--f" style="--i:95"></i><i class="pcd-g__c pcd-g__c--f" style="--i:96"></i><i class="pcd-g__c pcd-g__c--u" style="--i:97"></i><i class="pcd-g__c pcd-g__c--u" style="--i:98"></i><i class="pcd-g__c pcd-g__c--u" style="--i:99"></i>
+        </div>
+        <div class="pcd-hc__side">
+          <div class="pcd-leg" role="group" aria-label="Show one kind of flag">
+            <button type="button" data-c="t" aria-pressed="false"><i class="pcd-g__c pcd-g__c--t"></i><b>19</b>Real: the tag is missing</button>
+            <button type="button" data-c="x" aria-pressed="false"><i class="pcd-g__c pcd-g__c--x"></i><b>28</b>Real: the listing&rsquo;s text is incomplete</button>
+            <button type="button" data-c="f" aria-pressed="false"><i class="pcd-g__c pcd-g__c--f"></i><b>50</b>False alarm</button>
+            <button type="button" data-c="u" aria-pressed="false"><i class="pcd-g__c pcd-g__c--u"></i><b>3</b>Unclear</button>
+          </div>
+          <p class="pcd-hc__lk"><span>What fooled the keywords</span><s>cocoa butter</s> <s>cream of tartar</s> <s>oat milk</s> <s>refined soybean oil</s></p>
+        </div>
+        <figcaption>The 100 flags, one square each. Pick a kind to see it on its own.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs__sec pcd-sec pcd-sec--x">
+      <p class="cs__k">03 &middot; Get it wrong, then catch it</p>
+      <h2>My own first pass missed 3 of the 100.</h2>
+      <p>I had judged each product by the first matching word. Two had soy lecithin further down the list. It&rsquo;s exactly the mistake a hurried reviewer makes, and it&rsquo;s why the queue checks every mention, not the first.</p>
+      <figure class="pcd-ba pcd-r once">
+        <div class="pcd-ba__c">
+          <p class="pcd-ba__k">First matching word</p>
+          <p class="pcd-ba__txt">Sugar, cocoa <mark class="pcd-m pcd-m--no" data-at=".4">butter</mark>, chocolate, vanilla, soy lecithin.</p>
+          <p class="pcd-ba__v pcd-ba__v--bad" data-at="1">Cocoa butter isn&rsquo;t milk. Dismissed.</p>
+        </div>
+        <span class="pcd-ba__arrow" aria-hidden="true">&rarr;</span>
+        <div class="pcd-ba__c">
+          <p class="pcd-ba__k">Every mention</p>
+          <p class="pcd-ba__txt">Sugar, cocoa <mark class="pcd-m pcd-m--no" data-at="1.6">butter</mark>, chocolate, vanilla, <mark class="pcd-m" data-at="2.2">soy lecithin</mark>.</p>
+          <p class="pcd-ba__v pcd-ba__v--ok" data-at="2.8">Soy is declared. A real gap.</p>
+        </div>
+        <figcaption>An illustration of the mistake, not one of the 100 products.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs__sec pcd-sec">
+      <p class="cs__k">04 &middot; Rules, tested on fresh products</p>
+      <h2>Rules that know the look-alikes beat the keywords two to one.</h2>
+      <p>I wrote a rules file against those 100, then tested it on 50 products it had never seen. Allergen screening, the obvious AI job, is a rules job the food safety lead can read and own.</p>
+      <div class="pcd-dv pcd-r">
+        <p class="pcd-dv__h"><span>Flags that were real</span><span>% of flags</span></p>
+        <div class="pcd-dv__r"><b>Naive keywords</b><span class="pcd-dv__t"><s style="--w: 47%"></s></span><em>47%</em><small>Of 100 flags, 47 real.</small></div>
+        <div class="pcd-dv__r pcd-dv__r--ok"><b>Careful rules</b><span class="pcd-dv__t"><s style="--w: 92%"></s></span><em>92%</em><small>Of 50 fresh flags, 46 real. Not changed after seeing them.</small></div>
+        <p class="pcd-dv__fn">The four it got wrong: &ldquo;coconut-milk&rdquo; with a hyphen, &ldquo;cheese alternative&rdquo;, &ldquo;sunflower milk&rdquo;, and a &ldquo;natural butter flavor&rdquo; that may or may not be dairy.</p>
+      </div>
+    </section>
+
+    <section class="cs__sec pcd-sec">
+      <p class="cs__k">05 &middot; The review queue</p>
+      <h2>Haiku explains each flag, and is never allowed to dismiss one alone.</h2>
+      <p>Every flag becomes a card: what the supplier sent, what the listing shows, the allergen marked, and one sentence from Claude Haiku 5.5 on what kind of problem it is. A person approves or dismisses. These four are real cards from the queue.</p>
+      <div class="pcd-deck" data-deck>
+        <div class="pcd-deck__tabs" role="group" aria-label="Pick a card">
+          <button type="button" aria-pressed="true">Tag missing</button>
+          <button type="button" aria-pressed="false">Text incomplete</button>
+          <button type="button" aria-pressed="false">Different product</button>
+          <button type="button" aria-pressed="false">False alarm</button>
+        </div>
+        <div class="pcd-deck__stack">
+          <article class="pcd-card" style="--k: 0">
+            <p class="pcd-card__case">Tag missing &middot; fish</p>
+            <h3 class="pcd-card__n">Wild Caught Albacore Tuna</h3>
+            <div class="pcd-card__two">
+              <div><p class="pcd-card__k">Supplier sent</p><p class="pcd-card__t">ALBACORE <mark>TUNA</mark>, WATER, SEA SALT.</p></div>
+              <div><p class="pcd-card__k">Listing shows</p><p class="pcd-card__t">ALBACORE <mark>TUNA</mark>, WATER, SEA SALT</p><p class="pcd-card__tags">Allergen tags: none</p></div>
+            </div>
+            <p class="pcd-card__why"><span>Why it&rsquo;s flagged</span>Supplier text declares fish with &lsquo;ALBACORE TUNA&rsquo;, and the listing names the same tuna, but its allergen tags are empty.</p>
+            <p class="pcd-card__by">Written by Claude Haiku 5.5. My hand check agreed.</p>
+          </article>
+          <article class="pcd-card" style="--k: 1">
+            <p class="pcd-card__case">Text incomplete &middot; egg, wheat, soy</p>
+            <h3 class="pcd-card__n">Conchas Fine Pastry</h3>
+            <div class="pcd-card__two">
+              <div><p class="pcd-card__k">Supplier sent</p><p class="pcd-card__t"><mark>WHEAT</mark> FLOUR, SUGAR, <mark>EGGS</mark>, VEGETABLE SHORTENING (HYDROGENATED PALM AND PALM KERNEL OIL, <mark>SOY</mark> LECITHIN), WATER, YEAST&hellip;</p></div>
+              <div><p class="pcd-card__k">Listing shows</p><p class="pcd-card__t">MBO eries USAZ</p><p class="pcd-card__tags">Allergen tags: none</p></div>
+            </div>
+            <p class="pcd-card__why"><span>Why it&rsquo;s flagged</span>Supplier lists &ldquo;EGGS&rdquo;, &ldquo;WHEAT FLOUR&rdquo; and &ldquo;SOY LECITHIN&rdquo;, but the listing text is garbled and names none of them.</p>
+            <p class="pcd-card__by">Written by Claude Haiku 5.5. The fix is the supplier&rsquo;s text, not a tag.</p>
+          </article>
+          <article class="pcd-card" style="--k: 2">
+            <p class="pcd-card__case">Different product</p>
+            <h3 class="pcd-card__n">Chill Mac</h3>
+            <div class="pcd-card__two">
+              <div><p class="pcd-card__k">Supplier sent</p><p class="pcd-card__t">WATER, TOMATO PUREE, SEASONED COOKED BEEF AND PORK CRUMBLE, ENRICHED MACARONI PASTA (<mark>SEMOLINA</mark>, <mark>EGG</mark> WHITES&hellip;</p></div>
+              <div><p class="pcd-card__k">Listing shows</p><p class="pcd-card__t">Rice, sugar, and salt.</p><p class="pcd-card__tags">Allergen tags: none</p></div>
+            </div>
+            <p class="pcd-card__why"><span>Why it&rsquo;s flagged</span>The supplier&rsquo;s text is a beef and pasta canned meal with a contains line for egg, wheat and soy, but the listing describes plain rice, sugar and salt, so the barcode is likely attached to the wrong record and needs fixing first.</p>
+            <p class="pcd-card__by">Written by Claude Haiku 5.5. A case I hadn&rsquo;t looked for.</p>
+          </article>
+          <article class="pcd-card" style="--k: 3">
+            <p class="pcd-card__case pcd-card__case--ok">False alarm &middot; milk</p>
+            <h3 class="pcd-card__n">Salted Caramel</h3>
+            <div class="pcd-card__two">
+              <div><p class="pcd-card__k">Supplier sent</p><p class="pcd-card__t">ORGANIC COCONUT-<mark class="pcd-no">MILK</mark> (WATER, ORGANIC COCONUT CREME), ORGANIC PEA PROTEIN, ORGANIC COCONUT SUGAR, ORGANIC OAT <mark class="pcd-no">MILK</mark>&hellip;</p></div>
+              <div><p class="pcd-card__k">Listing shows</p><p class="pcd-card__t">organic coconut milk (water, organic coconut creme), organic pea protein, organic coconut sugar, organic oat milk&hellip;</p><p class="pcd-card__tags">Allergen tags: none</p></div>
+            </div>
+            <p class="pcd-card__why"><span>Why it&rsquo;s flagged</span>Supplier&rsquo;s &ldquo;oat milk&rdquo; and coconut milk are plant milks, not dairy, and no other ingredient declares milk. The listing text matches the supplier&rsquo;s, so no milk tag is needed.</p>
+            <p class="pcd-card__by">Written by Claude Haiku 5.5. A person still clicks Dismiss.</p>
+          </article>
+        </div>
+      </div>
+      <p>Haiku&rsquo;s first prompt got three real gaps wrong, and the fix was mostly telling it facts it didn&rsquo;t know.</p>
+      <div class="pcd-pr pcd-r">
+        <div class="pcd-pr__c">
+          <p class="pcd-pr__k">First prompt</p>
+          <p class="pcd-pr__n"><b>3</b> real gaps dismissed</p>
+          <ul><li>It believed lactose doesn&rsquo;t declare milk.</li><li>It believed soy lecithin is exempt.</li><li>It waved off products whose two sides didn&rsquo;t match.</li></ul>
+        </div>
+        <span class="pcd-ba__arrow" aria-hidden="true">&rarr;</span>
+        <div class="pcd-pr__c pcd-pr__c--ok">
+          <p class="pcd-pr__k">Revised prompt</p>
+          <p class="pcd-pr__n"><b>1</b> real gap dismissed</p>
+          <ul><li>States the lactose and lecithin facts.</li><li>Adds a &ldquo;different product&rdquo; case.</li><li>Never dismisses when unsure, so the reviewer sees more false alarms. The right trade for a safety field.</li></ul>
+        </div>
+      </div>
+      <figure class="pcd-clip pcd-r">
+        <figcaption class="pcd-clip__bar"><span>Review queue</span><span>Live demo</span></figcaption>
+        <video class="pcd-clip__v" data-src="queue.mp4" poster="queue-poster.webp" width="1080" height="730" muted loop playsinline preload="none" aria-label="The review queue: choosing the tuna listing, approving the fix, then switching to label photos and opening a chocolate bar's label beside Haiku's reading."></video>
+      </figure>
+      <p class="pcd-cap">The real queue: approve the tuna&rsquo;s fish tag and the next item opens, then a label photo beside Haiku&rsquo;s reading of it. About seven barcodes in the feed turned out to point at two different products, a pizza against a peanut butter bread. A wrong barcode needs fixing before any allergen question makes sense.</p>
+    </section>
+
+    <section class="cs__sec pcd-sec">
+      <p class="cs__k">06 &middot; Read the label</p>
+      <h2>107 labels, two models, no allergen lost.</h2>
+      <p>For listings with no supplier record, I had Claude Opus 5.5 and Claude Haiku 5.5 read every English label in a public set where a person had marked the ingredient list. Neither lost an allergen; the one apparent miss was the marked list reading &ldquo;soybean oil&rdquo; as &ldquo;SOYBEAN OSALT&rdquo;. Both caught the same seven allergen statements the marking had skipped. The models also showed my rules counting &ldquo;may be present&rdquo; warnings as ingredients, now fixed.</p>
+      <figure class="pcd-photo pcd-r"><img src="photo.webp" width="1080" height="737" alt="A label photo beside Claude Haiku's reading of its ingredient list, with the allergens marked." loading="lazy" decoding="async"><figcaption>A partly unreadable label: Haiku marks what it can&rsquo;t read instead of guessing.</figcaption></figure>
+      <div class="pcd-tags pcd-r" role="group" aria-label="Shelf tags comparing the two models on the 107 labels">
+        <div class="pcd-tag">
+          <p class="pcd-tag__n">Claude Opus 5.5</p>
+          <p class="pcd-tag__p"><b>2.7</b><span>&cent;<small>per label</small></span></p>
+          <dl><dt>Allergens lost</dt><dd>0</dd><dt>Statements added</dt><dd>7</dd><dt>Flagged unreadable</dt><dd>14</dd><dt>All 107 labels</dt><dd>$2.90</dd></dl>
+        </div>
+        <div class="pcd-tag pcd-tag--pick">
+          <p class="pcd-tag__n">Claude Haiku 5.5</p>
+          <p class="pcd-tag__p"><b>0.08</b><span>&cent;<small>per label</small></span></p>
+          <dl><dt>Allergens lost</dt><dd>0</dd><dt>Statements added</dt><dd>7</dd><dt>Flagged unreadable</dt><dd>16</dd><dt>All 107 labels</dt><dd>$0.09</dd></dl>
+          <p class="pcd-tag__s">About 3% of the cost</p>
+        </div>
+      </div>
+      <p>Same allergens, same additions. On these labels the cheapest model is enough, and the queue will say if it stops being enough: track how often reviewers correct its readings.</p>
+    </section>
+
+    <section class="cs__sec pcd-sec">
+      <p class="cs__k">What I&rsquo;d recommend</p>
+      <h2>Two deliveries first. Everything else waits.</h2>
+      <div class="pcd-rcw pcd-r"><div class="pcd-rc">
+        <p class="pcd-rc__h">Content desk<br>Where to start with AI</p>
+        <dl class="pcd-rc__to"><dt>To</dt><dd>Head of the content desk</dd></dl>
         <ol>
           <li><b>First, measure your own split.</b> A store stocks fewer small brands and imports than a public catalogue, so its share without a supplier record will be lower. That share sizes the AI work.</li>
           <li><b>Ship the sync and the allergen queue together.</b> Copying from the supplier&rsquo;s feed closes most gaps, but it pours text into listings nobody has checked.</li>
           <li><b>Then label reading, on the cheapest model.</b> Track how often reviewers correct it; that number decides whether a bigger model ever earns its cost.</li>
         </ol>
-        <p>The <a href="https://github.com/pg2342-hub/product-content-desk/blob/main/docs/brief.md">requirements brief</a> has the four-week rollout, and the <a href="https://github.com/pg2342-hub/product-content-desk/blob/main/docs/diagnostic.md">diagnostic</a> has every number with its assumptions. All the model runs cost about $3.60.</p>
+        <p class="pcd-rc__tot"><span>Every model run, total</span><b>about $3.60</b></p>
+        <p class="pcd-rc__ft">The <a href="https://github.com/pg2342-hub/product-content-desk/blob/main/docs/brief.md">requirements brief</a> has the four-week rollout. The <a href="https://github.com/pg2342-hub/product-content-desk/blob/main/docs/diagnostic.md">diagnostic</a> has every number with its assumptions.</p>
+      </div></div>
+    </section>
+
+    <section class="cs__sec pcd-sec">
+      <p class="cs__k">Looking back</p>
+      <h2>The obvious AI job wasn&rsquo;t one.</h2>
+      <div class="pcd-two pcd-r">
+        <div><b>Rules did the screening</b><span>I expected allergen screening to be the place for a model. A rules file that knows the look-alikes was right on 46 of 50 fresh flags, and a search for rarer allergen words it might miss turned up almost no real gaps. The food safety lead can read that file line by line.</span></div>
+        <div><b>The model earned its place elsewhere</b><span>Reading labels when no supplier record exists, writing a reason a reviewer can check in seconds, and noticing barcodes that point at two different products, which I hadn&rsquo;t thought to look for. Every one of those still ends with a person deciding.</span></div>
       </div>
     </section>
   </article>
@@ -161,6 +342,61 @@
     </div>
   </section>
 </main>
+<script>
+// the queue clip loads and plays only while on screen; reduced motion keeps the poster
+(() => {
+  const vids = document.querySelectorAll("video[data-src]");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!v.dataset.held) v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: "200px 0px" });
+  vids.forEach((v) => io.observe(v));
+})();
+// hand check: a legend button shows one kind of flag on its own; press it again to see all
+(() => {
+  const f = document.querySelector("[data-hc]"); if (!f) return;
+  const btns = [...f.querySelectorAll(".pcd-leg button")];
+  btns.forEach((b) => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    btns.forEach((x) => x.setAttribute("aria-pressed", String(on && x === b)));
+    f.dataset.only = on ? b.dataset.c : "";
+  }));
+})();
+// the card deck: a tab brings its card to the front; it steps through on its own while on screen until someone picks
+(() => {
+  const d = document.querySelector("[data-deck]"); if (!d) return;
+  const tabs = [...d.querySelectorAll(".pcd-deck__tabs button")], cards = [...d.querySelectorAll(".pcd-card")];
+  const n = cards.length; let cur = 0, t = null;
+  const set = (i) => {
+    cur = i;
+    cards.forEach((c, k) => { const pos = (k - i + n) % n; c.style.setProperty("--k", pos); c.inert = pos !== 0; c.setAttribute("aria-hidden", String(pos !== 0)); });
+    tabs.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+  };
+  tabs.forEach((b, k) => b.addEventListener("click", () => { clearInterval(t); t = null; d.dataset.picked = "1"; set(k); }));
+  set(0);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver((es) => es.forEach((e) => {
+    if (d.dataset.picked) return;
+    if (e.isIntersecting && !t) t = setInterval(() => set((cur + 1) % n), 4200);
+    else if (!e.isIntersecting && t) { clearInterval(t); t = null; }
+  }), { threshold: .5 }).observe(d);
+})();
+// pieces print in from the top as they reach the screen; the facts panel's numbers count up
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const count = (el) => el.querySelectorAll("[data-n]").forEach((s) => {
+    const to = +s.dataset.n, t0 = performance.now(), dur = 900;
+    const step = (now) => { const k = Math.min(1, (now - t0) / dur); s.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    s.textContent = "0"; requestAnimationFrame(step);
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("pcd-in"); io.unobserve(e.target); count(e.target);
+  }), { rootMargin: "0px 0px -12% 0px" });
+  document.querySelectorAll(".pcd-r").forEach((el) => { el.classList.add("pcd-pre"); io.observe(el); });
+})();
+</script>
 <script src="../../site.js?v=7" defer></script>
 <script src="../../flow.js?v=3" defer></script><script src="../../cs.js?v=4" defer></script>
 <script src="../../fl-reveal.js?v=8" defer></script>

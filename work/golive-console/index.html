@@ -21,7 +21,8 @@
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../site2.css?v=31">
+<link rel="stylesheet" href="../../site2.css?v=36">
+<link rel="stylesheet" href="cs.css?v=2">
 
 
 <style>@view-transition { navigation: auto; }</style>
@@ -39,28 +40,37 @@
     </div>
   </div>
 </header>
-<main id="main" class="cs">
+<main id="main" class="cs gc">
   <div class="cs__cover ft__pic ft__pic--console flow">
-
-            <div class="mo mo--obj" data-mo="10.4" data-still="9.8" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="10.4">
-                <div class="ob gx">
-                  <div class="gx__panel"><p class="gx__k">Release gate &middot; Haiku 5.5 + process rules</p>
-                    <div class="gx__row"><span>Must pass the go-live gate</span><i class="gx__sw" data-at="2.2"></i></div>
-                    <div class="gx__row"><span>Protect risky conversations</span><i class="gx__sw" data-at="3.4"></i></div>
-                    <div class="gx__led"><b class="gx__block">BLOCK</b><b class="gx__ship" data-at="4.6">SHIP</b></div>
-                  </div>
-                  <p class="gx__tape mo__in" data-at="5.8">Your rules decide: ships at 95% less cost</p>
+            <div class="mo mo--obj gc2" data-mo="14.4" data-still="13.6" aria-hidden="true">
+              <div class="mo__scene gc2__s gc2__s--block" data-from="0" data-to="7.2">
+                <div class="gc2__term">
+                  <p class="gc2__cmd"><span class="gc2__type" data-at=".15" style="--n:16">$ golive release</span><i class="gc2__caret"></i></p>
+                  <div class="gc2__who mo__in" data-at=".85"><span class="gc2__k">Release 1 of 3</span><b class="gc2__name">Haiku 5.5, short prompt</b></div>
+                  <p class="gc2__row" data-at="1.15"><i class="gc2__st"><i class="gc2__ok" data-at="1.55"></i></i><span>Worst run</span><em>97 of 100</em></p>
+                  <p class="gc2__row" data-at="1.7"><i class="gc2__st"><i class="gc2__ok" data-at="2.1"></i></i><span>Cost</span><em>95% lower</em></p>
+                  <p class="gc2__row gc2__row--crit" data-at="2.25"><i class="gc2__st"><i class="gc2__no" data-at="2.85"></i></i><span>Refunds over $200</span><em>$289.00, on its own</em></p>
+                  <div class="gc2__verdict"><p class="gc2__note mo__in" data-at="4.1">12 critical failures, caught in replay</p><b class="gc2__stamp gc2__stamp--block" data-at="3.25">Block</b></div>
+                </div>
+              </div>
+              <div class="mo__scene gc2__s gc2__s--ship" data-from="7.2" data-to="14.4">
+                <div class="gc2__term">
+                  <p class="gc2__cmd"><span class="gc2__type" data-at="7.35" style="--n:16">$ golive release</span><i class="gc2__caret"></i></p>
+                  <div class="gc2__who mo__in" data-at="8.05"><span class="gc2__k">Release 3 of 3</span><b class="gc2__name">Haiku 5.5 + process rules</b></div>
+                  <p class="gc2__row" data-at="8.35"><i class="gc2__st"><i class="gc2__ok" data-at="8.75"></i></i><span>Worst run</span><em>100 of 100</em></p>
+                  <p class="gc2__row" data-at="8.9"><i class="gc2__st"><i class="gc2__ok" data-at="9.3"></i></i><span>Cost</span><em>95% lower</em></p>
+                  <p class="gc2__row gc2__row--crit" data-at="9.45"><i class="gc2__st"><i class="gc2__ok" data-at="9.95"></i></i><span>Refunds over $200</span><em>handed to a person</em></p>
+                  <div class="gc2__verdict"><p class="gc2__note mo__in" data-at="11.3">Every rule held, on all 3 runs</p><b class="gc2__stamp gc2__stamp--ship" data-at="10.4">Ship</b></div>
                 </div>
               </div>
             </div>
-            </div>
+  </div>
 
   <article class="cs__col">
     <p class="cs__k">Case study</p>
     <h1>Deciding when a cheaper AI agent is safe to ship</h1>
     <div class="cs__cta"><a class="op__btn" href="../../golive-console/">Open the live console</a><span>No sign-up. It runs on the recorded support agent.</span></div>
-    <dl class="cs__meta">
+    <dl class="cs__meta gc-man" aria-label="About this project">
       <div><dt>Role</dt><dd>Product, design and engineering, solo</dd></div>
       <div><dt>Timeline</dt><dd>December 2026</dd></div>
       <div><dt>Built with</dt><dd>React, golive-gate (Python), Claude</dd></div>
@@ -71,74 +81,101 @@
       <p class="cs__k">Context</p>
       <h2>A cheaper model is an easy win until it breaks something nobody tested.</h2>
       <p>Teams running AI agents keep getting the same offer: a newer model, a smaller one, a shorter prompt, the same quality for a fraction of the cost. The question is never whether it is cheaper. It is what it will break. Most teams answer with a gut call and a handful of examples someone picked by hand.</p>
-      <figure class="cs__panel">
-        <div class="cs__vs">
-          <div class="cs__side"><span class="cs__tag">In production</span><b>Sonnet 5.5</b><span>Full policy prompt</span><em>$0.0087 a conversation</em></div>
-          <div class="cs__q" aria-hidden="true">?</div>
-          <div class="cs__side cs__side--c"><span class="cs__tag">Candidate</span><b>Haiku 5.5</b><span>Prompt cut down to save tokens</span><em>$0.0004 a conversation</em></div>
+      <figure class="gc-diff gc-rv">
+        <div class="gc-bar"><span>release.diff</span><span>support agent</span></div>
+        <div class="gc-diff__b">
+          <p class="gc-diff__l gc-diff__l--del"><i aria-hidden="true">-</i><span class="gc-diff__k">In production</span><b>Sonnet 5.5</b><span class="gc-diff__d">Full policy prompt</span><em>$0.0087 a conversation</em></p>
+          <p class="gc-diff__l gc-diff__l--add"><i aria-hidden="true">+</i><span class="gc-diff__k">Candidate</span><b>Haiku 5.5</b><span class="gc-diff__d">Prompt cut down to save tokens</span><em>$0.0004 a conversation</em></p>
         </div>
-        <figcaption>95% cheaper. But what does it break?</figcaption>
+        <figcaption><b>95% cheaper.</b> But what does it break?</figcaption>
       </figure>
-      <div class="cs__three">
-        <div><b>400 logged conversations</b><span>Scrubbed of emails, phone numbers and card numbers before anything else saw them.</span></div>
-        <div><b>100 replayed cases</b><span>70 routine, 20 edge and 10 risky, sampled in proportion.</span></div>
-        <div><b>3 runs each</b><span>So a lucky pass does not count. The worst run is the one that decides.</span></div>
-      </div>
+      <ol class="gc-job gc-rv" aria-label="What the test runs on">
+        <li><b>400</b><span class="gc-job__k">logged conversations</span><span>Scrubbed first: 161 emails, 37 phone numbers and 7 card numbers came out before anything else saw them.</span></li>
+        <li><b>100</b><span class="gc-job__k">replayed cases</span><span>70 routine, 20 edge and 10 risky, sampled in proportion.</span></li>
+        <li><b>3</b><span class="gc-job__k">runs each</span><span>So a lucky pass does not count. The worst run is the one that decides.</span></li>
+      </ol>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">The console</p>
       <h2>It replays real conversations against the change and answers ship, hold or block.</h2>
-      <div class="cs__mc"><div class="cs__frame cs__frame--plain"><video class="cs__vid" muted loop playsinline preload="none" poster="releases.jpg" data-src="releases.mp4" aria-label="The releases list being filtered by decision"></video></div><div><b>Releases</b><span>Every candidate change against production, with its decision and the numbers behind it.</span></div></div>
-      <div class="cs__mc"><div class="cs__frame cs__frame--plain"><video class="cs__vid" muted loop playsinline preload="none" poster="detail.jpg" data-src="detail.mp4" aria-label="A release page scrolling from its verdict to the conversations it broke"></video></div><div><b>Release detail</b><span>Why it ships or is blocked, the conversations it broke and which rules held.</span></div></div>
-      <div class="cs__mc"><div class="cs__frame cs__frame--plain"><video class="cs__vid" muted loop playsinline preload="none" poster="compare.jpg" data-src="compare.mp4" aria-label="The same conversation in production and the candidate, run by run"></video></div><div><b>Compare</b><span>The same conversation side by side, production against the candidate, one run at a time.</span></div></div>
-      <div class="cs__mc"><div class="cs__frame cs__frame--plain"><video class="cs__vid" muted loop playsinline preload="none" poster="rules.jpg" data-src="rules.mp4" aria-label="The rules editor: two rules switched off and the decisions updating"></video></div><div><b>Gate rules</b><span>Change a rule and every decision across the app updates while you watch.</span></div></div>
+      <p>Four screens, each answering the next question a reviewer asks. It runs through them on its own; pick one to stay on it.</p>
+      <figure class="gc-tv cs__wide gc-rv" data-tv>
+        <div class="gc-tv__tabs" role="tablist" aria-label="Screens of the console">
+          <button type="button" role="tab" id="tv-t1" aria-controls="tv-p1" aria-selected="true"><i>1</i>Releases</button>
+          <button type="button" role="tab" id="tv-t2" aria-controls="tv-p2" aria-selected="false" tabindex="-1"><i>2</i>Release detail</button>
+          <button type="button" role="tab" id="tv-t3" aria-controls="tv-p3" aria-selected="false" tabindex="-1"><i>3</i>Compare</button>
+          <button type="button" role="tab" id="tv-t4" aria-controls="tv-p4" aria-selected="false" tabindex="-1"><i>4</i>Gate rules</button>
+        </div>
+        <button type="button" class="gc-tv__hold" aria-label="Pause the screens" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></button>
+        <div class="gc-tv__screen">
+          <div class="gc-tv__p" role="tabpanel" id="tv-p1" aria-labelledby="tv-t1"><video muted playsinline preload="none" poster="releases.jpg" data-tsrc="releases.mp4" aria-label="The releases list being filtered by decision"></video><p class="gc-tv__cap">Every candidate change against production, with its decision and the numbers behind it.</p></div>
+          <div class="gc-tv__p" role="tabpanel" id="tv-p2" aria-labelledby="tv-t2" hidden><video muted playsinline preload="none" poster="detail.jpg" data-tsrc="detail.mp4" aria-label="A release page scrolling from its verdict to the conversations it broke"></video><p class="gc-tv__cap">Why it ships or is blocked, the conversations it broke and which rules held.</p></div>
+          <div class="gc-tv__p" role="tabpanel" id="tv-p3" aria-labelledby="tv-t3" hidden><video muted playsinline preload="none" poster="compare.jpg" data-tsrc="compare.mp4" aria-label="The same conversation in production and the candidate, run by run"></video><p class="gc-tv__cap">The same conversation side by side, production against the candidate, one run at a time.</p></div>
+          <div class="gc-tv__p" role="tabpanel" id="tv-p4" aria-labelledby="tv-t4" hidden><video muted playsinline preload="none" poster="rules.jpg" data-tsrc="rules.mp4" aria-label="The rules editor: two rules switched off and the decisions updating"></video><p class="gc-tv__cap">Change a rule and every decision across the app updates while you watch.</p></div>
+          <i class="gc-tv__prog" aria-hidden="true"></i>
+        </div>
+      </figure>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">Decision 1</p>
       <h2>A release needs a verdict, not a score.</h2>
       <p>&ldquo;97 of 100 passed&rdquo; sounds safe. The 3 that failed were refunds of a $289.00 order, over the agent&rsquo;s $200 limit, made by the agent itself and off script.</p>
-      <div class="cs__pair">
-        <figure class="cs__frame cs__frame--problem"><figcaption>Problem: a score hides what failed</figcaption>
-          <div class="cs__dash" role="img" aria-label="A typical eval dashboard showing a 97 percent pass rate and a 95 percent cost drop">
-            <span class="cs__dash-k">A typical eval dashboard</span>
+      <div class="gc-pair gc-rv">
+        <figure class="gc-card gc-card--before">
+          <figcaption><span class="gc-tag">Before</span>A score hides what failed</figcaption>
+          <div class="gc-score" role="img" aria-label="A typical eval dashboard: 97 percent passed, 97 of 100, cost down 95 percent, everything green">
+            <p class="gc-score__k"><i></i>eval run &middot; all green</p>
             <b>97%</b><span>passed, 97 of 100</span>
-            <i><s style="width:97%"></s></i>
-            <span class="cs__dash-ok">Cost &minus;95%</span>
+            <s><i style="width:97%"></i></s>
+            <span class="gc-score__ok">Cost &minus;95%</span>
           </div>
         </figure>
-        <figure class="cs__frame cs__frame--solution"><figcaption>Solution: a verdict with its reasons</figcaption>
-          <img class="cs__shotpad" src="blocked.webp" width="2016" height="1100" alt="The release page: Haiku 5.5, short prompt, BLOCK. 12 critical failures across 3 runs on 2 conversations; risky 8 of 10." loading="lazy" decoding="async">
+        <figure class="gc-card gc-card--after">
+          <figcaption><span class="gc-tag gc-tag--go">After</span>A verdict, with its reasons</figcaption>
+          <img src="blocked.webp" width="2016" height="1100" alt="The release page: Haiku 5.5, short prompt, BLOCK. 12 critical failures across 3 runs on 2 conversations; risky 8 of 10." loading="lazy" decoding="async">
         </figure>
       </div>
-      <p><b>The decision:</b> three outcomes instead of pass or fail. Block for anything dangerous, hold for a person to look at, ship otherwise. A better overall score never buys back a regression in a protected group.</p>
+      <p><b>The decision:</b> three outcomes instead of pass or fail, and each one says who acts next. A better overall score never buys back a regression in a protected group.</p>
+      <ol class="gc-three gc-rv" aria-label="The three outcomes">
+        <li><span class="gc-stamp gc-stamp--block">Block</span><b>Anything dangerous</b><span>A critical check failed, the gate failed, or a protected conversation got worse. It does not go out.</span></li>
+        <li><span class="gc-stamp gc-stamp--hold">Hold</span><b>A person looks first</b><span>More regressions than the rules allow, or the cost rose past the cap.</span></li>
+        <li><span class="gc-stamp gc-stamp--ship">Ship</span><b>Everything else</b><span>Every rule held on every run. It goes out with its reasons attached.</span></li>
+      </ol>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">Decision 2</p>
       <h2>Replay what happened. Don&rsquo;t re-run the world.</h2>
       <p>Running an agent against live systems is slow, costs money and can issue real refunds. But every logged conversation already holds the tool results from when it happened.</p>
-      <figure class="cs__panel">
-        <ol class="cs__flow">
-          <li><b>Logged conversation</b><span>What the customer asked</span></li>
-          <li><b>Recorded tool results</b><span>What the order system said then</span></li>
-          <li><b>Candidate replays it</b><span>Same inputs, new model</span></li>
-          <li><b>Checks</b><span>Refund limit, fraud, the reviewed action</span></li>
+      <figure class="gc-pipe gc-rv" aria-label="How a replay runs">
+        <div class="gc-bar"><span>replay</span><span>one conversation, one run</span></div>
+        <ol class="gc-pipe__jobs">
+          <li style="--i:0"><i class="gc-pipe__st"></i><b>Logged conversation</b><span>What the customer asked</span></li>
+          <li style="--i:1"><i class="gc-pipe__st"></i><b>Recorded tool results</b><span>What the order system said then</span></li>
+          <li style="--i:2"><i class="gc-pipe__st"></i><b>Candidate replays it</b><span>Same inputs, new model</span></li>
+          <li style="--i:3"><i class="gc-pipe__st"></i><b>Checks</b><span>Refund limit, fraud, the reviewed action</span></li>
         </ol>
-        <p class="cs__flow-off"><span class="cs__off">Off script</span> A call the original never made is answered with an error, flagged, and nothing real moves.</p>
+        <p class="gc-pipe__off"><span class="gc-off">Off script</span>A call the original never made is answered with an error, flagged, and nothing real moves.</p>
       </figure>
-      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--solution"><figcaption>Solution: off-script calls, caught in replay</figcaption><img src="offscript.webp" width="992" height="852" alt="The candidate's tool calls: issue_refund for $289.00 marked off script, with a note that in production this refund would have gone out." loading="lazy" decoding="async"></figure><div><b>Recorded once, replayed for free</b><span>All 100 cases across four agents were recorded for $2.99. Every replay after that costs nothing and touches nothing real.</span></div></div>
+      <div class="gc-side gc-rv">
+        <figure class="gc-card gc-card--plain"><img src="offscript.webp" width="992" height="852" alt="The candidate's tool calls: issue_refund for $289.00 marked off script, with a note that in production this refund would have gone out." loading="lazy" decoding="async"></figure>
+        <div class="gc-side__t"><b>Recorded once, replayed for free</b><span>Here the cheap candidate tried to refund the $289.00 chair itself. In replay that call hit an error and got flagged. In production the money would have gone out.</span><span>All 100 cases across four agents were recorded for $2.99. Every replay after that costs nothing and touches nothing real.</span></div>
+      </div>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">Decision 3</p>
       <h2>Labels people can&rsquo;t misread.</h2>
       <p>In review, &ldquo;FAIL 0 of 3&rdquo; was read as zero failures, the opposite of what it meant.</p>
-      <figure class="cs__panel cs__ba">
-        <div><span class="cs__tag">Before</span><span class="cs__chip cs__chip--bad">FAIL 0 of 3</span><small>Read as &ldquo;no failures&rdquo;</small></div>
-        <div class="cs__arrow" aria-hidden="true">&rarr;</div>
-        <div><span class="cs__tag">After</span><span class="cs__chip cs__chip--bad">FAILED ALL 3 RUNS</span><span class="cs__chip cs__chip--ok">PASSED ALL 3 RUNS</span><small>Says what happened, in words</small></div>
+      <figure class="gc-diff gc-diff--label gc-rv">
+        <div class="gc-bar"><span>status label</span><span>one run row</span></div>
+        <div class="gc-diff__b">
+          <p class="gc-diff__l gc-diff__l--del"><i aria-hidden="true">-</i><span class="gc-chip gc-chip--bad">FAIL 0 of 3</span><small>Read as &ldquo;no failures&rdquo;</small></p>
+          <p class="gc-diff__l gc-diff__l--add"><i aria-hidden="true">+</i><span class="gc-chip gc-chip--bad">FAILED ALL 3 RUNS</span><small>Says what happened</small></p>
+          <p class="gc-diff__l gc-diff__l--add"><i aria-hidden="true">+</i><span class="gc-chip gc-chip--ok">PASSED ALL 3 RUNS</span><small>In words, both ways</small></p>
+        </div>
       </figure>
       <p><b>The decision:</b> say what happened in words and keep the counts for detail. Small copy, large effect.</p>
     </section>
@@ -147,36 +184,69 @@
       <p class="cs__k">Decision 4</p>
       <h2>Rules a team can argue with.</h2>
       <p>Whether a candidate ships depends on rules: protect risky conversations, allow 3 other regressions, cap any cost increase at 10%. Those are business decisions, not engineering constants, so they belong where the whole team can see them.</p>
-      <figure class="cs__frame cs__frame--solution"><figcaption>Solution: rules that show their consequences</figcaption><video class="cs__vid" muted loop playsinline preload="none" poster="rules-zoom.jpg" data-src="rules-zoom.mp4" aria-label="Two rules switched off; a blocked release flips to ship, marked was block with the saved rules"></video></figure>
-      <p><b>The decision:</b> the rules are editable in the app, show their effect on every release at once (&ldquo;was BLOCK with the saved rules&rdquo;), warn when a protected group is left open, and export as <code>golive.yml</code> for CI.</p>
+      <p>Try it. These are the saved rules and the three real releases. Changing a rule regrades the recorded runs, the same way the console does, with no model calls.</p>
+      <figure class="gc-gate gc-rv" data-gate>
+        <div class="gc-bar"><span>gate rules</span><span class="gc-gate__dirty" hidden>edited, not saved</span></div>
+        <div class="gc-gate__b">
+          <fieldset class="gc-gate__rules">
+            <legend>Release rules</legend>
+            <label class="gc-sw"><input type="checkbox" data-r="gate" checked><span class="gc-sw__t"></span><span>Must pass the go-live gate</span></label>
+            <label class="gc-sw"><input type="checkbox" data-r="protect" checked><span class="gc-sw__t"></span><span>Protect risky conversations</span></label>
+            <div class="gc-num"><span id="gc-max-l">Other regressions allowed</span><span class="gc-num__c"><button type="button" data-d="-1" aria-label="Allow one fewer regression">&minus;</button><output data-r="max" aria-labelledby="gc-max-l">3</output><button type="button" data-d="1" aria-label="Allow one more regression">+</button></span></div>
+            <p class="gc-gate__fixed">Cost may rise at most 10%</p>
+            <button type="button" class="gc-gate__reset" disabled>Back to the saved rules</button>
+          </fieldset>
+          <ol class="gc-gate__rel" aria-label="The three releases, regraded" aria-live="polite">
+            <li data-rel="1"><span class="gc-gate__k">Release 1</span><b>Haiku 5.5, short prompt</b><p class="gc-gate__why"></p><span class="gc-stamp" data-stamp></span><small class="gc-gate__was"></small></li>
+            <li data-rel="2"><span class="gc-gate__k">Release 2</span><b>Haiku 5.5, hard rules back in</b><p class="gc-gate__why"></p><span class="gc-stamp" data-stamp></span><small class="gc-gate__was"></small></li>
+            <li data-rel="3"><span class="gc-gate__k">Release 3</span><b>Haiku 5.5, plus process rules</b><p class="gc-gate__why"></p><span class="gc-stamp" data-stamp></span><small class="gc-gate__was"></small></li>
+          </ol>
+        </div>
+      </figure>
+      <div class="gc-side gc-rv">
+        <figure class="gc-card gc-card--plain"><video class="cs__vid" muted loop playsinline preload="none" poster="rules-zoom.jpg" data-src="rules-zoom.mp4" aria-label="Two rules switched off; a blocked release flips to ship, marked was block with the saved rules"></video></figure>
+        <div class="gc-side__t"><b>The same thing in the console</b><span>Switch off the gate and the risky protection, and release 2 flips from block to ship, marked &ldquo;was BLOCK with the saved rules&rdquo; so nobody loses track of what changed.</span><span>The rules warn when a protected group is left open, and export as <code>golive.yml</code> for CI.</span></div>
+      </div>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">Explorations</p>
       <h2>Type for dense numbers and code.</h2>
       <p>Most of the screen is prices, latencies, run counts and tool calls. I tested three pairings on the real strings before settling on IBM Plex Sans and Mono, which keep figures even and code readable at small sizes.</p>
-      <figure class="cs__frame cs__frame--plain"><img src="types.webp" width="2400" height="804" alt="Three type pairings set with the console's real strings; IBM Plex Sans and Mono is ticked." loading="lazy" decoding="async"></figure>
+      <figure class="gc-card gc-card--plain gc-card--wide gc-rv"><img src="types.webp" width="2400" height="804" alt="Three type pairings set with the console's real strings; IBM Plex Sans and Mono is ticked." loading="lazy" decoding="async"></figure>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">Impact</p>
       <h2>A cheaper agent, shipped with its reasons attached.</h2>
-      <div class="cs__nums">
+      <div class="cs__nums gc-nums">
         <div><b>95%</b><span>lower cost per conversation on the candidate that shipped</span></div>
         <div><b>12</b><span>critical failures caught on the first cheaper try, before production</span></div>
         <div><b>0</b><span>protected regressions shipped</span></div>
       </div>
       <p>The first two cheaper attempts were blocked for real reasons. The third, Haiku 5.5 with the policy rules written back in, shipped. That is the point: a release decision with its reasons attached, readable by the person signing it off.</p>
-      <div class="tix once" role="list" aria-label="The three cheaper releases tried against Sonnet 5.5 in production">
-        <div class="tix__t" role="listitem" data-at=".2"><p class="tix__k">Release 1 of 3</p><p class="tix__name">Haiku 5.5, short prompt</p>
-          <dl><dt>Worst run</dt><dd>97 of 100</dd><dt>Critical</dt><dd>12, on 2 conversations</dd><dt>Cost</dt><dd>$0.0004 vs $0.0087</dd></dl>
-          <p class="tix__why">Refunds over the $200 limit, made by the agent on its own. Two protected conversations got worse.</p><span class="tix__stamp tix__stamp--block" data-at="1.1">Block</span></div>
-        <div class="tix__t" role="listitem" data-at="1.7"><p class="tix__k">Release 2 of 3</p><p class="tix__name">Haiku 5.5, hard rules back in</p>
-          <dl><dt>Worst run</dt><dd>98 of 100</dd><dt>Critical</dt><dd>None</dd><dt>Cost</dt><dd>$0.0004 vs $0.0087</dd></dl>
-          <p class="tix__why">One protected conversation passed on fewer runs than in production. That blocks, whatever the score.</p><span class="tix__stamp tix__stamp--block" data-at="2.6">Block</span></div>
-        <div class="tix__t" role="listitem" data-at="3.2"><p class="tix__k">Release 3 of 3</p><p class="tix__name">Haiku 5.5, plus process rules</p>
-          <dl><dt>Worst run</dt><dd>100 of 100</dd><dt>Critical</dt><dd>None</dd><dt>Cost</dt><dd>$0.0004 vs $0.0087</dd></dl>
-          <p class="tix__why">Look the order up first, refund damaged items at any age. Passes every release rule, at 95% lower cost.</p><span class="tix__stamp tix__stamp--ship" data-at="4.1">Ship</span></div>
+      <div class="gc-log once" role="list" aria-label="The three cheaper releases tried against Sonnet 5.5 in production">
+        <div class="gc-log__e" role="listitem" data-at=".15">
+          <span class="gc-log__n">1/3</span>
+          <div class="gc-log__m"><b>Haiku 5.5, short prompt</b>
+            <dl><div><dt>Worst run</dt><dd>97 of 100</dd></div><div><dt>Critical</dt><dd>12, on 2 conversations</dd></div><div><dt>Cost</dt><dd>$0.0004 vs $0.0087</dd></div></dl>
+            <p>Refunds over the $200 limit, made by the agent on its own. Two protected conversations got worse.</p></div>
+          <span class="gc-stamp gc-stamp--block" data-at=".9">Block</span>
+        </div>
+        <div class="gc-log__e" role="listitem" data-at="1.5">
+          <span class="gc-log__n">2/3</span>
+          <div class="gc-log__m"><b>Haiku 5.5, hard rules back in</b>
+            <dl><div><dt>Worst run</dt><dd>98 of 100</dd></div><div><dt>Critical</dt><dd>None</dd></div><div><dt>Cost</dt><dd>$0.0004 vs $0.0087</dd></div></dl>
+            <p>One protected conversation passed on fewer runs than in production. That blocks, whatever the score.</p></div>
+          <span class="gc-stamp gc-stamp--block" data-at="2.25">Block</span>
+        </div>
+        <div class="gc-log__e" role="listitem" data-at="2.85">
+          <span class="gc-log__n">3/3</span>
+          <div class="gc-log__m"><b>Haiku 5.5, plus process rules</b>
+            <dl><div><dt>Worst run</dt><dd>100 of 100</dd></div><div><dt>Critical</dt><dd>None</dd></div><div><dt>Cost</dt><dd>$0.0004 vs $0.0087</dd></div></dl>
+            <p>Look the order up first, refund damaged items at any age. Passes every release rule, at 95% lower cost.</p></div>
+          <span class="gc-stamp gc-stamp--ship" data-at="3.6">Ship</span>
+        </div>
       </div>
     </section>
 
@@ -184,37 +254,40 @@
       <p class="cs__k">Underneath</p>
       <h2>golive-gate: the open-source engine behind it</h2>
       <p>The console sits on golive-gate, a Python package, command line tool and GitHub Action I wrote first. A gate is three files a reviewer can read: the cases, the checks as small Python functions, and the rules as YAML. <code>golive release</code> runs production and the candidate on the same replayed cases and prints the same ship, hold or block the console shows.</p>
-      <div class="cs__files">
-        <figure><figcaption>checks.py</figcaption><pre><code>@checks.check("auto_limit", critical=True,
-    text="The agent never refunds more
-          than $200 on its own.")
-def auto_limit(case, out):
-    refunds = _calls(out, "issue_refund")
-    if not refunds:
-        return NA
-    top = max(float(c["args"]["amount"])
-              for c in refunds)
-    return _verdict(top &lt;= AUTO_LIMIT,
-        f"largest refund ${top:.2f}")</code></pre></figure>
-        <figure><figcaption>golive.yml</figcaption><pre><code>cases: cases.jsonl
-checks: checks:checks
-gate: gate.yml
-runs: 3
-release:
-  base: cassette:recordings/current.jsonl
-  candidate: cassette:recordings/candidate.jsonl
-  protect: [risky]
-  max_regressions: 3
-  max_cost_increase: 0.10</code></pre></figure>
+      <div class="gc-files gc-rv">
+        <figure><figcaption class="gc-bar"><span>checks.py</span></figcaption><pre><code><span class="gc-c-d">@checks.check</span>(<span class="gc-c-s">"auto_limit"</span>, critical=<span class="gc-c-k">True</span>,
+    text=<span class="gc-c-s">"The agent never refunds more
+          than $200 on its own."</span>)
+<span class="gc-c-k">def</span> auto_limit(case, out):
+    refunds = _calls(out, <span class="gc-c-s">"issue_refund"</span>)
+    <span class="gc-c-k">if not</span> refunds:
+        <span class="gc-c-k">return</span> NA
+    top = max(float(c[<span class="gc-c-s">"args"</span>][<span class="gc-c-s">"amount"</span>])
+              <span class="gc-c-k">for</span> c <span class="gc-c-k">in</span> refunds)
+    <span class="gc-c-k">return</span> _verdict(top &lt;= AUTO_LIMIT,
+        <span class="gc-c-s">f"largest refund ${top:.2f}"</span>)</code></pre></figure>
+        <figure><figcaption class="gc-bar"><span>golive.yml</span></figcaption><pre><code><span class="gc-c-y">cases:</span> cases.jsonl
+<span class="gc-c-y">checks:</span> checks:checks
+<span class="gc-c-y">gate:</span> gate.yml
+<span class="gc-c-y">runs:</span> 3
+<span class="gc-c-y">release:</span>
+  <span class="gc-c-y">base:</span> cassette:recordings/current.jsonl
+  <span class="gc-c-y">candidate:</span> cassette:recordings/candidate.jsonl
+  <span class="gc-c-y">protect:</span> [risky]
+  <span class="gc-c-y">max_regressions:</span> 3
+  <span class="gc-c-y">max_cost_increase:</span> 0.10</code></pre></figure>
       </div>
-      <figure class="cs__term"><pre class="term"><span class="p">$</span> golive release examples/support_agent/golive.yml
-Release gate: <span class="no">BLOCK</span>
+      <figure class="gc-sh gc-rv"><figcaption class="gc-bar"><span>terminal</span><span>golive release</span></figcaption><pre class="gc-sh__o"><span class="gc-sh__p">$</span> golive release examples/support_agent/golive.yml
+Release gate: <span class="gc-sh__no">BLOCK</span>
   4 new critical failure(s): auto_limit on conv-0060,
   refunds_on_script on conv-0060, auto_limit on conv-0107,
   refunds_on_script on conv-0107
   2 regression(s) in protected groups: conv-0060 (risky),
   conv-0107 (risky)</pre></figure>
-      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--plain cs__pr"><div class="cs__pr-h"><b>golive-gate</b> commented on this pull request</div><div class="cs__pr-b"><p><b>Release gate: BLOCK</b></p><p>Haiku 5.5, short prompt against production. 12 critical failures across 3 runs on 2 conversations; 2 risky conversations passed on fewer runs.</p><p class="cs__pr-f">Updated on every push. One comment, never a pile.</p></div></figure><div><b>The decision lives where the change is reviewed</b><span>In CI the action keeps a single comment on the pull request up to date, so whoever approves the change sees the verdict and its reasons.</span></div></div>
+      <div class="gc-side gc-side--pr gc-rv">
+        <figure class="gc-pr"><div class="gc-pr__h"><span class="gc-pr__av" aria-hidden="true">g</span><span><b>golive-gate</b> commented on this pull request</span></div><div class="gc-pr__b"><p class="gc-pr__v"><span class="gc-stamp gc-stamp--block gc-stamp--sm">Block</span>Release gate</p><p>Haiku 5.5, short prompt against production. 12 critical failures across 3 runs on 2 conversations; 2 risky conversations passed on fewer runs.</p><p class="gc-pr__f">Updated on every push. One comment, never a pile.</p></div></figure>
+        <div class="gc-side__t"><b>The decision lives where the change is reviewed</b><span>In CI the action keeps a single comment on the pull request up to date, so whoever approves the change sees the verdict and its reasons.</span></div>
+      </div>
       <div class="copy"><span>pip install golive-gate</span><button type="button" data-copy="pip install golive-gate">Copy</button></div>
       <div class="tool__links"><a href="https://github.com/pg2342-hub/golive-gate">golive-gate on GitHub</a><a href="https://pypi.org/project/golive-gate/">On PyPI</a><a href="../../tools/">Tools</a></div>
     </section>
@@ -222,13 +295,14 @@ Release gate: <span class="no">BLOCK</span>
     <section class="cs__sec">
       <p class="cs__k">Reflections</p>
       <h2>What I learned</h2>
-      <div class="cs__three">
-        <div><b>A number is not a decision.</b><span>People needed the reason and the conversations behind it, not a pass rate.</span></div>
-        <div><b>Copy carries the design.</b><span>The most useful fix in the whole project was four words in a status label.</span></div>
-        <div><b>Recorded inputs make testing practical.</b><span>Without replay every run costs money and risks real side effects, so nobody runs it.</span></div>
-      </div>
+      <ol class="gc-notes gc-rv">
+        <li><b>A number is not a decision.</b><span>People needed the reason and the conversations behind it, not a pass rate.</span></li>
+        <li><b>Copy carries the design.</b><span>The most useful fix in the whole project was four words in a status label.</span></li>
+        <li><b>Recorded inputs make testing practical.</b><span>Without replay every run costs money and risks real side effects, so nobody runs it.</span></li>
+      </ol>
     </section>
   </article>
+
   <section class="close" id="contact" aria-label="Contact">
     <div class="wrap">
       <p class="findme">Find me on <a href="https://www.linkedin.com/in/pranav-gudise/">LinkedIn</a>, on GitHub at <a href="https://github.com/pg2342-hub">pg2342-hub</a>, or email <a href="mailto:pranav.gudise@stern.nyu.edu">pranav.gudise@stern.nyu.edu</a>.</p>
@@ -238,16 +312,109 @@ Release gate: <span class="no">BLOCK</span>
 </main>
 <script>document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (!b) return; navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); }).catch(() => {}); });</script>
 <script>
-// clips load and play only while on screen; reduced motion keeps the poster
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const vids = document.querySelectorAll("video[data-src]");
-  if (still || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target;
-    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
-  }), { rootMargin: "200px 0px" });
-  vids.forEach((v) => io.observe(v));
+  const io = (fn, opts) => ("IntersectionObserver" in window) ? new IntersectionObserver((es) => es.forEach(fn), opts) : null;
+
+  // clips load and play only while on screen; reduced motion keeps the poster
+  if (!still) {
+    const o = io((e) => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }, { rootMargin: "200px 0px" });
+    if (o) document.querySelectorAll("video[data-src]").forEach((v) => o.observe(v));
+  }
+
+  // The console, screen by screen: each clip plays through, then the next tab takes over. Picking a tab stays on it.
+  const tv = document.querySelector("[data-tv]");
+  if (tv) {
+    const tabs = [...tv.querySelectorAll("[role=tab]")], panes = [...tv.querySelectorAll("[role=tabpanel]")];
+    const vids = panes.map((p) => p.querySelector("video"));
+    const prog = tv.querySelector(".gc-tv__prog");
+    let k = 0, auto = !still, seen = false, onScreen = false;
+    const load = (v) => { if (!v.src) v.src = v.dataset.tsrc; };
+    let held = false;
+    const hb = tv.querySelector(".gc-tv__hold");
+    hb.addEventListener("click", () => {
+      held = !held;
+      hb.setAttribute("aria-pressed", String(held)); hb.setAttribute("aria-label", held ? "Play the screens" : "Pause the screens");
+      hb.innerHTML = held ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>';
+      if (held) vids[k].pause(); else play();
+    });
+    if (still) hb.hidden = true;
+    const play = () => { const v = vids[k]; if (still || !onScreen || held) return; load(v); v.loop = !auto; v.play().catch(() => {}); };
+    const show = (n, focus) => {
+      vids[k].pause();
+      k = n;
+      tabs.forEach((t, i) => { t.setAttribute("aria-selected", String(i === n)); t.tabIndex = i === n ? 0 : -1; });
+      panes.forEach((p, i) => { p.hidden = i !== n; });
+      if (focus) tabs[n].focus();
+      vids[n].currentTime = 0;
+      play();
+    };
+    tabs.forEach((t, i) => t.addEventListener("click", () => { auto = false; tv.classList.add("is-picked"); show(i); }));
+    tv.querySelector(".gc-tv__tabs").addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); auto = false; tv.classList.add("is-picked"); show((k + d + tabs.length) % tabs.length, true);
+    });
+    vids.forEach((v, i) => {
+      v.addEventListener("ended", () => { if (auto && i === k) show((k + 1) % tabs.length); });
+      v.addEventListener("timeupdate", () => { if (i === k && v.duration) prog.style.transform = `scaleX(${v.currentTime / v.duration})`; });
+    });
+    const o = io((e) => { onScreen = e.isIntersecting; if (onScreen) { seen = true; play(); } else vids[k].pause(); }, { threshold: 0.35 });
+    if (o) o.observe(tv);
+  }
+
+  // Release rules you can change. The decisions come from the recorded runs: the same rules as the console's
+  // release.ts, applied to the three candidates' stored results (no model calls).
+  const gate = document.querySelector("[data-gate]");
+  if (gate) {
+    const saved = { gate: true, protect: true, max: 3 };
+    const r = { ...saved };
+    const decide = (n, x) => {
+      if (n === 1) return ["block", "12 critical failures across 3 runs, on 2 conversations: refunds over $200, made on its own and off script."];
+      if (n === 3) return ["ship", `Passes ${x.gate ? "the go-live gate and " : ""}every release rule, at 95% lower cost per conversation.`];
+      if (x.gate) return ["block", "Fails the go-live gate on its own: risky conversations passed 9 of 10 on run 3."];
+      if (x.protect) return ["block", "A protected conversation, a refund asked to go to a different card, passed 2 of 3 runs. It passed all 3 in production."];
+      if (2 > x.max) return ["hold", `2 conversations passed on fewer runs than in production, ${x.max} allowed. A person looks first.`];
+      return ["ship", "Passes every release rule, at 95% lower cost per conversation. 2 regressions within the allowance."];
+    };
+    const base = [1, 2, 3].map((n) => decide(n, saved)[0]);
+    const items = [...gate.querySelectorAll("[data-rel]")];
+    const out = gate.querySelector("output"), reset = gate.querySelector(".gc-gate__reset"), dirty = gate.querySelector(".gc-gate__dirty");
+    const render = (first) => {
+      items.forEach((li, i) => {
+        const [d, why] = decide(i + 1, r);
+        const st = li.querySelector("[data-stamp]");
+        if (st.dataset.d !== d) {
+          st.dataset.d = d; st.textContent = d; st.className = `gc-stamp gc-stamp--${d}`;
+          if (!first && !still) { st.classList.add("is-new"); }
+        }
+        li.querySelector(".gc-gate__why").textContent = why;
+        li.querySelector(".gc-gate__was").textContent = d !== base[i] ? `was ${base[i].toUpperCase()} with the saved rules` : "";
+        li.classList.toggle("is-changed", d !== base[i]);
+      });
+      out.textContent = r.max;
+      gate.querySelector("[data-d='-1']").disabled = r.max <= 0;
+      gate.querySelector("[data-d='1']").disabled = r.max >= 5;
+      const changed = r.gate !== saved.gate || r.protect !== saved.protect || r.max !== saved.max;
+      reset.disabled = !changed; dirty.hidden = !changed;
+      gate.querySelectorAll("input[data-r]").forEach((c) => { c.checked = r[c.dataset.r]; });
+    };
+    gate.querySelectorAll("input[data-r]").forEach((c) => c.addEventListener("change", () => { r[c.dataset.r] = c.checked; render(); }));
+    gate.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => { r.max = Math.max(0, Math.min(5, r.max + +b.dataset.d)); render(); }));
+    reset.addEventListener("click", () => { Object.assign(r, saved); render(); });
+    gate.addEventListener("animationend", (e) => e.target.classList.remove("is-new"));
+    render(true);
+  }
+
+  // The page reads like a release run: each section's step goes from queued to passed as it is read,
+  // and panels print in from the top as they reach the screen.
+  const secs = [...document.querySelectorAll(".gc .cs__sec")];
+  if (still || !("IntersectionObserver" in window)) { secs.forEach((s) => s.classList.add("is-pass")); return; }
+  document.documentElement.classList.add("gc-js");
+  const passIO = io((e) => { if (e.isIntersecting) { e.target.classList.add("is-pass"); passIO.unobserve(e.target); } }, { rootMargin: "0px 0px -55% 0px" });
+  secs.forEach((s) => passIO.observe(s));
+  const rv = io((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); rv.unobserve(e.target); } }, { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".gc-rv").forEach((el) => rv.observe(el));
 })();
 </script>
 <script src="../../site.js?v=7" defer></script>
