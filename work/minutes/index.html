@@ -21,7 +21,7 @@
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../site2.css?v=32">
+<link rel="stylesheet" href="../../site2.css?v=33">
 
 
 <style>@view-transition { navigation: auto; }</style>
@@ -110,10 +110,10 @@
       <p class="cs__k">Decision 2</p>
       <h2>Grade the whole journey, not the prompt.</h2>
       <p>Every case is a real run. A fresh task database is created in a Notion test workspace and seeded with the tasks already on the board. Minutes reads the note, the review step approves what it shows checked, and the tasks are written. Then the same tasks are approved a second time, and the database is read back.</p>
-      <div class="cs__three">
-        <div><b>12 regression</b><span>Plain notes. Must pass every run, with one miss allowed for model randomness.</span></div>
-        <div><b>34 launch</b><span>Whole meetings, the release bar: right tasks, owners and dates, nothing invented, nothing twice.</span></div>
-        <div><b>25 headroom</b><span>Deliberately hard: 6,000-word raw transcripts, a 120-task board, a wrong AI summary on top.</span></div>
+      <div class="cs__tiers">
+        <div><b>12</b><em>Regression</em><span>Plain notes. Must pass every run, with one miss allowed for model randomness.</span></div>
+        <div><b>34</b><em>Launch</em><span>Whole meetings, the release bar: right tasks, owners and dates, nothing invented, nothing twice.</span></div>
+        <div><b>25</b><em>Headroom</em><span>Deliberately hard: 6,000-word raw transcripts, a 120-task board, a wrong AI summary on top.</span></div>
       </div>
       <p><b>The decision:</b> a case passes only if the database ends up right. Code checks run first, and one Claude judge, run through the Batches API, reads any written task that is not on the answer key.</p>
     </section>
@@ -129,11 +129,19 @@
       <p class="cs__k">Impact</p>
       <h2>Four fixes from the first run, proved on a second.</h2>
       <div class="cs__nums">
-        <div><b>3 &rarr; 0</b><span>critical failures across 3 runs, first final run to second</span></div>
+        <div><b>3 &rarr; 0</b><span>One hard note, a decision with a deadline that got turned into a task, failed on all three runs. It now passes on all three.</span></div>
         <div><b>21 &rarr; 24</b><span>of 25 hard cases right on every run</span></div>
-        <div><b>$0.021</b><span>per note, 9.5 s from note to review list</span></div>
+        <div><b>$0.021</b><span>per note in model cost ($0.032 for long notes), 9.5 s median and 18.6 s p95.</span></div>
       </div>
-      <p>The first final run found four failures: a decision written as a task, a delegated task given to the wrong person, &ldquo;end of next week&rdquo; left blank, and two people&rsquo;s tasks merged into one. Each fix went in, all 71 cases ran 3 more times, and all four passed every run. One thing broke: an answered request (&ldquo;Wei, get it shipped by Monday.&rdquo; &ldquo;Monday works.&rdquo;) started unchecked on 2 of 3 runs, probably because of the new rule about delegation. It is on the results page as the next fix.</p>
+      <p>The first final run found four failures: a decision written as a task, a delegated task given to the wrong person, &ldquo;end of next week&rdquo; left blank, and two people&rsquo;s tasks merged into one. Each fix went in, all 71 cases ran 3 more times, and all four passed every run. One thing broke: an answered request (&ldquo;Wei, get it shipped by Monday.&rdquo; &ldquo;Monday works.&rdquo;) started unchecked on 2 of 3 runs, probably because of the new rule about delegation. See What&rsquo;s next below.</p>
+      <p>Final run: regression 12 of 12 on every run, launch 33, 34 and 33 of 34 across the three runs.</p>
+    </section>
+
+    <section class="cs__sec">
+      <p class="cs__k">What&rsquo;s next</p>
+      <h2>Two cases still fail on some runs, and each has a clear fix.</h2>
+      <p>When a note says &ldquo;Wei, get it shipped by Monday&rdquo; and the reply is &ldquo;Monday works,&rdquo; Minutes didn&rsquo;t count that as agreement on 2 of 3 runs. This one passed in the first version, so the fix is to treat a plain yes like that as agreement and add the pattern to the regression tier so it can&rsquo;t slip back.</p>
+      <p>When a note only implies an owner, as in &ldquo;Dana needs the screenshots done,&rdquo; Minutes saved the task with no owner on 2 of 3 runs. The next version will ask the reviewer who owns the task before writing it.</p>
     </section>
 
     <section class="cs__sec">

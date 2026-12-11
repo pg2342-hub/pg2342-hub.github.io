@@ -787,6 +787,17 @@ html.sw-arrive.sw-go::after { animation: sw-out .65s cubic-bezier(.65, 0, .35, 1
 .cs__three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
 .cs__three b { display: block; font-weight: 500; font-size: 16px; }
 .cs__three span { display: block; margin-top: 6px; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
+.cs__tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 28px 0; padding: 22px 0; border-radius: 10px; background: #f5f4f0; }
+.cs__tiers > div { padding: 0 22px; }
+.cs__tiers > div + div { border-left: 1px solid var(--rule); }
+.cs__tiers b { display: block; font: 300 44px/1 var(--serif); letter-spacing: -.02em; color: var(--accent); }
+.cs__tiers em { display: block; margin-top: 8px; font: 500 11px/1.2 var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #6f6b63; }
+.cs__tiers span { display: block; margin-top: 10px; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
+@media (max-width: 760px) {
+  .cs__tiers { grid-template-columns: minmax(0, 1fr); padding: 4px 0; }
+  .cs__tiers > div { padding: 18px 20px; }
+  .cs__tiers > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+}
 .cs__frame { position: relative; margin-top: 28px; padding: 16px; border-radius: 10px; }
 .cs__frame > figcaption { margin: 0 0 12px; font: 500 12px/1.3 var(--mono); letter-spacing: .02em; }
 .cs__frame--plain { background: #f5f4f0; }
