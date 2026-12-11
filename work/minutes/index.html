@@ -21,7 +21,7 @@
 </style>
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../site2.css?v=33">
+<link rel="stylesheet" href="../../site2.css?v=35">
 
 
 <style>@view-transition { navigation: auto; }</style>
@@ -39,23 +39,39 @@
     </div>
   </div>
 </header>
-<main id="main" class="cs">
+<main id="main" class="cs cs--rf">
   <div class="cs__cover ft__pic ft__pic--minutes flow">
-            <div class="mo mo--obj" data-mo="10.6" data-still="10" aria-hidden="true">
-              <div class="mo__scene" data-from="0" data-to="10.6">
-                <div class="ob mn">
-                  <div class="mn__page">
-                    <p class="mn__t">Product sync, week 10</p>
-                    <p class="mn__l"><mark data-at="1">Dana to mock up the toggle by Wednesday.</mark></p>
-                    <p class="mn__l">We decided to keep dark mode out of this quarter.</p>
-                    <p class="mn__l"><mark data-at="2.6">Sam Rivera will tag the top 20 tickets tomorrow.</mark></p>
-                    <div class="mn__tbl">
-                      <p class="mn__h"><span></span><span>Task</span><span>Owner</span><span>Due</span></p>
-                      <p class="mn__r mo__in" data-at="1.7"><span class="mn__cb"></span><b>Mock up the toggle</b><i class="mn__c mn__c--p">Dana Ortiz</i><em>Mar 4</em></p>
-                      <p class="mn__r mo__in" data-at="3.3"><span class="mn__cb"></span><b>Tag the top 20 tickets</b><i class="mn__c mn__c--g">Sam Rivera</i><em>Mar 3</em></p>
-                    </div>
-                    <div class="mn__act"><b class="mn__btn">Write 2 tasks</b><b class="mn__done" data-at="5.4">2 written to Tasks</b></div>
-                  </div>
+            <div class="mo mo--obj mn2" data-mo="14.6" data-still="13.8" aria-hidden="true">
+              <div class="mo__scene mn2__s mn2__s--a" data-from="0" data-to="4.4">
+                <div class="mn2__card">
+                  <p class="mn2__k">Meeting note</p>
+                  <p class="mn2__line"><span class="mn2__type" data-at=".3" style="--n:40"><mark class="mn2__hl" data-at="2.3">Dana</mark> to mock up the toggle by <mark class="mn2__hl" data-at="2.6">Wednesday</mark>.</span></p>
+                  <p class="mn2__row mo__in" data-at="3.1"><span class="mn2__cb"></span><b>Mock up the toggle</b><i class="mn2__chip mn2__chip--p">Dana Ortiz</i><em>Mar 4</em></p>
+                </div>
+              </div>
+              <div class="mo__scene mn2__s mn2__s--b" data-from="4.4" data-to="7.9">
+                <div class="mn2__card">
+                  <p class="mn2__k">Meeting note</p>
+                  <p class="mn2__line mn2__line--dec"><span class="mn2__type" data-at="4.7" style="--n:38">We decided: no dark mode this quarter.</span></p>
+                  <p class="mn2__tag mo__in" data-at="6.5">Decision, not a task. Nothing to write.</p>
+                </div>
+              </div>
+              <div class="mo__scene mn2__s mn2__s--c" data-from="7.9" data-to="11.6">
+                <div class="mn2__card">
+                  <p class="mn2__k">Meeting note</p>
+                  <p class="mn2__line"><span class="mn2__type" data-at="8.1" style="--n:44"><mark class="mn2__hl mn2__hl--warn" data-at="9.6">Sam</mark> will follow up on the renewal by Friday.</span></p>
+                  <p class="mn2__row mo__in" data-at="9.4"><span class="mn2__cb"></span><b>Follow up on the renewal</b><i class="mn2__chip mn2__chip--warn"><span class="mn2__who">No owner</span><span class="mn2__who mn2__who--set" data-at="10.75">Sam Park</span></i><em>Mar 6</em></p>
+                  <div class="mn2__menu mo__in" data-at="9.85"><span class="mn2__q">Two people are named Sam</span><span class="mn2__opt" data-at="10.5">Sam Park</span><span class="mn2__opt">Sam Rivera</span></div>
+                  <svg class="mn2__cur mn2__cur--c" data-at="10.1" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1.5v16.2l4.3-4.1 2.9 6.6 2.7-1.2-2.9-6.5h6z"/></svg>
+                </div>
+              </div>
+              <div class="mo__scene mn2__s mn2__s--d" data-from="11.6" data-to="14.6">
+                <div class="mn2__card">
+                  <p class="mn2__k">Proposed tasks</p>
+                  <p class="mn2__row"><span class="mn2__cb"></span><b>Mock up the toggle</b><i class="mn2__chip mn2__chip--p">Dana Ortiz</i><em>Mar 4</em></p>
+                  <p class="mn2__row"><span class="mn2__cb"></span><b>Follow up on the renewal</b><i class="mn2__chip mn2__chip--g">Sam Park</i><em>Mar 6</em></p>
+                  <div class="mn2__act"><b class="mn2__btn">Write 2 tasks</b><b class="mn2__done" data-at="12.95">&#10003; 2 written to Notion</b></div>
+                  <svg class="mn2__cur mn2__cur--d" data-at="12.0" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1.5v16.2l4.3-4.1 2.9 6.6 2.7-1.2-2.9-6.5h6z"/></svg>
                 </div>
               </div>
             </div>
@@ -64,18 +80,25 @@
   <article class="cs__col">
     <p class="cs__k">Case study</p>
     <h1>Turning meeting notes into Notion tasks a team can trust</h1>
-    <div class="cs__cta"><a class="op__btn" href="https://minutes-notion-agent.replit.app">Try Minutes</a><span>Connect your Notion, or try the demo without signing in. The <a href="../../minutes-agent/">eval results</a> show all 71 meetings, three runs each.</span></div>
-    <dl class="cs__meta">
+    <dl class="cs__meta rf__meta">
       <div><dt>Role</dt><dd>Product, design and engineering, solo</dd></div>
       <div><dt>Timeline</dt><dd>December 2026</dd></div>
       <div><dt>Built with</dt><dd>TypeScript, Node, Postgres, React, the Notion API, Claude Opus 5.5, golive-gate</dd></div>
-      <div><dt>Links</dt><dd><a href="https://minutes-notion-agent.replit.app">Live app</a> &middot; <a href="../../minutes-agent/">Eval results</a> &middot; <a href="https://github.com/pg2342-hub/minutes-agent">Code</a></dd></div>
     </dl>
+    <div class="cs__cta"><a class="op__btn" href="https://minutes-notion-agent.replit.app">Try Minutes</a><span>Connect your Notion, or try the demo without signing in. The <a href="../../minutes-agent/">eval results</a> show all 71 meetings, three runs each. <a href="https://github.com/pg2342-hub/minutes-agent">Code on GitHub</a>.</span></div>
 
-    <section class="cs__sec">
+    <section class="cs__sec rf__chap">
       <p class="cs__k">Context</p>
       <h2>Someone has to turn the notes into tasks, and a board people stop trusting is worse than none.</h2>
       <p>After most meetings, one person rereads the notes and types the follow-ups into the team&rsquo;s task database. An agent can do the reading. The risk is what it writes: a decision filed as a task, the same work added twice, a task given to the wrong one of two people named Sam. A few of those and the team stops believing the board.</p>
+      <figure class="rf rf--problem">
+        <figcaption>The risk: what the agent writes</figcaption>
+        <div class="rf__card rf__risk">
+          <p><s>Keep dark mode out of this quarter</s><span>A decision, filed as a task</span></p>
+          <p><s>Tag the top 20 tickets</s><span>Already on the board, added again</span></p>
+          <p><s>Follow up on the renewal &middot; Sam Rivera</s><span>The note said &ldquo;Sam&rdquo;, and there are two</span></p>
+        </div>
+      </figure>
       <div class="cs__three">
         <div><b>A person approves</b><span>Nothing reaches the board until someone checks the list and presses Write.</span></div>
         <div><b>Never written twice</b><span>Each task carries a key, so approving again adds nothing.</span></div>
@@ -86,16 +109,40 @@
     <section class="cs__sec">
       <p class="cs__k">The app</p>
       <h2>It looks like a Notion page, because that is where the work already lives.</h2>
-      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--plain"><img src="review.webp" width="1280" height="800" alt="Minutes: a meeting note's proposed tasks in a Notion-style table with checkboxes, owners, due dates and the quote each task came from." loading="lazy" decoding="async"></figure><div><b>Review</b><span>Each proposed task shows the exact line of the note it came from. Click any cell to change the title, owner or date.</span></div></div>
-      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--plain"><img src="flags.webp" width="1280" height="800" alt="A task flagged No owner, with the agent's note that Sam could be Sam Park or Sam Rivera." loading="lazy" decoding="async"></figure><div><b>Flags</b><span>Doubts are shown, not hidden. Here two people are named Sam, so the owner is left blank for the reviewer to pick.</span></div></div>
-      <div class="cs__mc cs__mc--img"><figure class="cs__frame cs__frame--plain"><img src="setup.webp" width="1280" height="800" alt="The setup page: a checklist of server checks that tick themselves, with copy buttons for each value." loading="lazy" decoding="async"></figure><div><b>Setup</b><span>A checklist that tests the deployment live: database, keys, and Notion sign-in, checked without anyone signing in.</span></div></div>
+      <p>Pick a meeting note, and Minutes proposes the tasks in a table you already know how to read. Work that is already on the board is set aside, not added again.</p>
+      <figure class="rf rf--solution">
+        <figcaption>Review: every task shows the line it came from</figcaption>
+        <div class="rf__card"><video class="rf__vid" data-src="review.mp4" poster="review-poster.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="Choosing a recorded meeting note, opening it, then scrolling the proposed tasks and the ones already on the board."></video></div>
+      </figure>
+      <div class="rf__row">
+        <figure class="rf rf--plain">
+          <figcaption>Flags</figcaption>
+          <div class="rf__card"><video class="rf__vid" data-src="flags.mp4" poster="flags-poster.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="A task flagged No owner because the note says only Sam; the reviewer picks Sam Park."></video></div>
+        </figure>
+        <div class="rf__side"><b>Doubts are shown, not hidden</b><span>Two people are named Sam, so the owner is left blank and flagged. The reviewer picks one.</span></div>
+      </div>
+      <div class="rf__row">
+        <figure class="rf rf--plain">
+          <figcaption>Edit and skip</figcaption>
+          <div class="rf__card"><video class="rf__vid" data-src="edit.mp4" poster="edit-poster.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="Scrolling five proposed tasks and unchecking one so it will not be written."></video></div>
+        </figure>
+        <div class="rf__side"><b>The reviewer has the last word</b><span>Click any cell to change the title, owner or date. Uncheck a task and it is skipped.</span></div>
+      </div>
+      <div class="rf__row">
+        <figure class="rf rf--plain">
+          <figcaption>Setup</figcaption>
+          <div class="rf__card"><video class="rf__vid" data-src="setup.mp4" poster="setup-poster.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="The setup page running its eight server checks again; all pass."></video></div>
+        </figure>
+        <div class="rf__side"><b>A checklist that tests itself</b><span>Database, keys and Notion sign-in are checked live on the server, without anyone signing in.</span></div>
+      </div>
     </section>
 
-    <section class="cs__sec">
+    <section class="cs__sec rf__chap">
       <p class="cs__k">Decision 1</p>
       <h2>Claude decides what was agreed. Code checks the facts.</h2>
       <p>One structured call reads the note and the open tasks on the board and proposes the list. Everything that can be checked exactly is then checked in code, before anyone sees it.</p>
-      <figure class="cs__panel">
+      <figure class="rf rf--plain">
+        <figcaption>From note to board</figcaption>
         <ol class="cs__flow">
           <li><b>Claude proposes</b><span>Each task with its owner, date and the quote it came from</span></li>
           <li><b>Code checks</b><span>The owner is a real person on the board, the date is real, the quote is in the note</span></li>
@@ -103,18 +150,26 @@
           <li><b>Reviewer</b><span>Approves, edits or skips each one, then writes</span></li>
         </ol>
       </figure>
+      <figure class="rf rf--plain rf__ba">
+        <div><p class="rf__k">Model output</p><div class="rf__card rf__chipcard"><span>Follow up on the renewal</span><i class="rf__ring">Owner: Sam</i></div><p class="rf__cap">Two people are named Sam</p></div>
+        <span class="rf__arrow" aria-hidden="true">&rarr;</span>
+        <div><p class="rf__k">After code checks</p><div class="rf__card rf__chipcard"><span>Follow up on the renewal</span><i class="rf__flag">No owner</i></div><p class="rf__cap rf__cap--ok">Owner left blank and flagged, task kept</p></div>
+      </figure>
       <p><b>The decision:</b> the model handles judgment, and code handles anything that can be checked exactly. When the model wrote &ldquo;Sam&rdquo; on a team with two Sams, code left the owner blank and kept the task, instead of guessing.</p>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">Decision 2</p>
       <h2>Grade the whole journey, not the prompt.</h2>
-      <p>Every case is a real run. A fresh task database is created in a Notion test workspace and seeded with the tasks already on the board. Minutes reads the note, the review step approves what it shows checked, and the tasks are written. Then the same tasks are approved a second time, and the database is read back.</p>
-      <div class="cs__tiers">
-        <div><b>12</b><em>Regression</em><span>Plain notes. Must pass every run, with one miss allowed for model randomness.</span></div>
-        <div><b>34</b><em>Launch</em><span>Whole meetings, the release bar: right tasks, owners and dates, nothing invented, nothing twice.</span></div>
-        <div><b>25</b><em>Headroom</em><span>Deliberately hard: 6,000-word raw transcripts, a 120-task board, a wrong AI summary on top.</span></div>
-      </div>
+      <p>The test set is 71 invented meetings, and each one is a real run. Minutes gets a fresh task database in a Notion test workspace, already holding some open tasks. It reads the note, the review step approves whatever it shows checked, and the tasks are written. Then the same tasks are approved a second time, to prove nothing gets written twice, and the database is read back and graded.</p>
+      <figure class="rf rf--plain">
+        <figcaption>The 71 meetings, split into three tiers</figcaption>
+        <div class="cs__tiers rf__tiers">
+          <div><b>12<small>meetings</small></b><em>Regression tier</em><span>Short, simple notes it must always get right. Must pass every run, with one miss allowed for model randomness.</span></div>
+          <div><b>34<small>meetings</small></b><em>Launch tier</em><span>Whole meetings. This is the bar to ship: right tasks, owners and dates, nothing invented, nothing added twice.</span></div>
+          <div><b>25<small>meetings</small></b><em>Headroom tier</em><span>Built to be hard, to show where it breaks: 6,000-word raw transcripts, a 120-task board, a wrong AI summary on top.</span></div>
+        </div>
+      </figure>
       <p><b>The decision:</b> a case passes only if the database ends up right. Code checks run first, and one Claude judge, run through the Batches API, reads any written task that is not on the answer key.</p>
     </section>
 
@@ -125,26 +180,40 @@
       <p><b>The decision:</b> report the saturation as a finding instead of writing cases until the number looked right. Five of the failures I chased along the way were mistakes in my own grader, and each one is listed on the results page.</p>
     </section>
 
-    <section class="cs__sec">
+    <section class="cs__sec rf__chap">
       <p class="cs__k">Impact</p>
       <h2>Four fixes from the first run, proved on a second.</h2>
+      <figure class="rf rf--problem rf__steps" data-steps>
+        <div>
+          <figcaption>The first final run found four failures</figcaption>
+          <ol>
+            <li class="is-on"><button type="button">01 / A decision written as a task</button></li>
+            <li><button type="button">02 / A delegated task given to the wrong person</button></li>
+            <li><button type="button">03 / &ldquo;End of next week&rdquo; left blank</button></li>
+            <li><button type="button">04 / Two people&rsquo;s tasks merged into one</button></li>
+          </ol>
+        </div>
+        <div class="rf__card rf__stepcard" aria-live="polite"><p class="rf__k">After the fix</p><b>All 71 cases ran 3 more times.</b><span>All four passed every run.</span></div>
+      </figure>
       <div class="cs__nums">
         <div><b>3 &rarr; 0</b><span>One hard note, a decision with a deadline that got turned into a task, failed on all three runs. It now passes on all three.</span></div>
         <div><b>21 &rarr; 24</b><span>of 25 hard cases right on every run</span></div>
         <div><b>$0.021</b><span>per note in model cost ($0.032 for long notes), 9.5 s median and 18.6 s p95.</span></div>
       </div>
-      <p>The first final run found four failures: a decision written as a task, a delegated task given to the wrong person, &ldquo;end of next week&rdquo; left blank, and two people&rsquo;s tasks merged into one. Each fix went in, all 71 cases ran 3 more times, and all four passed every run. One thing broke: an answered request (&ldquo;Wei, get it shipped by Monday.&rdquo; &ldquo;Monday works.&rdquo;) started unchecked on 2 of 3 runs, probably because of the new rule about delegation. See What&rsquo;s next below.</p>
+      <p>Each fix went in, all 71 cases ran 3 more times, and all four passed every run. One thing broke: an answered request (&ldquo;Wei, get it shipped by Monday.&rdquo; &ldquo;Monday works.&rdquo;) started unchecked on 2 of 3 runs, probably because of the new rule about delegation. See What&rsquo;s next below.</p>
       <p>Final run: regression 12 of 12 on every run, launch 33, 34 and 33 of 34 across the three runs.</p>
     </section>
 
     <section class="cs__sec">
       <p class="cs__k">What&rsquo;s next</p>
       <h2>Two cases still fail on some runs, and each has a clear fix.</h2>
-      <p>When a note says &ldquo;Wei, get it shipped by Monday&rdquo; and the reply is &ldquo;Monday works,&rdquo; Minutes didn&rsquo;t count that as agreement on 2 of 3 runs. This one passed in the first version, so the fix is to treat a plain yes like that as agreement and add the pattern to the regression tier so it can&rsquo;t slip back.</p>
-      <p>When a note only implies an owner, as in &ldquo;Dana needs the screenshots done,&rdquo; Minutes saved the task with no owner on 2 of 3 runs. The next version will ask the reviewer who owns the task before writing it.</p>
+      <div class="rf__two">
+        <div><b>A plain yes counts as agreement</b><span>When a note says &ldquo;Wei, get it shipped by Monday&rdquo; and the reply is &ldquo;Monday works,&rdquo; Minutes didn&rsquo;t count that as agreement on 2 of 3 runs. This one passed in the first version, so the fix is to treat a plain yes like that as agreement and add the pattern to the regression tier so it can&rsquo;t slip back.</span></div>
+        <div><b>Ask who owns it</b><span>When a note only implies an owner, as in &ldquo;Dana needs the screenshots done,&rdquo; Minutes saved the task with no owner on 2 of 3 runs. The next version will ask the reviewer who owns the task before writing it.</span></div>
+      </div>
     </section>
 
-    <section class="cs__sec">
+    <section class="cs__sec rf__chap">
       <p class="cs__k">Underneath</p>
       <h2>golive-gate grades it</h2>
       <p>The tiers, checks and gates run on <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>, the open-source package I wrote for go-live decisions on agents. Each tier is a gate a reviewer can read: the cases as YAML, the checks as small Python functions, the rule as one line. CI grades the recorded run on every push and runs the regression tier live whenever the agent changes.</p>
@@ -163,6 +232,27 @@
     if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
   }), { rootMargin: "200px 0px" });
   vids.forEach((v) => io.observe(v));
+})();
+</script>
+<script>
+// the four failures step through on their own while on screen; a click picks one
+(() => {
+  const f = document.querySelector("[data-steps]"); if (!f) return;
+  const items = [...f.querySelectorAll("li")]; let i = 0, t = null;
+  const set = (n) => { i = n; items.forEach((li, k) => li.classList.toggle("is-on", k === n)); };
+  items.forEach((li, k) => li.querySelector("button").addEventListener("click", () => { set(k); clearInterval(t); t = null; }));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting && !t) t = setInterval(() => set((i + 1) % items.length), 2200);
+    else if (!e.isIntersecting && t) { clearInterval(t); t = null; }
+  }), { threshold: .5 }).observe(f);
+})();
+// frames fade in from a soft blur as they reach the screen
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const els = document.querySelectorAll(".cs--rf .rf, .cs--rf .cs__tiers:not(.rf__tiers), .cs--rf .cs__nums, .cs--rf .rf__two");
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("rf-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+  els.forEach((el) => { el.classList.add("rf-pre"); io.observe(el); });
 })();
 </script>
 <script src="../../site.js?v=7" defer></script>
