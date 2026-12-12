@@ -1340,7 +1340,9 @@ html.sw-arrive .hrise + .hrise > span { animation-delay: .72s; }
 .cmp__handle i::before, .cmp__handle i::after { content: ""; position: absolute; top: 50%; width: 6px; height: 6px; margin-top: -3px; border: solid var(--ink); border-width: 0 0 1.5px 1.5px; }
 .cmp__handle i::before { left: 9px; transform: rotate(45deg); }
 .cmp__handle i::after { right: 9px; transform: rotate(-135deg); }
-.cmp__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+.cmp__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.cmp__stage { cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.cmp__stage img { -webkit-user-drag: none; pointer-events: none; }
 .cmp__range:focus-visible + * , .cmp__stage:has(.cmp__range:focus-visible) .cmp__handle i { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cmp__lab { position: absolute; top: 12px; padding: 5px 9px; border-radius: 999px; background: rgb(27 26 23 / .72); color: #fff; font: 500 11px/1 var(--mono); letter-spacing: .04em; pointer-events: none; }
 .cmp__lab--l { left: 12px; }

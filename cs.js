@@ -14,6 +14,19 @@
     const set = (v) => stage.style.setProperty("--x", v + "%");
     range.addEventListener("input", () => { stage.classList.remove("is-hint"); set(range.value); });
     set(range.value);
+    // Drag anywhere on the picture. The hidden range only moves on its own thumb in some browsers, so pointer
+    // events drive it directly; the range stays for the keyboard and screen readers.
+    const at = (e) => { const r = stage.getBoundingClientRect(); const v = Math.round(Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)) * 10) / 10; range.value = v; set(v); };
+    let drag = null;
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      drag = e.pointerId; stage.classList.remove("is-hint"); stage.classList.add("is-drag");
+      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      range.focus({ preventScroll: true }); at(e); e.preventDefault();
+    });
+    stage.addEventListener("pointermove", (e) => { if (e.pointerId === drag) at(e); });
+    const end = (e) => { if (e.pointerId !== drag) return; drag = null; stage.classList.remove("is-drag"); try { stage.releasePointerCapture(e.pointerId); } catch (_) {} };
+    stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
     const pairs = JSON.parse(fig.dataset.pairs || "[]");
     const btns = fig.querySelectorAll(".cmp__pick button");
     btns.forEach((b, i) => b.addEventListener("click", () => {
