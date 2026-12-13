@@ -76,6 +76,18 @@
     };
     btn.addEventListener("click", () => setPlaying(!playing));
     range.addEventListener("input", () => { setPlaying(false); render(+range.value); });
+    // drag anywhere on the timeline: an invisible native range only follows its (hidden) thumb in some browsers
+    const scrub = range.parentElement;
+    let drag = null;
+    const at = (e) => { const r = scrub.getBoundingClientRect(); const v = Math.max(0, Math.min(END, ((e.clientX - r.left) / r.width) * END)); setPlaying(false); render(Math.round(v * 10) / 10); };
+    scrub.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      drag = e.pointerId; try { scrub.setPointerCapture(e.pointerId); } catch (_) {}
+      range.focus({ preventScroll: true }); at(e); e.preventDefault();
+    });
+    scrub.addEventListener("pointermove", (e) => { if (e.pointerId === drag) at(e); });
+    const end = (e) => { if (e.pointerId !== drag) return; drag = null; try { scrub.releasePointerCapture(e.pointerId); } catch (_) {} };
+    scrub.addEventListener("pointerup", end); scrub.addEventListener("pointercancel", end);
     addEventListener("resize", () => { cur = -2; render(t); }, { passive: true });
     render(END);
     if (!still) {
