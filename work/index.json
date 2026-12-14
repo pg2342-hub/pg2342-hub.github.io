@@ -137,7 +137,11 @@
   "quarterly-review-agent": "GO, 25 of 25 cases, 0 wrong numbers shipped",
   "bid-explainer": "2 of 6 products lost about a third of their bid",
   "first-plays-desk": "First play set on 54 sites, 36 ready for week one",
-  "book-transition-kit": "441 of 441 known issues caught, 0 false flags"
+  "book-transition-kit": "441 of 441 known issues caught, 0 false flags",
+  "auth-letter-desk": "GO, 28 of 40 straight through, 0 wrong released",
+  "payer-portal-agent": "GO, 30 of 30 on all 3 runs, 0 critical",
+  "form-d-deal-desk": "1,280 filings screened, 13 passed the rules",
+  "bank-onboarding-kit": "30 of 30 onboarding runs passed every check"
  },
  "manual_previews": [
   "freight-appointment-agent",
