@@ -145,7 +145,8 @@
   "site-check-desk": "Example: drive-through cafe needs a hearing",
   "closed-loop-clinic": "10 visits, 4 loops closed, 6 open with fixes",
   "signed-to-live": "Example rollout: 28 nurses, 26 therapists to train",
-  "vendor-onboarding-kit": "NOT READY: 40 items block go-live"
+  "vendor-onboarding-kit": "NOT READY: 40 items block go-live",
+  "staffing-decision-room": "Median first response 81 to 27 min"
  },
  "manual_previews": [
   "freight-appointment-agent",
