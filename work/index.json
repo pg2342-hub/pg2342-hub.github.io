@@ -147,7 +147,8 @@
   "closed-loop-clinic": "10 visits, 4 loops closed, 6 open with fixes",
   "signed-to-live": "Example rollout: 28 nurses, 26 therapists to train",
   "vendor-onboarding-kit": "NOT READY: 40 items block go-live",
-  "staffing-decision-room": "Median first response 81 to 27 min"
+  "staffing-decision-room": "Median first response 81 to 27 min",
+  "credentialing-discovery-kit": "120 cleared, 40 held, 40 sent back of 200"
  },
  "manual_previews": [
   "freight-appointment-agent",
