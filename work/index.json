@@ -148,7 +148,13 @@
   "signed-to-live": "Example rollout: 28 nurses, 26 therapists to train",
   "vendor-onboarding-kit": "NOT READY: 40 items block go-live",
   "staffing-decision-room": "Median first response 81 to 27 min",
-  "credentialing-discovery-kit": "120 cleared, 40 held, 40 sent back of 200"
+  "credentialing-discovery-kit": "120 cleared, 40 held, 40 sent back of 200",
+  "price-change-forecast": "+19% e-bike rides, trips of 20 to 30 minutes",
+  "bulk-change-review": "210 decisions left of 2,410 proposed changes",
+  "algebra-step-coach": "Live board: 1 stuck, 4 fixing, 2 working, 1 solved",
+  "billing-rejection-desk": "Records back $3,803 of $6,456 cut",
+  "credit-buyer-desk": "99 of 1,073 companies disclosed buying credits",
+  "order-approval-simulator": "35% sent alone; 2.0 in 100 bad vs 3.6 held"
  },
  "manual_previews": [
   "freight-appointment-agent",
