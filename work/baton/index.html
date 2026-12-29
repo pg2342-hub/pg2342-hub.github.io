@@ -22,7 +22,7 @@
 <script>try{if(sessionStorage.getItem("sw")==="1"){document.documentElement.classList.add("sw-arrive");sessionStorage.removeItem("sw")}}catch(e){}</script>
 <link rel="stylesheet" href="../../site.css">
 <link rel="stylesheet" href="../../site2.css?v=37">
-<link rel="stylesheet" href="cs.css">
+<link rel="stylesheet" href="cs.css?v=2">
 
 
 <style>@view-transition { navigation: auto; }</style>
@@ -95,14 +95,14 @@
   <article class="cs__col">
     <p class="cs__k">Case study</p>
     <h1>Running a long agent task as a team, on the record</h1>
-    <div class="cs__cta"><a class="op__btn" href="https://batonpass.replit.app">Open Baton</a><span>Sign in with Google, GitHub or email. Or try the <a href="../../agent-accountability/">demo</a>: no sign-up, and the tour takes about three minutes.</span></div>
+    <div class="cs__cta"><a class="op__btn" href="https://baton.pranavgudise.dev">Open Baton</a><span>Sign in with Google, GitHub or email. Or try the <a href="../../agent-accountability/">demo</a>: no sign-up, and the tour takes about three minutes.</span></div>
     <dl class="cs__meta">
       <div><dt>Role</dt><dd>Product, design and engineering, solo</dd></div>
       <div><dt>Timeline</dt><dd>December 2026, in progress</dd></div>
-      <div><dt>Built with</dt><dd>React, TypeScript, Node, Postgres, Claude, Claude Code hooks, Clerk, affectUI components</dd></div>
-      <div><dt>Links</dt><dd><a href="https://batonpass.replit.app">Live app</a> &middot; <a href="../../agent-accountability/">Demo, no sign-up</a> &middot; <a href="../../agent-accountability/#/c/showcase">Showcase scenarios</a> &middot; <a href="https://github.com/pg2342-hub/agent-accountability">Code</a></dd></div>
+      <div><dt>Built with</dt><dd>React, TypeScript, Node, Postgres, Claude, a Claude Code plugin, an MCP server, Clerk, affectUI components</dd></div>
+      <div><dt>Links</dt><dd><a href="https://baton.pranavgudise.dev">Live app</a> &middot; <a href="../../agent-accountability/">Demo, no sign-up</a> &middot; <a href="../../agent-accountability/#/c/showcase">Showcase scenarios</a> &middot; <a href="https://github.com/pg2342-hub/agent-accountability">Code</a></dd></div>
     </dl>
-    <p class="bx-status"><b>In progress.</b> The demo replays plans Claude already wrote, in your browser, with simulated teammates. The hosted version adds sign-in, teams and shared live runs, and a real Claude Code session can join one. Runs, rules and agent keys are saved, so they survive reloads, restarts and redeploys.</p>
+    <p class="bx-status"><b>In progress.</b> The demo replays plans Claude already wrote, in your browser, with simulated teammates. The hosted version adds sign-in, teams and shared live runs, and your own agent can join one: Claude Code through a plugin, or Claude, Cursor and other MCP clients through Baton&rsquo;s MCP server. Runs, rules and agent keys are saved, so they survive reloads, restarts and redeploys.</p>
 
     <section class="cs__sec">
       <p class="cs__k">Context</p>
@@ -271,15 +271,17 @@
     <section class="cs__sec bx-after">
       <p class="cs__k">A real agent</p>
       <h2>Claude Code, steered from Baton while it works.</h2>
-      <p>Replays prove the session rules, but steering matters most on an agent that is still deciding. So Baton connects to Claude Code through its hooks. Every tool call becomes a live card in the run. A message from whoever has control reaches Claude before its next step: Baton skips the call Claude was about to make, hands it the message as the reason, and Claude plans again. Pause holds it at its next tool call, and risky shell commands such as <code>rm -rf</code> or <code>git push</code> wait for an approver.</p>
+      <p>Replays prove the session rules, but steering matters most on an agent that is still deciding. So Baton connects to Claude Code through its hooks, packaged as a plugin you install from the terminal and turn on one project at a time with <code>/baton:connect</code>. Every tool call becomes a live card in the run. A message from whoever has control reaches Claude before its next step: Baton skips the call Claude was about to make, hands it the message as the reason, and Claude plans again. Pause holds it at its next tool call, and risky shell commands such as <code>rm -rf</code> or <code>git push</code> wait for an approver.</p>
+      <p>An approval only works if the approver notices it. While a command waits, Claude Code&rsquo;s spinner says it&rsquo;s checking with Baton, so the person at the terminal knows why it stopped. The request also goes to the team&rsquo;s Slack channel with a link to the run, so an approver doesn&rsquo;t need Baton open. The link only opens the run: deciding still means signing in as an approver. When someone decides, Claude is told who approved or denied the command, so it can say who signed off.</p>
       <figure class="bx-frame bx-frame--live cs__wide bx-rv">
         <div class="bx-frame__bar"><span><i class="bx-live"></i>A real Claude Code run</span><span class="bx-frame__room"><i class="bx-av bx-av--p">P</i>Priya has control</span></div>
         <img src="cc-live.jpg" width="1530" height="956" alt="A live Claude Code run in Baton: Priya's message, delivered to Claude before its next step; Bash and Write cards marked done; a Bash card listing sample/tmp and then deleting it, running; and an approval request for that command with Deny and Approve." loading="lazy" decoding="async">
         <figcaption>Priya asked it to show what&rsquo;s in a folder before deleting anything; its next command does that first, then waits for her approval.</figcaption>
       </figure>
-      <div class="bx-facts bx-facts--text">
-        <div><b>Out of the way when off</b><span>If Baton isn&rsquo;t running, the hook says nothing and Claude Code works as usual. A risky command nobody answers is blocked, never let through.</span></div>
-        <div><b>Agents act as a person</b><span>On the hosted version, an agent key runs Claude Code as the person who made it, in their team, and can be revoked.</span></div>
+      <div class="bx-facts bx-facts--text bx-facts--four">
+        <div><b>Out of the way when off</b><span>The plugin is off in every project until you connect it. If Baton can&rsquo;t be reached, Claude Code works as usual and says so once. A risky command nobody answers is blocked, never let through.</span></div>
+        <div><b>Sees less by default</b><span>File contents stay on your machine unless you turn that off; Baton gets paths, commands and a one-line result. Commands are always sent, since approvers need to see them.</span></div>
+        <div><b>Agents act as a person</b><span>An agent key runs Claude Code as the person who made it, in their team. It&rsquo;s shown once, stored only as a hash, and can be revoked.</span></div>
         <div><b>Checked on real runs</b><span>Running it for real turned up a gap: a call Claude Code&rsquo;s own permissions refused never reported back, so its card said Running forever. The bridge now closes failed and refused calls too.</span></div>
       </div>
     </section>
@@ -342,7 +344,7 @@
           </dl>
         </div>
         <div class="bx-two__col">
-          <p class="bx-lbl"><a href="https://batonpass.replit.app">The hosted version</a></p>
+          <p class="bx-lbl"><a href="https://baton.pranavgudise.dev">The hosted version</a></p>
           <dl>
             <div><dt>Runs in</dt><dd>The same session engine, on a server</dd></div>
             <div><dt>Who&rsquo;s here</dt><dd>People signed in as themselves; teams with invites and roles (admins approve, members steer); a real Claude Code session</dd></div>
@@ -352,16 +354,24 @@
       </div>
       <p>A hosted run that was going when the server restarted can&rsquo;t continue, since its agent lived in memory, so it comes back closed out: open approvals withdrawn, running calls marked stopped, and a last line saying what happened.</p>
       <div class="bx-facts bx-facts--text">
-        <div><b>The session is the product</b><span>Roles, control, turn boundaries, gates and withdrawals live in one session engine, covered by 52 tests.</span></div>
-        <div><b>Four ways in</b><span>A scenario, guided or on your own, your own week of bills, any agent&rsquo;s log pasted into the start box, or Claude Code through its hooks.</span></div>
+        <div><b>The session is the product</b><span>Roles, control, turn boundaries, gates and withdrawals live in one session engine. 74 tests cover it, the agents, rules, the bridge and sign-in.</span></div>
+        <div><b>Five ways in</b><span>A scenario, guided or on your own, your own week of bills, any agent&rsquo;s log pasted into the start box, Claude Code through the plugin, or any MCP client.</span></div>
         <div><b>Built from earlier work</b><span>The weeks and plans come from <a href="https://pg2342-hub.github.io/weekly-cash-run/">Weekly cash run</a>; the tool cards are restyled free components from affectUI.</span></div>
       </div>
     </section>
 
     <section class="cs__sec">
+      <p class="cs__k">Beyond the terminal</p>
+      <h2>Agents without hooks join through an MCP server.</h2>
+      <p>Claude, Cursor and other MCP clients don&rsquo;t have Claude Code&rsquo;s hooks, so Baton also runs as an MCP server. Each session becomes a run. The agent opens it with <code>start_task</code>, reads the team&rsquo;s rules, reports progress and gets back any messages the team sent, and asks the team or requests approval when it needs to. Approval requests go to Slack like the plugin&rsquo;s do.</p>
+      <p>Sign-in is OAuth through the same accounts as the app: the person signs in in the browser, and the agent works in their team. I tested it end to end with Claude Code as the client: it started a run, read the team&rsquo;s rule, asked the team, followed the answer, waited for approval and finished.</p>
+      <p>This version is advisory, and the docs say so: over MCP the agent chooses when to ask, and nothing stops it acting without asking. When a team needs enforcement, the Claude Code plugin is the one that blocks.</p>
+    </section>
+
+    <section class="cs__sec">
       <p class="cs__k">Next</p>
-      <h2>Agents beyond the terminal, and fixes that stay fixed.</h2>
-      <p>Runs now last across restarts. Next is a remote connector so agents in chat apps can join a run without a terminal, then corrections that become test cases as well as rules, so a fix is checked on every run after it.</p>
+      <h2>Fixes that stay fixed.</h2>
+      <p>Next is turning corrections into test cases as well as rules, so a fix is checked on every run after it.</p>
     </section>
 
     <section class="cs__sec">

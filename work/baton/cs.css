@@ -36,6 +36,7 @@
 .bx-facts span { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
 .bx-facts--text > div { border-top-color: var(--hair); }
 .bx-facts--text b { font: 500 16px/1.35 var(--sans); letter-spacing: 0; }
+.bx-facts--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .bx-lead { margin-top: 36px !important; padding-left: 16px; border-left: 3px solid var(--c); color: var(--ink-2); }
 
 /* the run chapter: a sticky header, and a spine coloured by who has control */
