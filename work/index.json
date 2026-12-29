@@ -154,7 +154,11 @@
   "algebra-step-coach": "Live board: 1 stuck, 4 fixing, 2 working, 1 solved",
   "billing-rejection-desk": "Records back $3,803 of $6,456 cut",
   "credit-buyer-desk": "99 of 1,073 companies disclosed buying credits",
-  "order-approval-simulator": "35% sent alone; 2.0 in 100 bad vs 3.6 held"
+  "order-approval-simulator": "35% sent alone; 2.0 in 100 bad vs 3.6 held",
+  "sample-before-build": "36 risky approvals on own notes, 0 on whole week",
+  "account-health-desk": "160 of 160 calls right, 28 of 28 faults ticketed",
+  "pipeline-rollout-desk": "19 of 105 projects live, 0 used yet",
+  "listing-readiness": "20 ready, 7 to fix, 1 for a person, 2 sent back"
  },
  "manual_previews": [
   "freight-appointment-agent",
