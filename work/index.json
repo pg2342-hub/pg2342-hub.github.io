@@ -9,6 +9,7 @@
   "minutes-agent"
  ],
  "results": {
+  "secure-release-pipeline": "1 blocked, 1 released, 1 pulled back",
   "booking-eval-harness": "GO, 25 of 25 calls, 0 critical",
   "ticket-routing-eval": "319 tickets, four routing setups, one 95% bar",
   "contract-memory-harness": "25 of 25 at 10x fewer tokens",
